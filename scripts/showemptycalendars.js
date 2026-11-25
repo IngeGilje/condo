@@ -47,8 +47,10 @@ async function main() {
       const year = String(calendarDate).slice(6, 10);
       const month = String(calendarDate).slice(3, 5);
 
-      const orderBy = "date ASC";
-      await objEmptyCalendars.loadEmptyCalendarsTable(objEmptyCalendars.condominiumId, orderBy);
+      //const orderBy = "date ASC";
+      //await objEmptyCalendars.loadEmptyCalendarsTable(objEmptyCalendars.condominiumId, orderBy);
+      await objEmptyCalendars.loadEmptyCalendarsTable(objEmptyCalendars.condominiumId);
+      objEmptyCalendars.arrayEmptyCalendars.sort((a, b) => b.date - a.date);
       showFilter(Number(year), Number(month));
 
       // Show emtyingcalendars
@@ -145,7 +147,8 @@ function showEmptyCalendars(year, month) {
   if (objEmptyCalendars.arrayEmptyCalendars.length > 0) {
     objEmptyCalendars.arrayEmptyCalendars.forEach((emptycalendar) => {
 
-      if (emptycalendar.date >= fromDate && emptycalendar.date <= toDate) {
+      if ((emptycalendar.deleted === "N")
+        && (emptycalendar.date >= fromDate && emptycalendar.date <= toDate)) {
 
         // New table row
         html += "<tr>";

@@ -127,6 +127,7 @@ class EmptyCalendars extends Condos {
     return html;
   }
 
+  /*
   // get emtying calendar table
   async loadEmptyCalendarsTable(condominiumId, orderBy) {
 
@@ -145,6 +146,33 @@ class EmptyCalendars extends Condos {
           action: 'select',
           condominiumId: condominiumId,
           orderBy: orderBy
+        })
+      });
+      if (!response.ok) throw new Error("Network error (emptycalendars)");
+      this.arrayEmptyCalendars = await response.json();
+    } catch (error) {
+      console.log("Error loading empty calendar:", error);
+    }
+  }
+  */
+
+  // get emtying calendar table
+  async loadEmptyCalendarsTable(condominiumId) {
+
+    // Get empty calendar
+    const URL = (this.serverStatus === 1)
+      ? '/api/emptycalendars'
+      : 'http://localhost:3000/emptycalendars';
+    try {
+      // POST request
+      const response = await fetch(URL, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json"
+        },
+        body: JSON.stringify({
+          action: 'select',
+          condominiumId: condominiumId
         })
       });
       if (!response.ok) throw new Error("Network error (emptycalendars)");

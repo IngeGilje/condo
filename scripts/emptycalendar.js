@@ -54,8 +54,10 @@ async function main() {
         emptyCalendarId = objEmptyCalendars.arrayEmptyCalendars[0]?.emptyCalendarId ?? 0;
       }
 
-      const orderBy = "date DESC";
-      await objEmptyCalendars.loadEmptyCalendarsTable(objEmptyCalendars.condominiumId, orderBy);
+      //const orderBy = "date DESC";
+      //await objEmptyCalendars.loadEmptyCalendarsTable(objEmptyCalendars.condominiumId, orderBy);
+      await objEmptyCalendars.loadEmptyCalendarsTable(objEmptyCalendars.condominiumId);
+      objEmptyCalendars.arrayEmptyCalendars.sort((a, b) => b.date - a.date);
 
       showFilter(emptyCalendarId);
 
@@ -146,8 +148,8 @@ document.addEventListener('click', async (event) => {
     const emptyCalendarId = Number(document.querySelector('.filterEmptyCalendarId').value)
     await deleteEmptyCalendarsRow(emptyCalendarId);
     //document.querySelector('.showDialog').style.display = "none";
-     const dialog = document.querySelector('.dialog');
-      dialog.close();
+    const dialog = document.querySelector('.dialog');
+    dialog.close();
   };
 });
 
@@ -156,8 +158,8 @@ document.addEventListener('click', async (event) => {
   if (event.target.classList.contains('cancelButton')) {
 
     //document.querySelector('.showDialog').style.display = "none";
-     const dialog = document.querySelector('.dialog');
-      dialog.close();
+    const dialog = document.querySelector('.dialog');
+    dialog.close();
   };
 });
 
@@ -200,48 +202,26 @@ function showEmptyCalendar(emptyCalendarId) {
   html += inputValues('residualWaste', 'Restavfall', enableChanges, residualWaste, 'Nei', 'Ja');
 
   // Paper waste
-  /*
-  selected = "Ugyldig verdi";
-  if (objEmptyCalendars.arrayEmptyCalendars[rowNumberEmptyCalendar].paper === 'Y') selected = "Ja";
-  if (objEmptyCalendars.arrayEmptyCalendars[rowNumberEmptyCalendar].paper === 'N') selected = "Nei";
-  className = 'paper';
-  */
   let paper = objEmptyCalendars.arrayEmptyCalendars[rowNumberEmptyCalendar]?.paper ?? "N";
   if (paper === 'Y') paper = "Ja";
   if (paper === 'N') paper = "Nei";
   html += inputValues('paper', 'Papiravfall', enableChanges, paper, 'Nei', 'Ja');
 
   // food waste
-  /*
-  selected = "Ugyldig verdi";
-  if (objEmptyCalendars.arrayEmptyCalendars[rowNumberEmptyCalendar].food === 'Y') selected = "Ja";
-  if (objEmptyCalendars.arrayEmptyCalendars[rowNumberEmptyCalendar].food === 'N') selected = "Nei";
-  */
   let food = objEmptyCalendars.arrayEmptyCalendars[rowNumberEmptyCalendar]?.food ?? "N";
   if (food === 'Y') food = "Ja";
   if (food === 'N') food = "Nei";
   html += inputValues('food', 'Matavfall', enableChanges, food, 'Nei', 'Ja');
 
   // plastic waste
-  /*
-  selected = "Ugyldig verdi";
-  if (objEmptyCalendars.arrayEmptyCalendars[rowNumberEmptyCalendar].plastic === 'Y') selected = "Ja";
-  if (objEmptyCalendars.arrayEmptyCalendars[rowNumberEmptyCalendar].plastic === 'N') selected = "Nei";
-  */
-  let plastic = objEmptyCalendars.arrayEmptyCalendars[rowNumberEmptyCalendar]?.plastic ?? "N";
+   let plastic = objEmptyCalendars.arrayEmptyCalendars[rowNumberEmptyCalendar]?.plastic ?? "N";
   if (plastic === 'Y') plastic = "Ja";
   if (plastic === 'N') plastic = "Nei";
   html += inputValues('plastic', 'Plastavfall', enableChanges, plastic, 'Nei', 'Ja');
   //html += "<div></div>";
 
   // Christmas tree
-  /*
-  selected = "Ugyldig verdi";
-  if (objEmptyCalendars.arrayEmptyCalendars[rowNumberEmptyCalendar].christmasTree === 'Y') selected = "Ja";
-  if (objEmptyCalendars.arrayEmptyCalendars[rowNumberEmptyCalendar].christmasTree === 'N') selected = "Nei";
-  className = 'christmasTree';
-  */
-  let christmasTree = objEmptyCalendars.arrayEmptyCalendars[rowNumberEmptyCalendar]?.christmasTree ?? "N";
+   let christmasTree = objEmptyCalendars.arrayEmptyCalendars[rowNumberEmptyCalendar]?.christmasTree ?? "N";
   if (christmasTree === 'Y') christmasTree = "Ja";
   if (christmasTree === 'N') christmasTree = "Nei";
   html += inputValues('christmasTree', 'Juletre', enableChanges, christmasTree, 'Nei', 'Ja');
@@ -282,12 +262,10 @@ async function updateEmptyingCalendarRow(emptyCalendarId) {
   appartmentId = Number(document.querySelector('.appartmentId').value);
   const validCondoId = validateIntervalNew('appartmentId', 'Ugyldig ansvarlig', appartmentId, 1, objAppartments.nineNine);
 
-  /*
   // date
   let date = document.querySelector('.emptyingCalendarDate').value;
-  let validDate = validateISODate('emptyingCalendarDate', date, 'Ugyldig Dato');
+  //let validDate = validateISODate('emptyingCalendarDate', date, 'Ugyldig Dato');
   date = formatISODateToNumber(date);
-  */
 
   let residualWaste = document.querySelector('.residualWaste').value;
   const validResidualWaste = validateValuesNew('residualWaste', 'Ugylgig valg', residualWaste, 'Nei', 'Ja');
@@ -334,8 +312,11 @@ async function updateEmptyingCalendarRow(emptyCalendarId) {
       emptyCalendarId = objEmptyCalendars.arrayEmptyCalendars.at(-1)?.emptyCalendarId ?? 0;
     }
 
-    const orderBy = "date DESC";
-    await objEmptyCalendars.loadEmptyCalendarsTable(objEmptyCalendars.condominiumId, orderBy);
+    //const orderBy = "date DESC";
+    //await objEmptyCalendars.loadEmptyCalendarsTable(objEmptyCalendars.condominiumId, orderBy);
+    await objEmptyCalendars.loadEmptyCalendarsTable(objEmptyCalendars.condominiumId);
+    objEmptyCalendars.arrayEmptyCalendars.sort((a, b) => b.date - a.date);
+
 
     removeMessage();
 
@@ -442,7 +423,10 @@ async function deleteEmptyCalendarsRow(emptyCalendarId) {
     if (objEmptyCalendars.arrayEmptyCalendars.length > 0) emptyCalendarId = objEmptyCalendars.arrayEmptyCalendars[0].emptyCalendarId;
   }
 
+  //await objEmptyCalendars.loadEmptyCalendarsTable(objEmptyCalendars.condominiumId);
   await objEmptyCalendars.loadEmptyCalendarsTable(objEmptyCalendars.condominiumId);
+  objEmptyCalendars.arrayEmptyCalendars.sort(a, b) = (b.date - a.date);
+
 
   // Show filter
   showFilter(emptyCalendarId);

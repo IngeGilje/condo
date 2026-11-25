@@ -3091,6 +3091,7 @@ async function main() {
 
     switch (action) {
 
+      /*
       case 'select': {
 
         try {
@@ -3106,6 +3107,31 @@ async function main() {
 
           if (orderBy) SQLquery += ` ORDER BY ${orderBy};`;
           if (!orderBy) SQLquery += ` ORDER BY date ASC;`;
+
+          console.log('SQLquery: ', SQLquery);
+          const [rows] = await mySqlDB.query(SQLquery);
+
+          // Send a JSON response to the client containing the data
+          res.json(rows);
+        } catch (err) {
+
+          console.log(`Database error in ${routePath}:`, err.message);
+          res.status(500).json({ error: err.message });
+        }
+        break;
+      }
+      */
+
+      case 'select': {
+
+        try {
+
+          const condominiumId = req.body.condominiumId;
+
+          let SQLquery = `
+          SELECT * FROM emptycalendars
+          WHERE condominiumId = ${condominiumId}
+          AND deleted <> 'Y'`;
 
           console.log('SQLquery: ', SQLquery);
           const [rows] = await mySqlDB.query(SQLquery);

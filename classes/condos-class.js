@@ -2298,10 +2298,7 @@ function showMessage(message) {
       <div 
         class="field"
       >
-        <label>
-          Feilmelding
-        </label>
-    `;
+     `;
 
   // Show message
   html += inputText('message', 'Feilmelding', message, 45, false);
