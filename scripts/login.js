@@ -104,26 +104,35 @@ async function checkLogin() {
   // validate password
   const password = document.querySelector('.password').value;
 
-  // get userId
-  const rowNumberUser = objUsers.arrayUsers.findIndex(user => user.email.toLowerCase() === email.toLowerCase());
-  if (rowNumberUser !== -1) {
+  // check for number of users
+  if (objUsers.arrayUsers.rows > 0) {
 
-    // Check user and password 
-    if (await objUsers.validateUser(Number(objUsers.arrayUsers[rowNumberUser].userId), password)) {
+    // get userId
+    const rowNumberUser = objUsers.arrayUsers.findIndex(user => user.email.toLowerCase() === email.toLowerCase());
+    if (rowNumberUser !== -1) {
 
-      // The sessionStorage object stores data for only one session
-      window.sessionStorage.setItem("condominiumId", objUsers.arrayUsers[rowNumberUser].condominiumId);
-      window.sessionStorage.setItem("user", objUsers.arrayUsers[rowNumberUser].user);
-      window.sessionStorage.setItem("securityLevel", objUsers.arrayUsers[rowNumberUser].securityLevel);
-      window.sessionStorage.setItem("userId", objUsers.arrayUsers[rowNumberUser].userId);
+      // Check user and password 
+      if (await objUsers.validateUser(Number(objUsers.arrayUsers[rowNumberUser].userId), password)) {
 
-      // Start to show news
-      const URL = (objUsers.serverStatus === 1)
-        ? 'http://ingegilje.no/shownews.html'
-        : 'http://localhost/shownews.html';
-      window.location.href = URL;
-      return true;
+        // The sessionStorage object stores data for only one session
+        window.sessionStorage.setItem("condominiumId", objUsers.arrayUsers[rowNumberUser].condominiumId);
+        window.sessionStorage.setItem("user", objUsers.arrayUsers[rowNumberUser].user);
+        window.sessionStorage.setItem("securityLevel", objUsers.arrayUsers[rowNumberUser].securityLevel);
+        window.sessionStorage.setItem("userId", objUsers.arrayUsers[rowNumberUser].userId);
+
+        // Start to show news
+        const URL = (objUsers.serverStatus === 1)
+          ? 'http://ingegilje.no/shownews.html'
+          : 'http://localhost/shownews.html';
+        window.location.href = URL;
+        return true;
+      }
     }
+    // password/ user is not OK
+    showMessage('Ingen brukernavn/passord er opprettet');
+
+    resetValues();
+    return false;
   }
 
   // password/ user is not OK

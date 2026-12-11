@@ -140,16 +140,7 @@ async function events() {
     };
   });
 
-  /*
-  // Delete a transactions row
-  document.addEventListener('click', async (event) => {
-    if (event.target.classList.contains('delete')) {
 
-      let transactionId = Number(document.querySelector(".filterTransactionId").value);
-      await deleteTransactionsRow(transactionId);
-    };
-  });
-  */
   // Show delete dialog
   document.addEventListener('click', async (event) => {
     if (event.target.classList.contains('delete')) {
