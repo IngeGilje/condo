@@ -14,7 +14,7 @@
     "formidable": "^3.5.2",
     "multer": "^2.0.2",
     "mysql2": "^3.18.2",
-    "nodemailer": "^8.0.1",
+    "nodemailer": "^10.6.7",
     "socket.io": "^4.8.1",
     "upper-case": "^2.0.2",
     "ws": "^8.18.0"
