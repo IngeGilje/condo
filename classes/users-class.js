@@ -96,7 +96,7 @@ class Users extends Condos {
 
     const URL = (this.serverStatus === 1)
       ? '/api/users'
-      : 'http://localhost:3000/users';
+      : 'http://localhost:3002/users';
     try {
 
       // Get users
@@ -123,7 +123,7 @@ class Users extends Condos {
   async getHighestUserId(condominiumId) {
     const URL = (this.serverStatus === 1)
       ? '/api/accounts'
-      : 'http://localhost:3000/users';
+      : 'http://localhost:3002/users';
     try {
 
       const response = await fetch(URL, {
@@ -148,7 +148,7 @@ class Users extends Condos {
 
     const URL = (this.serverStatus === 1)
       ? '/api/users'
-      : 'http://localhost:3000/users';
+      : 'http://localhost:3002/users';
     try {
 
       // Get users
@@ -174,7 +174,7 @@ class Users extends Condos {
 
     const URL = (this.serverStatus === 1)
       ? '/api/users'
-      : 'http://localhost:3000/users';
+      : 'http://localhost:3002/users';
     try {
 
       // POST request
@@ -208,7 +208,7 @@ class Users extends Condos {
 
     const URL = (this.serverStatus === 1)
       ? '/api/users'
-      : 'http://localhost:3000/users';
+      : 'http://localhost:3002/users';
     try {
 
       // POST request
@@ -235,10 +235,9 @@ class Users extends Condos {
   // insert user row in users table
   async insertUsersTable(resident, condominiumId, user, email, appartmentId, firstName, lastName, phone, securityLevel, password) {
 
-    const URL = (this.serverStatus === 1) ? '/api/users' : 'http://localhost:3000/users';
+    const URL = (this.serverStatus === 1) ? '/api/users' : 'http://localhost:3002/users';
     try {
 
-      //const response = await fetch(`${URL}:3000/users?action=insert&condominiumId=${condominiumId}&user=${user}&email=${email}&appartmentId=${appartmentId}&firstName=${firstName}&lastName=${lastName}&phone=${phone}&securityLevel=${securityLevel}&password=${password}&resident=${resident}`);
       const response = await fetch(URL, {
         method: "POST",
         headers: {
@@ -268,10 +267,9 @@ class Users extends Condos {
   // delete user row
   async deleteUsersTable(userId, user) {
 
-    const URL = (this.serverStatus === 1) ? '/api/users' : 'http://localhost:3000/users';
+    const URL = (this.serverStatus === 1) ? '/api/users' : 'http://localhost:3002/users';
     try {
 
-      //const response = await fetch(`${URL}:3000/users?action=delete&userId=${userId}&user=${user}`);
       const response = await fetch(URL, {
         method: "POST",
         headers: {
@@ -295,7 +293,7 @@ class Users extends Condos {
 
     const URL = (this.serverStatus === 1)
       ? '/api/login'
-      : 'http://localhost:3000/login';
+      : 'http://localhost:3002/login';
     const response = await fetch(URL, {
       method: "POST",
       headers: {

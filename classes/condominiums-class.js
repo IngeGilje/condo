@@ -31,7 +31,7 @@ class Condominiums extends Condos {
 
     const URL = (this.serverStatus === 1)
       ? '/api/condominiums'
-      : 'http://localhost:3000/condominiums';
+      : 'http://localhost:3002/condominiums';
     try {
 
       // POST request
@@ -55,7 +55,7 @@ class Condominiums extends Condos {
   async getHighestCondominiumId(condominiumId) {
     const URL = (this.serverStatus === 1)
       ? '/api/condominiums'
-      : 'http://localhost:3000/condominiums';
+      : 'http://localhost:3002/condominiums';
     try {
 
       const response = await fetch(URL, {
@@ -83,7 +83,7 @@ class Condominiums extends Condos {
 
     const URL = (this.serverStatus === 1)
       ? '/api/condominiums'
-      : 'http://localhost:3000/condominiums';
+      : 'http://localhost:3002/condominiums';
 
     try {
       // POST request
@@ -124,7 +124,7 @@ class Condominiums extends Condos {
     commonCostAccountId, organizationNumber, importPath,
     fromMonth, toMonth) {
 
-    const URL = (this.serverStatus === 1) ? '/api/condominiums' : 'http://localhost:3000/condominiums';
+    const URL = (this.serverStatus === 1) ? '/api/condominiums' : 'http://localhost:3002/condominiums';
     try {
 
       // POST request
@@ -161,11 +161,10 @@ class Condominiums extends Condos {
   // delete condominium row
   async deleteCondominiumsTable(condominiumId, user) {
 
-    const URL = (this.serverStatus === 1) ? '/api/condominiums' : 'http://localhost:3000/condominiums';
+    const URL = (this.serverStatus === 1) ? '/api/condominiums' : 'http://localhost:3002/condominiums';
     try {
 
       // POST request
-      //const response = await fetch(`${URL}:3000/condominiums?action=delete&condominiumId=${condominiumId}&user=${user}`);
       const response = await fetch(URL, {
         method: "POST",
         headers: {

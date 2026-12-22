@@ -32,7 +32,7 @@ class Dues extends Condos {
   async getHighestDueId(condominiumId) {
     const URL = (this.serverStatus === 1)
       ? '/api/dues'
-      : 'http://localhost:3000/dues';
+      : 'http://localhost:3002/dues';
     try {
 
       const response = await fetch(URL, {
@@ -58,7 +58,7 @@ class Dues extends Condos {
 
     const URL = (this.serverStatus === 1)
       ? '/api/dues'
-      : 'http://localhost:3000/dues';
+      : 'http://localhost:3002/dues';
 
     try {
 
@@ -85,7 +85,7 @@ class Dues extends Condos {
   async getHighestDueId(condominiumId) {
     const URL = (this.serverStatus === 1)
       ? '/api/dues'
-      : 'http://localhost:3000/dues';
+      : 'http://localhost:3002/dues';
     try {
 
       const response = await fetch(URL, {
@@ -110,7 +110,7 @@ class Dues extends Condos {
 
     const URL = (this.serverStatus === 1)
       ? '/api/dues'
-      : 'http://localhost:3000/dues';
+      : 'http://localhost:3002/dues';
     try {
 
       // POST request
@@ -142,7 +142,7 @@ class Dues extends Condos {
   // insert due row in dues table
   async insertDuesTable(condominiumId, user, appartmentId, accountId, projectId, amount, date, kilowattHour, text) {
 
-    const URL = (this.serverStatus === 1) ? '/api/dues' : 'http://localhost:3000/dues';
+    const URL = (this.serverStatus === 1) ? '/api/dues' : 'http://localhost:3002/dues';
     try {
 
       // POST request
@@ -173,7 +173,7 @@ class Dues extends Condos {
   // delete due row
   async deleteDuesTable(dueId, user) {
 
-    const URL = (this.serverStatus === 1) ? '/api/dues' : 'http://localhost:3000/dues';
+    const URL = (this.serverStatus === 1) ? '/api/dues' : 'http://localhost:3002/dues';
     try {
 
       // POST request

@@ -87,7 +87,7 @@ class Transactions extends Condos {
 
     const URL = (this.serverStatus === 1)
       ? '/api/transactions'
-      : 'http://localhost:3000/transactions';
+      : 'http://localhost:3002/transactions';
 
     try {
 
@@ -126,7 +126,7 @@ class Transactions extends Condos {
 
     const URL = (this.serverStatus === 1)
       ? '/api/transactions'
-      : 'http://localhost:3000/transactions';
+      : 'http://localhost:3002/transactions';
     try {
 
       // POST request
@@ -154,7 +154,7 @@ class Transactions extends Condos {
 
     const URL = (this.serverStatus === 1)
       ? '/api/transactions'
-      : 'http://localhost:3000/transactions';
+      : 'http://localhost:3002/transactions';
 
     try {
 
@@ -182,7 +182,7 @@ class Transactions extends Condos {
 
     const URL = (this.serverStatus === 1)
       ? '/api/transactions'
-      : 'http://localhost:3000/transactions';
+      : 'http://localhost:3002/transactions';
     try {
       // POST request
       const response = await fetch(URL, {
@@ -217,9 +217,8 @@ class Transactions extends Condos {
 
     const URL = (this.serverStatus === 1)
       ? '/api/updateVoucherFileName'
-      : 'http://localhost:3000/updateVoucherFileName';
+      : 'http://localhost:3002/updateVoucherFileName';
     try {
-      //const response = await fetch(`${URL}:3000/updateVoucherFileName?user=${user}&transactionId=${transactionId}&voucherFileName=${voucherFileName}`, {
       const response = await fetch(URL, {
         method: "POST",
         headers: {
@@ -243,7 +242,7 @@ class Transactions extends Condos {
 
     const URL = (this.serverStatus === 1)
       ? '/api/transactions'
-      : 'http://localhost:3000/transactions';
+      : 'http://localhost:3002/transactions';
     try {
 
       // POST request
@@ -279,7 +278,7 @@ class Transactions extends Condos {
 
     const URL = (this.serverStatus === 1)
       ? '/api/transactions'
-      : 'http://localhost:3000/transactions';
+      : 'http://localhost:3002/transactions';
     try {
 
       // POST request
@@ -354,7 +353,7 @@ class Transactions extends Condos {
   async getHighestTransactionId(condominiumId) {
     const URL = (this.serverStatus === 1)
       ? '/api/transactions'
-      : 'http://localhost:3000/transactions';
+      : 'http://localhost:3002/transactions';
     try {
 
       const response = await fetch(URL, {

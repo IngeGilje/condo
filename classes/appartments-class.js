@@ -300,7 +300,7 @@ class Appartments extends Condos {
     // Get appartment
     const URL = (this.serverStatus === 1)
       ? '/api/appartments'
-      : 'http://localhost:3000/appartments';
+      : 'http://localhost:3002/appartments';
     try {
       // POST request
       const response = await fetch(URL, {
@@ -324,7 +324,7 @@ class Appartments extends Condos {
   async getHighestAppartmentd(condominiumId) {
     const URL = (this.serverStatus === 1)
       ? '/api/appartments'
-      : 'http://localhost:3000/appartments';
+      : 'http://localhost:3002/appartments';
     try {
 
       const response = await fetch(URL, {
@@ -350,7 +350,7 @@ class Appartments extends Condos {
     if (address2 === 'undefined') address2 = '';
     const URL = (this.serverStatus === 1)
       ? '/api/appartments'
-      : 'http://localhost:3000/appartments';
+      : 'http://localhost:3002/appartments';
     try {
 
       // POST request
@@ -383,7 +383,7 @@ class Appartments extends Condos {
     if (address2 === 'undefined') address2 = '';
     const URL = (this.serverStatus === 1)
       ? '/api/appartments'
-      : 'http://localhost:3000/appartments';
+      : 'http://localhost:3002/appartments';
     try {
       // POST request
       const response = await fetch(URL, {
@@ -415,7 +415,7 @@ class Appartments extends Condos {
 
     const URL = (this.serverStatus === 1)
       ? '/api/appartments'
-      : 'http://localhost:3000/appartments';
+      : 'http://localhost:3002/appartments';
     try {
       // POST request
       const response = await fetch(URL, {

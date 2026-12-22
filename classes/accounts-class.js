@@ -355,42 +355,12 @@ class Accounts extends Condos {
     return html;
   }
 
-  /*
-  // get accounts from accounts table
-  async loadAccountsTable(condominiumId, fixedCost) {
-
-    const URL = (this.serverStatus === 1)
-      ? '/api/accounts'
-      : 'http://localhost:3000/accounts';
-    try {                                                                                                                                                                                                                                   
-
-      // POST request
-      const response = await fetch(URL, {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json"
-        },
-        body: JSON.stringify({
-          action: 'select',
-          condominiumId: condominiumId,
-          fixedCost: fixedCost
-        })
-      });
-
-      if (!response.ok) throw new Error("Network error (accounts)");
-      this.arrayAccounts = await response.json();
-    } catch (error) {
-      console.log("Error loading accounts:", error);
-    }
-  }
-  */
-
   // get accounts from accounts table
   async loadAccountsTable(condominiumId) {
 
     const URL = (this.serverStatus === 1)
       ? '/api/accounts'
-      : 'http://localhost:3000/accounts';
+      : 'http://localhost:3002/accounts';
     try {                                                                                                                                                                                                                                   
 
       // POST request
@@ -416,7 +386,7 @@ class Accounts extends Condos {
   async getHighestAccountId(condominiumId) {
     const URL = (this.serverStatus === 1)
       ? '/api/accounts'
-      : 'http://localhost:3000/accounts';
+      : 'http://localhost:3002/accounts';
     try {
 
       const response = await fetch(URL, {
@@ -439,7 +409,7 @@ class Accounts extends Condos {
   // update account row
   async updateAccountsTable(user, accountId, fixedCost, accountName) {
 
-    const URL = (this.serverStatus === 1) ? '/api/accounts' : 'http://localhost:3000/accounts';
+    const URL = (this.serverStatus === 1) ? '/api/accounts' : 'http://localhost:3002/accounts';
     try {
 
       // POST request
@@ -466,7 +436,7 @@ class Accounts extends Condos {
   // insert account row
   async insertAccountsTable(condominiumId, user, accountName, fixedCost) {
 
-    const URL = (this.serverStatus === 1) ? '/api/accounts' : 'http://localhost:3000/accounts';
+    const URL = (this.serverStatus === 1) ? '/api/accounts' : 'http://localhost:3002/accounts';
     try {
       // POST request
       const response = await fetch(URL, {
@@ -495,7 +465,7 @@ class Accounts extends Condos {
 
     const URL = (this.serverStatus === 1)
       ? '/api/accounts'
-      : 'http://localhost:3000/accounts';
+      : 'http://localhost:3002/accounts';
     try {
       // POST request
       const response = await fetch(URL, {

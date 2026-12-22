@@ -293,7 +293,7 @@ class Projects extends Condos {
 
     const URL = (this.serverStatus === 1)
       ? '/api/projects'
-      : 'http://localhost:3000/projects';
+      : 'http://localhost:3002/projects';
     try {
 
       // POST request
@@ -318,7 +318,7 @@ class Projects extends Condos {
   async getHighestProjectId(condominiumId) {
     const URL = (this.serverStatus === 1)
       ? '/api/projects'
-      : 'http://localhost:3000/projects';
+      : 'http://localhost:3002/projects';
     try {
 
       const response = await fetch(URL, {
@@ -343,7 +343,7 @@ class Projects extends Condos {
 
     const URL = (this.serverStatus === 1)
       ? '/api/projects'
-      : 'http://localhost:3000/projects';
+      : 'http://localhost:3002/projects';
     try {
 
       // POST request
@@ -373,7 +373,7 @@ class Projects extends Condos {
 
     const URL = (this.serverStatus === 1)
       ? '/api/projects'
-      : 'http://localhost:3000/projects';
+      : 'http://localhost:3002/projects';
     try {
 
       // POST request
@@ -402,7 +402,7 @@ class Projects extends Condos {
 
     const URL = (this.serverStatus === 1)
       ? '/api/projects'
-      : 'http://localhost:3000/projects';
+      : 'http://localhost:3002/projects';
     try {
 
       // POST request
@@ -429,7 +429,7 @@ class Projects extends Condos {
   async getHighestProjectId(projectId) {
     const URL = (this.serverStatus === 1)
       ? '/api/projects'
-      : 'http://localhost:3000/projects';
+      : 'http://localhost:3002/projects';
     try {
 
       const response = await fetch(URL, {

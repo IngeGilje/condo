@@ -134,7 +134,7 @@ class EmptyCalendars extends Condos {
     // Get empty calendar
     const URL = (this.serverStatus === 1)
       ? '/api/emptycalendars'
-      : 'http://localhost:3000/emptycalendars';
+      : 'http://localhost:3002/emptycalendars';
     try {
       // POST request
       const response = await fetch(URL, {
@@ -162,7 +162,7 @@ class EmptyCalendars extends Condos {
     // Get empty calendar
     const URL = (this.serverStatus === 1)
       ? '/api/emptycalendars'
-      : 'http://localhost:3000/emptycalendars';
+      : 'http://localhost:3002/emptycalendars';
     try {
       // POST request
       const response = await fetch(URL, {
@@ -186,7 +186,7 @@ class EmptyCalendars extends Condos {
   async getHighestEmptyCalendarId(condominiumId) {
     const URL = (this.serverStatus === 1)
       ? '/api/emptycalendars'
-      : 'http://localhost:3000/emptycalendars';
+      : 'http://localhost:3002/emptycalendars';
     try {
 
       const response = await fetch(URL, {
@@ -211,7 +211,7 @@ class EmptyCalendars extends Condos {
 
     const URL = (this.serverStatus === 1)
       ? '/api/emptycalendars'
-      : 'http://localhost:3000/emptycalendars';
+      : 'http://localhost:3002/emptycalendars';
     try {
 
       // POST request
@@ -244,7 +244,7 @@ class EmptyCalendars extends Condos {
   async insertEmptyCalendarTable(condominiumId, user, appartmentId, date, residualWaste, paper, food, plastic, christmasTree) {
     const URL = (this.serverStatus === 1)
       ? '/api/emptycalendars'
-      : 'http://localhost:3000/emptycalendars';
+      : 'http://localhost:3002/emptycalendars';
     try {
       // POST request
       const response = await fetch(URL, {
@@ -278,7 +278,7 @@ class EmptyCalendars extends Condos {
 
     const URL = (this.serverStatus === 1)
       ? '/api/emptycalendars'
-      : 'http://localhost:3000/emptycalendars';
+      : 'http://localhost:3002/emptycalendars';
     try {
       // POST request
       const response = await fetch(URL, {

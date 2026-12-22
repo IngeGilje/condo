@@ -103,7 +103,7 @@ class ImportFile extends Condos {
 
     const URL = (this.serverStatus === 1) 
     ? '/api/importFile' 
-    : 'http://localhost:3000/importFile';
+    : 'http://localhost:3002/importFile';
     try {
 
       // POST request

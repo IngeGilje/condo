@@ -47,7 +47,7 @@ class Budgets extends Condos {
 
     const URL = (this.serverStatus === 1)
       ? '/api/budgets'
-      : 'http://localhost:3000/budgets';
+      : 'http://localhost:3002/budgets';
     try {
 
       // POST request
@@ -74,7 +74,7 @@ class Budgets extends Condos {
   async getHighestBudgetId(condominiumId) {
     const URL = (this.serverStatus === 1)
       ? '/api/budgets'
-      : 'http://localhost:3000/budgets';
+      : 'http://localhost:3002/budgets';
     try {
 
       const response = await fetch(URL, {
@@ -99,7 +99,7 @@ class Budgets extends Condos {
 
     const URL = (this.serverStatus === 1)
       ? '/api/budgets'
-      : 'http://localhost:3000/budgets';
+      : 'http://localhost:3002/budgets';
     try {
 
       // POST request
@@ -130,7 +130,7 @@ class Budgets extends Condos {
 
     const URL = (this.serverStatus === 1)
       ? '/api/budgets'
-      : 'http://localhost:3000/budgets';
+      : 'http://localhost:3002/budgets';
     try {
 
       // POST request
@@ -160,7 +160,7 @@ class Budgets extends Condos {
 
     const URL = (this.serverStatus === 1)
       ? '/api/budgets'
-      : 'http://localhost:3000/budgets';
+      : 'http://localhost:3002/budgets';
     try {
 
       // POST request

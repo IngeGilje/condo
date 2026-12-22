@@ -61,11 +61,10 @@ class CommonCosts extends Condos {
 
     const URL = (this.serverStatus === 1)
       ? '/api/commoncosts'
-      : 'http://localhost:3000/commoncosts';
+      : 'http://localhost:3002/commoncosts';
     try {
 
       // POST request
-      //const response = await fetch(`${URL}:3000/commoncosts?action=select&condominiumId=${condominiumId}`);
       const response = await fetch(URL, {
         method: "POST",
         headers: {
@@ -87,7 +86,7 @@ class CommonCosts extends Condos {
   async getHighestCommonCostId(condominiumId) {
     const URL = (this.serverStatus === 1)
       ? '/api/commoncosts'
-      : 'http://localhost:3000/commoncosts';
+      : 'http://localhost:3002/commoncosts';
     try {
 
       /*
@@ -125,7 +124,7 @@ class CommonCosts extends Condos {
 
     const URL = (this.serverStatus === 1)
       ? '/api/commoncosts'
-      : 'http://localhost:3000/commoncosts';
+      : 'http://localhost:3002/commoncosts';
     try {
 
       // POST request
@@ -155,7 +154,7 @@ class CommonCosts extends Condos {
 
     const URL = (this.serverStatus === 1)
       ? '/api/commoncosts'
-      : 'http://localhost:3000/commoncosts';
+      : 'http://localhost:3002/commoncosts';
     try {
 
       const response = await fetch(URL, {
@@ -184,12 +183,12 @@ class CommonCosts extends Condos {
 
     const URL = (this.serverStatus === 1)
       ? '/api/commoncosts'
-      : 'http://localhost:3000/commoncosts';
+      : 'http://localhost:3002/commoncosts';
     try {
 
       // Fetch for sending a message to server(request)
       // response is a message in .json format send from server(response)
-      //const response = await fetch(`${URL}:3000/commoncosts?action=delete&commonCostId=${commonCostId}&user=${user}`);
+      //const response = await fetch(`${URL}:3002/commoncosts?action=delete&commonCostId=${commonCostId}&user=${user}`);
       const response = await fetch(URL, {
         method: "POST",
         headers: {

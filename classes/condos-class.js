@@ -681,7 +681,7 @@ class Condos {
 
     const URL = (this.serverStatus === 1)
       ? '/api/health'
-      : 'http://localhost:3000/health';
+      : 'http://localhost:3002/health';
     try {
 
       const response = await fetch(URL, {
@@ -703,7 +703,7 @@ class Condos {
 
     const URL = (this.serverStatus === 1)
       ? '/api/checkIfFileExist'
-      : 'http://localhost:3000/checkIfFileExist';
+      : 'http://localhost:3002/checkIfFileExist';
     try {
 
       const response = await fetch(URL, {

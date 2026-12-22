@@ -9,7 +9,7 @@ class UserBankAccounts extends Condos {
 
     const URL = (this.serverStatus === 1)
       ? '/api/userbankaccounts'
-      : 'http://localhost:3000/userbankaccounts';
+      : 'http://localhost:3002/userbankaccounts';
     try {
 
       // POST request
@@ -36,7 +36,7 @@ class UserBankAccounts extends Condos {
   async getHighestBankAccountId(condominiumId) {
     const URL = (this.serverStatus === 1)
       ? '/api/accounts'
-      : 'http://localhost:3000/accounts';
+      : 'http://localhost:3002/accounts';
     try {
 
        const response = await fetch(URL, {
@@ -61,7 +61,7 @@ class UserBankAccounts extends Condos {
 
     const URL = (this.serverStatus === 1)
       ? '/api/userbankaccounts'
-      : 'http://localhost:3000/userbankaccounts';
+      : 'http://localhost:3002/userbankaccounts';
     try {
 
       const response = await fetch(URL, {
@@ -90,7 +90,7 @@ class UserBankAccounts extends Condos {
   async getHighestuserBankAccountId(condominiumId) {
     const URL = (this.serverStatus === 1)
       ? '/api/userbankaccounts'
-      : 'http://localhost:3000/userbankaccounts';
+      : 'http://localhost:3002/userbankaccounts';
     try {
 
        const response = await fetch(URL, {
@@ -113,7 +113,7 @@ class UserBankAccounts extends Condos {
   // insert user bank account row
   async insertUserBankAccountsTable(condominiumId, user, userId, accountId, bankAccount) {
 
-    const URL = (this.serverStatus === 1) ? '/api/userbankaccounts' : 'http://localhost:3000/userbankaccounts';
+    const URL = (this.serverStatus === 1) ? '/api/userbankaccounts' : 'http://localhost:3002/userbankaccounts';
     try {
 
       const response = await fetch(URL, {
@@ -143,7 +143,7 @@ class UserBankAccounts extends Condos {
 
     const URL = (this.serverStatus === 1)
       ? '/api/userbankaccounts'
-      : 'http://localhost:3000/userbankaccounts';
+      : 'http://localhost:3002/userbankaccounts';
     try {
 
       const response = await fetch(URL, {

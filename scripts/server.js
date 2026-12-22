@@ -39,7 +39,6 @@ app.use(session({
 }));
 
 // Check if server (this server) is running
-//app.post('/health', (req, res) => {
 let routePath = "";
 if (serverStatus === 1) routePath = "/api/health";
 if (serverStatus === 2) routePath = "/health";
@@ -67,9 +66,9 @@ app.post(routePath, async (req, res) => {
 });
 
 // Start the server
-app.listen(3000, () => {
+app.listen(3002, () => {
   if (serverStatus === 1) console.log("🚀 Server running at /api/health");
-  if (serverStatus === 2) console.log("🚀 Server running at http://localhost:3000");
+  if (serverStatus === 2) console.log("🚀 Server running at http://localhost:3002");
 });
 
 // Get current user info
@@ -119,7 +118,7 @@ async function main() {
           host: 'localhost',
           user: 'Inge',
           password: 'Vinter-2025',
-          database: 'condos',
+          database: 'mymoney',
           waitForConnections: true,
           connectionLimit: 10,
           queueLimit: 0
@@ -135,7 +134,7 @@ async function main() {
           host: 'localhost',
           user: 'Inge',
           password: 'Sommer--2025',
-          database: 'condos',
+          database: 'mymoney',
           waitForConnections: true,
           connectionLimit: 10,
           queueLimit: 0
@@ -287,7 +286,7 @@ async function main() {
           try {
 
             let SQLquery = `
-            SELECT * FROM accounts
+            SELECT * FROM mymoney.accounts
             WHERE condominiumId = ${condominiumId}
             AND deleted <> 'Y'
             ORDER BY accountId DESC
@@ -316,7 +315,7 @@ async function main() {
             const accountName = req.body.accountName;
 
             const SQLquery = `
-            UPDATE accounts
+            UPDATE mymoney.accounts
             SET 
               user = '${user}',
               lastUpdate = '${lastUpdate}',
@@ -347,7 +346,7 @@ async function main() {
             // Insert new row
             const SQLquery =
               `
-                INSERT INTO accounts (
+                INSERT INTO mymoney.accounts (
                   deleted,
                   condominiumId,
                   user,
@@ -387,7 +386,7 @@ async function main() {
 
             // Delete table
             const SQLquery = `
-            UPDATE accounts
+            UPDATE mymoney.accounts
               SET 
                 deleted = 'Y',
                 lastUpdate = '${lastUpdate}',
@@ -714,7 +713,6 @@ async function main() {
     });
 
     // Requests for bank accounts
-    //app.post("/bankaccounts", async (req, res) => {
     routePath = "";
     if (serverStatus === 1) routePath = "/api/bankaccounts";
     if (serverStatus === 2) routePath = "/bankaccounts";
@@ -732,14 +730,11 @@ async function main() {
           try {
 
             let SQLquery = `
-            SELECT * FROM bankaccounts
+            SELECT * FROM mymoney.bankaccounts
             WHERE condominiumId = ${condominiumId}
             AND deleted <> 'Y'
             ORDER BY bankAccountId;
             `;
-            //if (bankAccountId !== nineNine) SQLquery += `AND bankAccountId = ${bankAccountId} `;
-            //SQLquery += `
-            //ORDER BY bankAccountId;`;
 
             console.log('SQLquery :', SQLquery);
             const [rows] = await mySqlDB.query(SQLquery);
@@ -761,7 +756,7 @@ async function main() {
           try {
 
             let SQLquery = `
-            SELECT * FROM bankaccounts
+            SELECT * FROM mymoney.bankaccounts
             WHERE condominiumId = ${condominiumId}
             AND deleted <> 'Y'
             ORDER BY bankAccountId DESC
@@ -794,7 +789,7 @@ async function main() {
             const bankAccountId = req.body.bankAccountId;
 
             const SQLquery = `
-            UPDATE bankaccounts
+            UPDATE mymoney.bankaccounts
             SET
               user = '${user}',
               lastUpdate = '${lastUpdate}',
@@ -835,7 +830,7 @@ async function main() {
 
             // Insert new row
             const SQLquery = `
-            INSERT INTO bankaccounts(
+            INSERT INTO mymoney.bankaccounts(
               deleted,
               condominiumId,
               user,
@@ -881,15 +876,14 @@ async function main() {
             const bankAccountId = req.body.bankAccountId;
 
             // Delete table
-            const SQLquery =
-              `
-                UPDATE bankaccounts
-          SET
-          deleted = 'Y',
-            lastUpdate = '${lastUpdate}',
-            user = '${user}'
-                  WHERE bankAccountId = ${bankAccountId};
-          `;
+            const SQLquery = `
+              UPDATE mymoney.bankaccounts
+              SET
+                deleted = 'Y',
+                lastUpdate = '${lastUpdate}',
+                user = '${user}'
+              WHERE bankAccountId = ${bankAccountId};
+            `;
 
             console.log('SQLquery :', SQLquery);
             const [rows] = await mySqlDB.query(SQLquery);
@@ -923,7 +917,7 @@ async function main() {
           try {
 
             const SQLquery = `
-            SELECT * FROM condominiums
+            SELECT * FROM mymoney.condominiums
             WHERE deleted <> 'Y'
             ORDER BY condominiumId;`;
 
@@ -947,7 +941,7 @@ async function main() {
           try {
 
             let SQLquery = `
-            SELECT * FROM condominiums
+            SELECT * FROM mymoney.condominiums
             WHERE condominiumId = ${condominiumId}
             AND deleted <> 'Y'
             ORDER BY condominiumId DESC
@@ -989,7 +983,7 @@ async function main() {
             const toMonth = req.body.toMonth;
 
             const SQLquery = `        
-            UPDATE condominiums
+            UPDATE mymoney.condominiums
             SET
               user = '${user}',
               lastUpdate = '${lastUpdate}',
@@ -1027,7 +1021,6 @@ async function main() {
           try {
 
             const user = req.body.user;
-
             const name = req.body.name;
             const street = req.body.street;
             const address2 = req.body.address2;
@@ -1045,7 +1038,7 @@ async function main() {
 
             // Insert new row
             const SQLquery = `
-            INSERT INTO condominiums(
+            INSERT INTO mymoney.condominiums(
               deleted,
               user,
               lastUpdate,
@@ -1107,7 +1100,7 @@ async function main() {
 
             // Delete table
             const SQLquery = `
-            UPDATE condominiums
+            UPDATE mymoney.condominiums
             SET
               deleted = 'Y',
               user = '${user}',
@@ -1149,7 +1142,7 @@ async function main() {
             const accountId = Number(req.body.accountId);
 
             let SQLquery = `
-              SELECT * FROM budgets
+              SELECT * FROM mymoney.budgets
               WHERE condominiumId = ${condominiumId}
               AND deleted <> 'Y'`;
 
@@ -1186,7 +1179,7 @@ async function main() {
           try {
 
             let SQLquery = `
-            SELECT * FROM budgets
+            SELECT * FROM mymoney.budgets
             WHERE condominiumId = ${condominiumId}
             AND deleted <> 'Y'
             ORDER BY budgetId DESC
@@ -1218,7 +1211,7 @@ async function main() {
 
             // Update row
             const SQLquery = `
-              UPDATE budgets
+              UPDATE mymoney.budgets
               SET
                 user = '${user}',
                 lastUpdate = '${lastUpdate}',
@@ -1256,7 +1249,7 @@ async function main() {
 
             // Insert new row
             const SQLquery = `
-              INSERT INTO budgets(
+              INSERT INTO mymoney.budgets(
                 deleted,
                 condominiumId,
                 user,
@@ -1298,7 +1291,7 @@ async function main() {
 
             // Delete table
             const SQLquery = `
-              UPDATE budgets
+              UPDATE mymoney.budgets
               SET
                 deleted = 'Y',
                 user = '${user}',
@@ -1337,7 +1330,7 @@ async function main() {
             const condominiumId = req.body.condominiumId;
 
             let SQLquery = `
-            SELECT * FROM dues
+            SELECT * FROM mymoney.dues
             WHERE condominiumId = ${condominiumId}
             AND deleted <> 'Y'
             ORDER BY appartmentId, date DESC;
@@ -1363,7 +1356,7 @@ async function main() {
           try {
 
             let SQLquery = `
-            SELECT * FROM dues
+            SELECT * FROM mymoney.dues
             WHERE condominiumId = ${condominiumId}
             AND deleted <> 'Y'
             ORDER BY dueId DESC
@@ -1398,7 +1391,7 @@ async function main() {
 
             // Update row
             const SQLquery = `
-            UPDATE dues
+            UPDATE mymoney.dues
             SET
               user = '${user}',
               lastUpdate = '${lastUpdate}',
@@ -1440,7 +1433,7 @@ async function main() {
 
             // Insert new row
             const SQLquery = `
-            INSERT INTO dues(
+            INSERT INTO mymoney.dues(
               deleted,
               condominiumId,
               user,
@@ -1487,7 +1480,7 @@ async function main() {
 
             // Delete table
             const SQLquery = `
-            UPDATE dues
+            UPDATE mymoney.dues
             SET
               deleted = 'Y',
               user = '${user}',
@@ -1527,7 +1520,7 @@ async function main() {
             const condominiumId = Number(req.body.condominiumId);
 
             let SQLquery = `
-            SELECT * FROM appartments
+            SELECT * FROM mymoney.appartments
             WHERE condominiumId = ${condominiumId}
             AND deleted <> 'Y'`;
             //if (appartmentId !== nineNine) SQLquery += ` AND appartmentId = ${appartmentId}`;
@@ -1554,7 +1547,7 @@ async function main() {
           try {
 
             let SQLquery = `
-            SELECT * FROM appartments
+            SELECT * FROM mymoney.appartments
             WHERE condominiumId = ${condominiumId}
             AND deleted <> 'Y'
             ORDER BY appartmentId DESC
@@ -1588,7 +1581,7 @@ async function main() {
 
             // Update appartments table
             const SQLquery = `
-            UPDATE appartments
+            UPDATE mymoney.appartments
             SET
               user = '${user}',
               lastUpdate = '${lastUpdate}',
@@ -1628,7 +1621,7 @@ async function main() {
 
             // Insert new row
             const SQLquery = `
-            INSERT INTO appartments(
+            INSERT INTO mymoney.appartments(
               deleted,
               condominiumId,
               user,
@@ -1675,7 +1668,7 @@ async function main() {
 
             // Delete table
             const SQLquery = `
-            UPDATE appartments
+            UPDATE mymoney.appartments
             SET
               deleted = 'Y',
               lastUpdate = '${lastUpdate}',
@@ -1718,7 +1711,7 @@ async function main() {
           try {
 
             let SQLquery = `
-            SELECT * FROM userbankaccounts
+            SELECT * FROM mymoney.userbankaccounts
             WHERE condominiumId = ${condominiumId}
               AND deleted <> 'Y'`;
             if (userId !== nineNine) SQLquery += ` AND userId = ${userId} `;
@@ -1745,7 +1738,7 @@ async function main() {
           try {
 
             let SQLquery = `
-            SELECT * FROM userBankAccounts
+            SELECT * FROM mymoney.userBankAccounts
             WHERE condominiumId = ${condominiumId}
             AND deleted <> 'Y'
             ORDER BY userBankAccountId DESC
@@ -1776,7 +1769,7 @@ async function main() {
 
             // Update user bank account table
             const SQLquery = `
-            UPDATE userBankAccounts
+            UPDATE mymoney.userBankAccounts
             SET
               user = '${user}',
               lastUpdate = '${lastUpdate}',
@@ -1811,7 +1804,7 @@ async function main() {
             // Insert new row
             // Insert new record
             const SQLquery = `
-            INSERT INTO userBankAccounts(
+            INSERT INTO mymoney.userBankAccounts(
               deleted,
               condominiumId,
               user,
@@ -1852,7 +1845,7 @@ async function main() {
 
             // Delete table
             const SQLquery = `
-            UPDATE userbankaccounts
+            UPDATE mymoney.userbankaccounts
             SET
               deleted = 'Y',
               lastUpdate = '${lastUpdate}',
@@ -1877,7 +1870,6 @@ async function main() {
     });
 
     // Requests for supplier
-    //app.post("/suppliers", async (req, res) => {
     routePath = "";
     if (serverStatus === 1) routePath = "/api/suppliers";
     if (serverStatus === 2) routePath = "/suppliers";
@@ -1895,13 +1887,12 @@ async function main() {
 
           try {
 
-            const SQLquery =
-              `
-          SELECT * FROM suppliers
-                WHERE condominiumId = ${condominiumId}
-                  AND deleted <> 'Y'
-                ORDER BY supplierId;
-          `;
+            const SQLquery = `
+              SELECT * FROM mymoney.suppliers
+              WHERE condominiumId = ${condominiumId}
+                AND deleted <> 'Y'
+              ORDER BY supplierId;
+            `;
 
             console.log('SQLquery :', SQLquery);
             const [rows] = await mySqlDB.query(SQLquery);
@@ -1923,7 +1914,7 @@ async function main() {
           try {
 
             let SQLquery = `
-            SELECT * FROM suppliers
+            SELECT * FROM mymoney.suppliers
             WHERE condominiumId = ${condominiumId}
             AND deleted <> 'Y'
             ORDER BY supplierId DESC
@@ -1963,27 +1954,26 @@ async function main() {
             const textAccountId = req.body.textAccountId;
 
             // Update supplier table
-            const SQLquery =
-              `
-                UPDATE suppliers
-          SET
-          user = '${user}',
-            lastUpdate = '${lastUpdate}',
-            name = '${name}',
-            street = '${street}',
-            address2 = '${address2}',
-            postalcode = '${postalCode}',
-            city = '${city}',
-            email = '${email}',
-            phone = '${phone}',
-            bankAccount = '${bankAccount}',
-            accountId = ${accountId},
-          amount = ${amount},
-          amountAccountId = ${amountAccountId},
-          text = '${text}',
-            textAccountId = ${textAccountId}
-                WHERE supplierId = ${supplierId};
-          `;
+            const SQLquery = `
+              UPDATE mymoney.suppliers
+              SET
+                user = '${user}',
+                lastUpdate = '${lastUpdate}',
+                name = '${name}',
+                street = '${street}',
+                address2 = '${address2}',
+                postalcode = '${postalCode}',
+                city = '${city}',
+                email = '${email}',
+                phone = '${phone}',
+                bankAccount = '${bankAccount}',
+                accountId = ${accountId},
+                amount = ${amount},
+                amountAccountId = ${amountAccountId},
+                text = '${text}',
+                textAccountId = ${textAccountId}
+              WHERE supplierId = ${supplierId};
+            `;
 
             console.log('SQLquery: ', SQLquery);
             const [rows] = await mySqlDB.query(SQLquery);
@@ -2019,46 +2009,45 @@ async function main() {
             const textAccountId = req.body.textAccountId;
 
             // Insert new supplier row
-            const SQLquery =
-              `
-                INSERT INTO suppliers(
-            deleted,
-            condominiumId,
-            user,
-            lastUpdate,
-            name,
-            street,
-            address2,
-            postalCode,
-            city,
-            email,
-            phone,
-            bankAccount,
-            accountId,
-            amount,
-            amountAccountId,
-            text,
-            textAccountId
-          ) VALUES(
-            'N',
-            ${condominiumId},
-            '${user}',
-            '${lastUpdate}',
-            '${name}',
-            '${street}',
-            '${address2}',
-            '${postalCode}',
-            '${city}',
-            '${email}',
-            '${phone}',
-            '${bankAccount}',
-            ${accountId},
-            ${amount},
-            ${amountAccountId},
-            '${text}',
-            ${textAccountId}
-          );
-          `;
+            const SQLquery = `
+              INSERT INTO suppliers(
+                deleted,
+                condominiumId,
+                user,
+                lastUpdate,
+                name,
+                street,
+                address2,
+                postalCode,
+                city,
+                email,
+                phone,
+                bankAccount,
+                accountId,
+                amount,
+                amountAccountId,
+                text,
+                textAccountId
+              ) VALUES(
+                'N',
+                ${condominiumId},
+                '${user}',
+                '${lastUpdate}',
+                '${name}',
+                '${street}',
+                '${address2}',
+                '${postalCode}',
+                '${city}',
+                '${email}',
+                '${phone}',
+                '${bankAccount}',
+                ${accountId},
+                ${amount},
+                ${amountAccountId},
+                '${text}',
+                ${textAccountId}
+              );
+            `;
 
             console.log('SQLquery: ', SQLquery);
             const [rows] = await mySqlDB.query(SQLquery);
@@ -2081,15 +2070,14 @@ async function main() {
             const supplierId = req.body.supplierId;
 
             // Delete table
-            const SQLquery =
-              `
-                UPDATE suppliers
-          SET
-          deleted = 'Y',
-            lastUpdate = '${lastUpdate}',
-            user = '${user}'
-                  WHERE supplierId = ${supplierId};
-          `;
+            const SQLquery = `
+              UPDATE mymoney.suppliers
+              SET
+                deleted = 'Y',
+                lastUpdate = '${lastUpdate}',
+                user = '${user}'
+              WHERE supplierId = ${supplierId};
+            `;
 
             console.log('SQLquery: ', SQLquery);
             const [rows] = await mySqlDB.query(SQLquery);
@@ -2118,63 +2106,6 @@ async function main() {
 
       switch (action) {
 
-        /*
-        case 'select': {
-
-          const orderBy = req.body.orderBy;
-          const condominiumId = Number(req.body.condominiumId);
-          const deleted = req.body.deleted;
-          const appartmentId = Number(req.body.appartmentId);
-          const accountId = Number(req.body.accountId);
-          const projectId = Number(req.body.projectId);
-          const amount = Number(req.body.amount);
-          const fromDate = Number(req.body.fromDate);
-          const toDate = Number(req.body.toDate);
-
-          try {
-
-            let SQLquery = `
-            SELECT * FROM transactions 
-            WHERE condominiumId = ${condominiumId}
-            `;
-            if (deleted === 'Y') SQLquery += ` AND deleted = 'Y'`;
-            if (deleted === 'N') SQLquery += ` AND deleted = 'N'`;
-            SQLquery += `
-             AND date BETWEEN ${fromDate} AND ${toDate}
-            `;
-            if (appartmentId !== nineNine) SQLquery += `
-              AND appartmentId = ${appartmentId}
-             `;
-            if (accountId !== nineNine) SQLquery += ` 
-              AND accountId = ${accountId}
-            `;
-            if (projectId !== nineNine) SQLquery += ` 
-              AND projectId = ${projectId}
-            `;
-            if (amount !== 0 && amount !== nineNine)
-              SQLquery += ` AND income = ${amount} OR payment = ${amount}
-            `;
-            if (orderBy) SQLquery += `
-            ORDER BY ${orderBy};
-            `;
-            if (!orderBy) SQLquery += `
-            ORDER BY date DESC, income DESC;
-            `;
-
-            console.log('SQLquery: ', SQLquery);
-            const [rows] = await mySqlDB.query(SQLquery);
-
-            // Send a JSON response to the client containing the data
-            res.json(rows);
-          } catch (err) {
-
-            console.log(`Database error in ${routePath}:`, err.message);
-            res.status(500).json({ error: err.message });
-          }
-          break;
-        }
-        */
-
         case 'select': {
 
           const condominiumId = Number(req.body.condominiumId);
@@ -2182,7 +2113,7 @@ async function main() {
           try {
 
             let SQLquery = `
-            SELECT * FROM transactions 
+            SELECT * FROM mymoney.transactions 
             WHERE condominiumId = ${condominiumId};
             `;
 
@@ -2206,7 +2137,7 @@ async function main() {
           try {
 
             let SQLquery = `
-            SELECT * FROM transactions
+            SELECT * FROM mymoney.transactions
             WHERE condominiumId = ${condominiumId}
             AND deleted <> 'Y'
             ORDER BY transactionId DESC
@@ -2242,7 +2173,7 @@ async function main() {
 
             // Update transactions table
             const SQLquery = `
-            UPDATE transactions
+            UPDATE mymoney.transactions
             SET
               deleted = 'N',
               user = '${user}',
@@ -2288,7 +2219,7 @@ async function main() {
 
             // Insert new transactions row
             const SQLquery = `
-            INSERT INTO transactions(
+            INSERT INTO mymoney.transactions(
               deleted,
               condominiumId,
               user,
@@ -2337,7 +2268,7 @@ async function main() {
 
             // Delete table
             const SQLquery = `
-            UPDATE transactions
+            UPDATE mymoney.transactions
             SET
               deleted = 'Y',
               lastUpdate = '${lastUpdate}',
@@ -2400,7 +2331,7 @@ async function main() {
           const condominiumId = req.body.condominiumId;
 
           let SQLquery = `
-          SELECT * FROM remoteheatings
+          SELECT * FROM mymoney.remoteheatings
           WHERE condominiumId = ${condominiumId} 
           AND deleted <> 'Y'
           ORDER BY date DESC;
@@ -2426,7 +2357,7 @@ async function main() {
         try {
 
           let SQLquery = `
-            SELECT * FROM remoteheatings
+            SELECT * FROM mymoney.remoteheatings
             WHERE condominiumId = ${condominiumId}
             AND deleted <> 'Y'
             ORDER BY remoteHeatingId DESC
@@ -2459,7 +2390,7 @@ async function main() {
 
           // Update row
           const SQLquery = `
-          UPDATE remoteheatings
+          UPDATE mymoney.remoteheatings
           SET
             user = '${user}',
             lastUpdate = '${lastUpdate}',
@@ -2498,7 +2429,7 @@ async function main() {
 
           // Insert new row
           const SQLquery = `
-          INSERT INTO remoteheatings(
+          INSERT INTO mymoney.remoteheatings(
             deleted,
             condominiumId,
             user,
@@ -2542,7 +2473,7 @@ async function main() {
 
           // Delete table
           const SQLquery = `
-          UPDATE remoteheatings
+          UPDATE mymoney.remoteheatings
           SET
             deleted = 'Y',
             user = '${user}',
@@ -2583,7 +2514,7 @@ async function main() {
           const condominiumId = req.body.condominiumId;
 
           let SQLquery = `
-          SELECT * FROM remoteheatingprices
+          SELECT * FROM mymoney.remoteheatingprices
           WHERE condominiumId = ${condominiumId} 
           AND deleted <> 'Y'`;
           SQLquery += ` ORDER BY year; `;
@@ -2608,7 +2539,7 @@ async function main() {
         try {
 
           let SQLquery = `
-          SELECT * FROM remoteheatingprices
+          SELECT * FROM mymoney.remoteheatingprices
           WHERE condominiumId = ${condominiumId}
           AND deleted <> 'Y'
           ORDER BY remoteHeatingPriceId DESC
@@ -2638,7 +2569,7 @@ async function main() {
 
           // Update row
           const SQLquery = `
-          UPDATE remoteheatingprices
+          UPDATE mymoney.remoteheatingprices
           SET
             user = '${user}',
             lastUpdate = '${lastUpdate}',
@@ -2671,7 +2602,7 @@ async function main() {
 
           // Insert new row
           const SQLquery = `
-          INSERT INTO remoteheatingprices(
+          INSERT INTO mymoney.remoteheatingprices(
             deleted,
             condominiumId,
             user,
@@ -2709,7 +2640,7 @@ async function main() {
 
           // Delete table
           const SQLquery = `
-          DELETE FROM remoteheatingprices
+          DELETE FROM mymoney.remoteheatingprices
           WHERE remoteHeatingPriceId = ${remoteHeatingPriceId};
           `;
 
@@ -2746,7 +2677,7 @@ async function main() {
           const condominiumId = req.body.condominiumId;
 
           let SQLquery = `
-          SELECT * FROM commoncosts
+          SELECT * FROM mymoney.commoncosts
           WHERE condominiumId = ${condominiumId}
           AND deleted <> 'Y'`;
           SQLquery += ` ORDER BY year; `;
@@ -2770,7 +2701,7 @@ async function main() {
         try {
 
           let SQLquery = `
-            SELECT * FROM commoncosts
+            SELECT * FROM mymoney.commoncosts
             WHERE condominiumId = ${condominiumId}
             AND deleted <> 'Y'
             ORDER BY condominiumId DESC
@@ -2801,7 +2732,7 @@ async function main() {
 
           // Update row
           const SQLquery = `
-          UPDATE commoncosts
+          UPDATE mymoney.commoncosts
           SET
             user = '${user}',
             lastUpdate = '${lastUpdate}',
@@ -2836,7 +2767,7 @@ async function main() {
 
           // Insert new row
           const SQLquery = `
-          INSERT INTO commoncosts(
+          INSERT INTO mymoney.commoncosts(
             deleted,
             condominiumId,
             user,
@@ -2875,7 +2806,7 @@ async function main() {
 
           // Delete table
           const SQLquery = `
-          UPDATE commoncosts
+          UPDATE mymoney.commoncosts
           SET
           deleted = 'Y',
             user = '${user}',
@@ -2915,7 +2846,7 @@ async function main() {
           const condominiumId = req.body.condominiumId;
 
           let SQLquery = `
-          SELECT * FROM news
+          SELECT * FROM mymoney.news
           WHERE condominiumId = ${condominiumId}
           AND deleted <> 'Y'
           ORDER BY date DESC;
@@ -2942,7 +2873,7 @@ async function main() {
         try {
 
           let SQLquery = `
-            SELECT * FROM news
+            SELECT * FROM mymoney.news
             WHERE condominiumId = ${condominiumId}
             AND deleted <> 'Y'
             ORDER BY newsId DESC
@@ -2974,7 +2905,7 @@ async function main() {
 
           // Update row
           const SQLquery = `
-            UPDATE news
+            UPDATE mymoney.news
             SET
               user = '${user}',
               deleted = 'N',
@@ -3014,7 +2945,7 @@ async function main() {
 
           // Insert new row
           const SQLquery = `
-            INSERT INTO news(
+            INSERT INTO mymoney.news(
               deleted,
               condominiumId,
               user,
@@ -3058,7 +2989,7 @@ async function main() {
 
           // Delete table
           const SQLquery = `
-            UPDATE news
+            UPDATE mymoney.news
             SET
               deleted = 'Y',
               user = '${user}',
@@ -3091,37 +3022,6 @@ async function main() {
 
     switch (action) {
 
-      /*
-      case 'select': {
-
-        try {
-
-          const condominiumId = req.body.condominiumId;
-          const date = req.body.date;
-          const orderBy = req.body.orderBy;
-
-          let SQLquery = `
-          SELECT * FROM emptycalendars
-          WHERE condominiumId = ${condominiumId}
-          AND deleted <> 'Y'`;
-
-          if (orderBy) SQLquery += ` ORDER BY ${orderBy};`;
-          if (!orderBy) SQLquery += ` ORDER BY date ASC;`;
-
-          console.log('SQLquery: ', SQLquery);
-          const [rows] = await mySqlDB.query(SQLquery);
-
-          // Send a JSON response to the client containing the data
-          res.json(rows);
-        } catch (err) {
-
-          console.log(`Database error in ${routePath}:`, err.message);
-          res.status(500).json({ error: err.message });
-        }
-        break;
-      }
-      */
-
       case 'select': {
 
         try {
@@ -3129,7 +3029,7 @@ async function main() {
           const condominiumId = req.body.condominiumId;
 
           let SQLquery = `
-          SELECT * FROM emptycalendars
+          SELECT * FROM mymoney.emptycalendars
           WHERE condominiumId = ${condominiumId}
           AND deleted <> 'Y'`;
 
@@ -3152,7 +3052,7 @@ async function main() {
         try {
 
           let SQLquery = `
-            SELECT * FROM emptycalendars
+            SELECT * FROM mymoney.emptycalendars
             WHERE condominiumId = ${condominiumId}
             AND deleted <> 'Y'
             ORDER BY emptyCalendarId DESC
@@ -3186,7 +3086,7 @@ async function main() {
 
           // Update row
           const SQLquery = `
-            UPDATE emptycalendars
+            UPDATE mymoney.emptycalendars
             SET
               user = '${user}',
               deleted = 'N',
@@ -3229,7 +3129,7 @@ async function main() {
 
           // Insert new row
           const SQLquery = `
-            INSERT INTO emptycalendars(
+            INSERT INTO mymoney.emptycalendars(
               deleted,
               condominiumId,
               user,
@@ -3277,19 +3177,8 @@ async function main() {
           const emptyCalendarId = req.body.emptyCalendarId;
           const user = req.body.user;
 
-          /*
-          // Delete table
           const SQLquery = `
-            UPDATE emptycalendars
-            SET
-              deleted = 'Y',
-              user = '${user}',
-              lastUpdate = '${lastUpdate}'
-            WHERE emptyCalendarId = ${emptyCalendarId};
-          `;
-          */
-          const SQLquery = `
-          DELETE FROM emptycalendars
+          DELETE FROM mymoney.emptycalendars
           WHERE emptyCalendarId = ${emptyCalendarId};
           `;
 
@@ -3326,7 +3215,7 @@ async function main() {
           const condominiumId = req.body.condominiumId;
 
           let SQLquery = `
-          SELECT * FROM projects
+          SELECT * FROM mymoney.projects
             WHERE condominiumId = ${condominiumId}
             AND deleted <> 'Y'
             ORDER BY name ASC; `;
@@ -3350,7 +3239,7 @@ async function main() {
         try {
 
           let SQLquery = `
-          SELECT * FROM projects
+          SELECT * FROM mymoney.projects
             WHERE condominiumId = ${condominiumId}
             AND deleted <> 'Y'
             ORDER BY projectId DESC
@@ -3380,14 +3269,14 @@ async function main() {
 
           // Update row
           const SQLquery = `
-            UPDATE projects
-          SET
-          user = '${user}',
-            deleted = 'N',
-            lastUpdate = '${lastUpdate}',
-            name = '${name}',
-            accountId = ${accountId},
-          amount = '${amount}'
+            UPDATE mymoney.projects
+            SET
+              user = '${user}',
+              deleted = 'N',
+              lastUpdate = '${lastUpdate}',
+              name = '${name}',
+              accountId = ${accountId},
+              amount = '${amount}'
             WHERE projectId = ${projectId}; `;
 
           console.log('SQLquery: ', SQLquery);
@@ -3416,7 +3305,7 @@ async function main() {
 
           // Insert new row
           const SQLquery = `
-            INSERT INTO projects(
+            INSERT INTO mymoney.projects(
             deleted,
             condominiumId,
             user,
@@ -3455,12 +3344,13 @@ async function main() {
 
           // Delete table
           const SQLquery = `
-            UPDATE projects
-          SET
-          deleted = 'Y',
-            user = '${user}',
-            lastUpdate = '${lastUpdate}'
-            WHERE projectId = ${projectId}; `;
+            UPDATE mymoney.projects
+            SET
+              deleted = 'Y',
+              user = '${user}',
+              lastUpdate = '${lastUpdate}'
+            WHERE projectId = ${projectId};
+          `;
 
           console.log('SQLquery :', SQLquery);
           const [rows] = await mySqlDB.query(SQLquery);

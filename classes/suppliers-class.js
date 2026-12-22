@@ -179,7 +179,7 @@ class Suppliers extends Condos {
 
     const URL = (this.serverStatus === 1)
       ? '/api/suppliers'
-      : 'http://localhost:3000/suppliers';
+      : 'http://localhost:3002/suppliers';
     try {
 
       const response = await fetch(URL, {
@@ -203,7 +203,7 @@ class Suppliers extends Condos {
   async getHighestSupplierId(condominiumId) {
     const URL = (this.serverStatus === 1)
       ? '/api/suppliers'
-      : 'http://localhost:3000/suppliers';
+      : 'http://localhost:3002/suppliers';
     try {
 
       const response = await fetch(URL, {
@@ -226,7 +226,7 @@ class Suppliers extends Condos {
   // update supplier row
   async updateSuppliersTable(supplierId, user, name, street, address2, postalCode, city, email, phone, bankAccount, accountId, amount, amountAccountId, text, textAccountId) {
 
-    const URL = (this.serverStatus === 1) ? '/api/suppliers' : 'http://localhost:3000/suppliers';
+    const URL = (this.serverStatus === 1) ? '/api/suppliers' : 'http://localhost:3002/suppliers';
     try {
 
       const response = await fetch(URL, {
@@ -264,7 +264,7 @@ class Suppliers extends Condos {
 
     const URL = (this.serverStatus === 1)
       ? '/api/suppliers'
-      : 'http://localhost:3000/suppliers';
+      : 'http://localhost:3002/suppliers';
     try {
 
       const response = await fetch(URL, {
@@ -301,10 +301,9 @@ class Suppliers extends Condos {
   // delete supplier row
   async deleteSuppliersTable(supplierId, user) {
 
-    const URL = (this.serverStatus === 1) ? '/api/suppliers' : 'http://localhost:3000/suppliers';
+    const URL = (this.serverStatus === 1) ? '/api/suppliers' : 'http://localhost:3002/suppliers';
     try {
 
-      //const response = await fetch(`${URL}:3000/suppliers?action=delete&supplierId=${supplierId}&user=${user}`);
       const response = await fetch(URL, {
         method: "POST",
         headers: {

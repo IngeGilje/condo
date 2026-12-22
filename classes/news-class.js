@@ -271,7 +271,7 @@ class News extends Condos {
     // Get News
     const URL = (this.serverStatus === 1)
       ? '/api/news'
-      : 'http://localhost:3000/news';
+      : 'http://localhost:3002/news';
     try {
       // POST request
       const response = await fetch(URL, {
@@ -296,7 +296,7 @@ class News extends Condos {
   async getHighestNewsId(condominiumId) {
     const URL = (this.serverStatus === 1)
       ? '/api/news'
-      : 'http://localhost:3000/news';
+      : 'http://localhost:3002/news';
     try {
 
        const response = await fetch(URL, {
@@ -320,7 +320,7 @@ class News extends Condos {
   async getHighestNewsId(condominiumId) {
     const URL = (this.serverStatus === 1)
       ? '/api/news'
-      : 'http://localhost:3000/news';
+      : 'http://localhost:3002/news';
     try {
 
        const response = await fetch(URL, {
@@ -345,7 +345,7 @@ class News extends Condos {
 
     const URL = (this.serverStatus === 1)
       ? '/api/news'
-      : 'http://localhost:3000/news';
+      : 'http://localhost:3002/news';
     try {
 
       // POST request
@@ -376,7 +376,7 @@ class News extends Condos {
   async insertNewsTable(condominiumId, user, date, userId, title, content, image) {
     const URL = (this.serverStatus === 1)
       ? '/api/news'
-      : 'http://localhost:3000/news';
+      : 'http://localhost:3002/news';
     try {
       // POST request
       const response = await fetch(URL, {
@@ -407,7 +407,7 @@ class News extends Condos {
 
     const URL = (this.serverStatus === 1) 
     ? '/api/news' 
-    : 'http://localhost:3000/news';
+    : 'http://localhost:3002/news';
     try {
       // POST request
        const response = await fetch(URL, {

@@ -281,7 +281,7 @@ class BankAccounts extends Condos {
   //async loadBankAccountsTable(condominiumId, bankAccountId) {
    async loadBankAccountsTable(condominiumId) {
 
-    const URL = (this.serverStatus === 1) ? '/api/bankaccounts' : 'http://localhost:3000/bankaccounts';
+    const URL = (this.serverStatus === 1) ? '/api/bankaccounts' : 'http://localhost:3002/bankaccounts';
     try {
       // POST request
       const response = await fetch(URL, {
@@ -305,7 +305,7 @@ class BankAccounts extends Condos {
   async getHighestBankAccountId(condominiumId) {
     const URL = (this.serverStatus === 1)
       ? '/api/bankaccounts'
-      : 'http://localhost:3000/bankaccounts';
+      : 'http://localhost:3002/bankaccounts';
     try {
 
       const response = await fetch(URL, {
@@ -330,7 +330,7 @@ class BankAccounts extends Condos {
 
     const URL = (this.serverStatus === 1)
       ? '/api/bankaccounts'
-      : 'http://localhost:3000/bankaccounts';
+      : 'http://localhost:3002/bankaccounts';
     try {
       // POST request
       const response = await fetch(URL, {
@@ -360,7 +360,7 @@ class BankAccounts extends Condos {
   // insert bank accounts row
   async insertBankAccountsTable(condominiumId, user, bankAccount, name, openingBalanceDate, openingBalance, closingBalanceDate, closingBalance) {
 
-    const URL = (this.serverStatus === 1) ? '/api/bankaccounts' : 'http://localhost:3000/bankaccounts';
+    const URL = (this.serverStatus === 1) ? '/api/bankaccounts' : 'http://localhost:3002/bankaccounts';
     try {
       // POST request
       const response = await fetch(URL, {
@@ -391,7 +391,7 @@ class BankAccounts extends Condos {
   // delete bankaccounts row
   async deleteBankAccountsTable(bankAccountId, user) {
 
-    const URL = (this.serverStatus === 1) ? '/api/bankaccounts' : 'http://localhost:3000/bankaccounts';
+    const URL = (this.serverStatus === 1) ? '/api/bankaccounts' : 'http://localhost:3002/bankaccounts';
     try {
       // POST request
       const response = await fetch(URL, {
