@@ -17,12 +17,12 @@ main();
 async function main() {
 
   // Validate LogIn
-  if ((objSuppliers.condominiumId === 0) || (objSuppliers.user === null)) {
+  if ((objSuppliers.mymoneyId === 0) || (objSuppliers.user === null)) {
 
     // LogIn is not valid
     const URL = (objUsers.serverStatus === 1)
       ? 'http://ingegilje.no/login.html'
-      : 'http://localhost/login.html';
+      : 'http://localhost:8081/login.html';
     window.location.href = URL;
   } else {
 
@@ -40,10 +40,10 @@ async function main() {
       document.querySelector('.menuVertical').innerHTML = html;
 
       const resident = 'Y';
-      await objUsers.loadUsersTable(objSuppliers.condominiumId, resident, objSuppliers.nineNine);
+      await objUsers.loadUsersTable(objSuppliers.mymoneyId, resident, objSuppliers.nineNine);
       //const fixedCost = 'A';
-      await objAccounts.loadAccountsTable(objSuppliers.condominiumId);
-      await objSuppliers.loadSuppliersTable(objSuppliers.condominiumId);
+      await objAccounts.loadAccountsTable(objSuppliers.mymoneyId);
+      await objSuppliers.loadSuppliersTable(objSuppliers.mymoneyId);
 
       // Find selected supplier id
       const supplierId = objSuppliers.getSelectedSupplierId('select-supplierId');
@@ -70,7 +70,7 @@ async function events() {
   document.addEventListener('change', async (event) => {
     if (event.target.classList.contains('filterSupplierId')) {
 
-      await objSuppliers.loadSuppliersTable(objSuppliers.condominiumId);
+      await objSuppliers.loadSuppliersTable(objSuppliers.mymoneyId);
 
       const supplierId = Number(document.querySelector('.filterSupplierId').value);
 
@@ -142,7 +142,7 @@ async function events() {
     if (event.target.classList.contains('cancel')) {
 
       // Reload suppliers table
-      await objSuppliers.loadSuppliersTable(objSuppliers.condominiumId);
+      await objSuppliers.loadSuppliersTable(objSuppliers.mymoneyId);
 
       let supplierId = Number(document.querySelector('.filterSupplierId').value);
       if (supplierId === 0) supplierId = objSuppliers.arraySuppliers.at(-1)?.supplierId ?? 0;
@@ -160,8 +160,8 @@ async function events() {
     if (event.target.classList.contains('logOut')) {
 
       let url = (objSuppliers.serverStatus === 1)
-        ? 'http://ingegilje.no/'
-        : 'http://localhost/';
+        ? 'http://ingegilje.no/mymoney/'
+        : 'http://localhost:3002/';
       url = `${url}login.html`;
       window.location.href = url;
     };
@@ -468,12 +468,12 @@ async function updateSuppliersRow(supplierId) {
     } else {
 
       // Insert the supplier row in supplier table
-      await objSuppliers.insertSuppliersTable(objSuppliers.condominiumId, objSuppliers.user, name, street, address2, postalCode, city, email, phone, bankAccount, accountId, amount, amountAccountId, text, textAccountId);
-      await objSuppliers.getHighestSupplierId(objSuppliers.condominiumId);
+      await objSuppliers.insertSuppliersTable(objSuppliers.mymoneyId, objSuppliers.user, name, street, address2, postalCode, city, email, phone, bankAccount, accountId, amount, amountAccountId, text, textAccountId);
+      await objSuppliers.getHighestSupplierId(objSuppliers.mymoneyId);
       supplierId = objSuppliers.arraySuppliers[0].supplierId;
     }
 
-    await objSuppliers.loadSuppliersTable(objSuppliers.condominiumId);
+    await objSuppliers.loadSuppliersTable(objSuppliers.mymoneyId);
 
     removeMessage();
 
@@ -498,14 +498,14 @@ async function deleteSuppliersRow(supplierId) {
 
     // delete suppliers row
     await objSuppliers.deleteSuppliersTable(supplierId, objSuppliers.user);
-    await objSuppliers.getHighestSupplierId(objSuppliers.condominiumId);
+    await objSuppliers.getHighestSupplierId(objSuppliers.mymoneyId);
 
     // Check for empty array
     supplierId = 0;
     if (objSuppliers.arraySuppliers.length > 0) supplierId = objSuppliers.arraySuppliers[0].supplierId;
   }
 
-  await objSuppliers.loadSuppliersTable(objSuppliers.condominiumId);
+  await objSuppliers.loadSuppliersTable(objSuppliers.mymoneyId);
 
   // Show filter
   showFilter(supplierId);

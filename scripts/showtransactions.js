@@ -36,12 +36,12 @@ async function main() {
   if (await objUsers.checkServer()) {
 
     // Validate LogIn
-    if ((objTransactions.condominiumId === 0) || (objTransactions.user === null)) {
+    if ((objTransactions.mymoneyId === 0) || (objTransactions.user === null)) {
 
       // LogIn is not valid
       const URL = (objUsers.serverStatus === 1)
         ? 'http://ingegilje.no/login.html'
-        : 'http://localhost/login.html';
+        : 'http://localhost:8081/login.html';
       window.location.href = URL;
     } else {
 
@@ -50,14 +50,14 @@ async function main() {
       document.querySelector('.menuVertical').innerHTML = html;
 
       const resident = 'Y';
-      await objUsers.loadUsersTable(objTransactions.condominiumId, resident, objTransactions.nineNine);
+      await objUsers.loadUsersTable(objTransactions.mymoneyId, resident, objTransactions.nineNine);
       //const fixedCost = 'A';
-      await objAccounts.loadAccountsTable(objTransactions.condominiumId);
-      await objBankAccounts.loadBankAccountsTable(objTransactions.condominiumId);
-      await objUserBankAccounts.loadUserBankAccountsTable(objTransactions.condominiumId, objTransactions.nineNine, objTransactions.nineNine);
-      await objAppartments.loadAppartmentsTable(objTransactions.condominiumId);
+      await objAccounts.loadAccountsTable(objTransactions.mymoneyId);
+      await objBankAccounts.loadBankAccountsTable(objTransactions.mymoneyId);
+      await objUserBankAccounts.loadUserBankAccountsTable(objTransactions.mymoneyId, objTransactions.nineNine, objTransactions.nineNine);
+      await objAppartments.loadAppartmentsTable(objTransactions.mymoneyId);
       await objCondominiums.loadCondominiumsTable();
-      await objSuppliers.loadSuppliersTable(objTransactions.condominiumId);
+      await objSuppliers.loadSuppliersTable(objTransactions.mymoneyId);
 
       if ((paramTransactionId === 0)
         && (paramCondoId === 0)
@@ -87,8 +87,8 @@ async function main() {
       }
 
       //const orderBy = 'date DESC, income DESC';
-      //await objTransactions.loadTransactionsTable(orderBy, objTransactions.condominiumId, 'N', objTransactions.nineNine, objTransactions.nineNine, objTransactions.nineNine, objTransactions.nineNine, 20200101, objTransactions.nineNine);
-      await objTransactions.loadTransactionsTable(objTransactions.condominiumId);
+      //await objTransactions.loadTransactionsTable(orderBy, objTransactions.mymoneyId, 'N', objTransactions.nineNine, objTransactions.nineNine, objTransactions.nineNine, objTransactions.nineNine, 20200101, objTransactions.nineNine);
+      await objTransactions.loadTransactionsTable(objTransactions.mymoneyId);
       objTransactions.arrayTransactions.sort((a, b) => b.date - a.date);
 
       // Show transactions
@@ -147,8 +147,8 @@ async function events() {
       let amount = document.querySelector('.filterAmount').value;
       amount = formatNorAmountToNumber(amount);
       let URL = (objTransactions.serverStatus === 1)
-        ? 'http://ingegilje.no/'
-        : 'http://localhost/';
+        ? 'http://ingegilje.no/mymoney/'
+        : 'http://localhost:3002/';
       URL = `${URL}voucher.html?backApplication=${applicationName}.html&transactionId=${transactionId}&appartmentId=${appartmentId}&accountId=${accountId}&fromDate=${fromDate}&toDate=${toDate}&amount=${amount}`;
       window.location.href = URL;
     };
@@ -188,8 +188,8 @@ async function events() {
       let amount = document.querySelector('.filterAmount').value;
       amount = formatNorAmountToNumber(amount);
       let URL = (objTransactions.serverStatus === 1)
-        ? 'http://ingegilje.no/'
-        : 'http://localhost/';
+        ? 'http://ingegilje.no/mymoney/'
+        : 'http://localhost:3002/';
       //URL = `${URL}transaction.html?transactionId=${transactionId}&appartmentId=${appartmentId}&accountId=${accountId}&fromDate=${fromDate}&toDate=${toDate}&amount=${amount}&projectId=${projectId}`;
       URL = `${URL}transaction.html?transactionId=${transactionId}&appartmentId=${appartmentId}&accountId=${accountId}&fromDate=${fromDate}&toDate=${toDate}&amount=${amount}&projectId=${projectId}&backApplication=${applicationName}.html`;
 

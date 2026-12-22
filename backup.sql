@@ -25,14 +25,14 @@ DROP TABLE IF EXISTS `accounts`;
 CREATE TABLE `accounts` (
   `accountId` int NOT NULL AUTO_INCREMENT,
   `deleted` varchar(1) DEFAULT NULL,
-  `condominiumId` int DEFAULT NULL,
+  `mymoneyId` int DEFAULT NULL,
   `user` varchar(50) DEFAULT NULL,
   `lastUpdate` varchar(40) DEFAULT NULL,
   `name` varchar(45) NOT NULL,
   `fixedCost` varchar(1) DEFAULT NULL,
   PRIMARY KEY (`accountId`),
-  KEY `condominiumId` (`condominiumId`),
-  CONSTRAINT `accounts_ibfk_1` FOREIGN KEY (`condominiumId`) REFERENCES `condominiums` (`condominiumId`)
+  KEY `mymoneyId` (`mymoneyId`),
+  CONSTRAINT `accounts_ibfk_1` FOREIGN KEY (`mymoneyId`) REFERENCES `condominiums` (`mymoneyId`)
 ) ENGINE=InnoDB AUTO_INCREMENT=76 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
@@ -46,7 +46,7 @@ DROP TABLE IF EXISTS `appartments`;
 CREATE TABLE `appartments` (
   `appartmentId` int NOT NULL AUTO_INCREMENT,
   `deleted` varchar(1) DEFAULT NULL,
-  `condominiumId` int DEFAULT NULL,
+  `mymoneyId` int DEFAULT NULL,
   `user` varchar(45) DEFAULT NULL,
   `lastUpdate` varchar(45) DEFAULT NULL,
   `name` varchar(45) NOT NULL,
@@ -56,8 +56,8 @@ CREATE TABLE `appartments` (
   `city` varchar(45) NOT NULL,
   `squareMeters` int DEFAULT '0',
   PRIMARY KEY (`appartmentId`),
-  KEY `condominiumId` (`condominiumId`),
-  CONSTRAINT `appartments_ibfk_1` FOREIGN KEY (`condominiumId`) REFERENCES `condominiums` (`condominiumId`)
+  KEY `mymoneyId` (`mymoneyId`),
+  CONSTRAINT `appartments_ibfk_1` FOREIGN KEY (`mymoneyId`) REFERENCES `condominiums` (`mymoneyId`)
 ) ENGINE=InnoDB AUTO_INCREMENT=26 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
@@ -71,7 +71,7 @@ DROP TABLE IF EXISTS `bankaccounts`;
 CREATE TABLE `bankaccounts` (
   `bankAccountId` int NOT NULL AUTO_INCREMENT,
   `deleted` varchar(1) DEFAULT NULL,
-  `condominiumId` int DEFAULT NULL,
+  `mymoneyId` int DEFAULT NULL,
   `user` varchar(50) DEFAULT NULL,
   `lastUpdate` varchar(40) DEFAULT NULL,
   `bankAccount` varchar(11) NOT NULL,
@@ -81,8 +81,8 @@ CREATE TABLE `bankaccounts` (
   `closingBalance` int DEFAULT NULL,
   `closingBalanceDate` int DEFAULT NULL,
   PRIMARY KEY (`bankAccountId`),
-  KEY `condominiumId` (`condominiumId`),
-  CONSTRAINT `bankaccounts_ibfk_1` FOREIGN KEY (`condominiumId`) REFERENCES `condominiums` (`condominiumId`)
+  KEY `mymoneyId` (`mymoneyId`),
+  CONSTRAINT `bankaccounts_ibfk_1` FOREIGN KEY (`mymoneyId`) REFERENCES `condominiums` (`mymoneyId`)
 ) ENGINE=InnoDB AUTO_INCREMENT=27 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
@@ -96,7 +96,7 @@ DROP TABLE IF EXISTS `budgets`;
 CREATE TABLE `budgets` (
   `budgetId` int NOT NULL AUTO_INCREMENT,
   `deleted` varchar(1) DEFAULT NULL,
-  `condominiumId` int DEFAULT NULL,
+  `mymoneyId` int DEFAULT NULL,
   `user` varchar(50) DEFAULT NULL,
   `lastUpdate` varchar(40) DEFAULT NULL,
   `accountId` int DEFAULT NULL,
@@ -104,9 +104,9 @@ CREATE TABLE `budgets` (
   `year` int NOT NULL,
   `text` varchar(45) DEFAULT NULL,
   PRIMARY KEY (`budgetId`),
-  KEY `condominiumId` (`condominiumId`),
+  KEY `mymoneyId` (`mymoneyId`),
   KEY `accountId` (`accountId`),
-  CONSTRAINT `budgets_ibfk_1` FOREIGN KEY (`condominiumId`) REFERENCES `condominiums` (`condominiumId`),
+  CONSTRAINT `budgets_ibfk_1` FOREIGN KEY (`mymoneyId`) REFERENCES `condominiums` (`mymoneyId`),
   CONSTRAINT `budgets_ibfk_2` FOREIGN KEY (`accountId`) REFERENCES `accounts` (`accountId`)
 ) ENGINE=InnoDB AUTO_INCREMENT=111 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
@@ -121,7 +121,7 @@ DROP TABLE IF EXISTS `commoncosts`;
 CREATE TABLE `commoncosts` (
   `commonCostId` int NOT NULL AUTO_INCREMENT,
   `deleted` varchar(1) DEFAULT 'N',
-  `condominiumId` int DEFAULT NULL,
+  `mymoneyId` int DEFAULT NULL,
   `user` varchar(45) DEFAULT NULL,
   `lastUpdate` varchar(45) DEFAULT NULL,
   `year` int DEFAULT NULL,
@@ -139,7 +139,7 @@ DROP TABLE IF EXISTS `condominiums`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!50503 SET character_set_client = utf8mb4 */;
 CREATE TABLE `condominiums` (
-  `condominiumId` int NOT NULL AUTO_INCREMENT,
+  `mymoneyId` int NOT NULL AUTO_INCREMENT,
   `deleted` varchar(1) DEFAULT NULL,
   `user` varchar(50) DEFAULT NULL,
   `lastUpdate` varchar(40) DEFAULT NULL,
@@ -157,7 +157,7 @@ CREATE TABLE `condominiums` (
   `importPath` varchar(100) DEFAULT NULL,
   `fromMonth` int DEFAULT NULL COMMENT 'From month for financial year (mm)',
   `toMonth` int DEFAULT NULL COMMENT 'To month for finacial year (mm)',
-  PRIMARY KEY (`condominiumId`)
+  PRIMARY KEY (`mymoneyId`)
 ) ENGINE=InnoDB AUTO_INCREMENT=48 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
@@ -171,7 +171,7 @@ DROP TABLE IF EXISTS `dues`;
 CREATE TABLE `dues` (
   `dueId` int NOT NULL AUTO_INCREMENT,
   `deleted` varchar(1) DEFAULT NULL,
-  `condominiumId` int DEFAULT NULL,
+  `mymoneyId` int DEFAULT NULL,
   `user` varchar(50) DEFAULT NULL,
   `lastUpdate` varchar(40) DEFAULT NULL,
   `appartmentId` int DEFAULT NULL,
@@ -195,7 +195,7 @@ DROP TABLE IF EXISTS `emptycalendars`;
 CREATE TABLE `emptycalendars` (
   `emptyCalendarId` int NOT NULL AUTO_INCREMENT,
   `deleted` varchar(1) DEFAULT 'N',
-  `condominiumId` int DEFAULT NULL,
+  `mymoneyId` int DEFAULT NULL,
   `user` varchar(45) DEFAULT NULL,
   `lastUpdate` varchar(45) DEFAULT NULL,
   `appartmentId` int DEFAULT NULL,
@@ -219,7 +219,7 @@ DROP TABLE IF EXISTS `news`;
 CREATE TABLE `news` (
   `newsId` int NOT NULL AUTO_INCREMENT,
   `deleted` varchar(1) DEFAULT 'N',
-  `condominiumId` int DEFAULT NULL,
+  `mymoneyId` int DEFAULT NULL,
   `user` varchar(45) DEFAULT NULL,
   `lastUpdate` varchar(45) DEFAULT NULL,
   `title` varchar(255) DEFAULT NULL,
@@ -241,7 +241,7 @@ DROP TABLE IF EXISTS `projects`;
 CREATE TABLE `projects` (
   `projectId` int NOT NULL AUTO_INCREMENT,
   `deleted` varchar(1) DEFAULT 'N',
-  `condominiumId` int DEFAULT NULL,
+  `mymoneyId` int DEFAULT NULL,
   `user` varchar(45) DEFAULT NULL,
   `lastUpdate` varchar(45) DEFAULT NULL,
   `name` varchar(45) DEFAULT NULL,
@@ -261,15 +261,15 @@ DROP TABLE IF EXISTS `remoteheatingprices`;
 CREATE TABLE `remoteheatingprices` (
   `remoteHeatingPriceId` int NOT NULL AUTO_INCREMENT,
   `deleted` varchar(1) DEFAULT 'N',
-  `condominiumId` int DEFAULT NULL,
+  `mymoneyId` int DEFAULT NULL,
   `user` varchar(45) DEFAULT NULL,
   `lastUpdate` varchar(45) DEFAULT NULL,
   `year` int DEFAULT NULL,
   `priceKilowattHour` int DEFAULT NULL,
   PRIMARY KEY (`remoteHeatingPriceId`),
-  UNIQUE KEY `condominiumId` (`condominiumId`,`deleted`,`year`),
-  UNIQUE KEY `condominiumId_2` (`condominiumId`,`deleted`,`year`),
-  UNIQUE KEY `condominiumId_3` (`condominiumId`,`deleted`,`year`)
+  UNIQUE KEY `mymoneyId` (`mymoneyId`,`deleted`,`year`),
+  UNIQUE KEY `mymoneyId_2` (`mymoneyId`,`deleted`,`year`),
+  UNIQUE KEY `mymoneyId_3` (`mymoneyId`,`deleted`,`year`)
 ) ENGINE=InnoDB AUTO_INCREMENT=21 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
@@ -283,7 +283,7 @@ DROP TABLE IF EXISTS `remoteheatings`;
 CREATE TABLE `remoteheatings` (
   `remoteHeatingId` int NOT NULL AUTO_INCREMENT,
   `deleted` varchar(1) DEFAULT 'N',
-  `condominiumId` int DEFAULT '0',
+  `mymoneyId` int DEFAULT '0',
   `user` varchar(45) DEFAULT NULL,
   `lastUpdate` varchar(45) DEFAULT NULL,
   `appartmentId` int DEFAULT '0',
@@ -305,7 +305,7 @@ DROP TABLE IF EXISTS `suppliers`;
 CREATE TABLE `suppliers` (
   `supplierId` int NOT NULL AUTO_INCREMENT,
   `deleted` varchar(1) DEFAULT NULL,
-  `condominiumId` int DEFAULT NULL,
+  `mymoneyId` int DEFAULT NULL,
   `user` varchar(45) NOT NULL,
   `lastUpdate` varchar(40) DEFAULT NULL,
   `name` varchar(45) NOT NULL,
@@ -323,8 +323,8 @@ CREATE TABLE `suppliers` (
   `text` varchar(45) DEFAULT '',
   PRIMARY KEY (`supplierId`),
   KEY `accountId` (`accountId`),
-  KEY `condominiumId` (`condominiumId`),
-  CONSTRAINT `suppliers_ibfk_2` FOREIGN KEY (`condominiumId`) REFERENCES `condominiums` (`condominiumId`)
+  KEY `mymoneyId` (`mymoneyId`),
+  CONSTRAINT `suppliers_ibfk_2` FOREIGN KEY (`mymoneyId`) REFERENCES `condominiums` (`mymoneyId`)
 ) ENGINE=InnoDB AUTO_INCREMENT=40 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
@@ -338,7 +338,7 @@ DROP TABLE IF EXISTS `transactions`;
 CREATE TABLE `transactions` (
   `transactionId` int NOT NULL AUTO_INCREMENT,
   `deleted` varchar(1) DEFAULT 'N',
-  `condominiumId` int DEFAULT '0',
+  `mymoneyId` int DEFAULT '0',
   `user` varchar(45) DEFAULT NULL,
   `lastUpdate` varchar(45) DEFAULT NULL,
   `appartmentId` int DEFAULT '0',
@@ -351,8 +351,8 @@ CREATE TABLE `transactions` (
   `text` varchar(255) NOT NULL,
   `voucerFileName` varchar(45) DEFAULT NULL,
   PRIMARY KEY (`transactionId`),
-  KEY `condominiumId` (`condominiumId`),
-  CONSTRAINT `transactions_ibfk_1` FOREIGN KEY (`condominiumId`) REFERENCES `condominiums` (`condominiumId`)
+  KEY `mymoneyId` (`mymoneyId`),
+  CONSTRAINT `transactions_ibfk_1` FOREIGN KEY (`mymoneyId`) REFERENCES `condominiums` (`mymoneyId`)
 ) ENGINE=InnoDB AUTO_INCREMENT=1956 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
@@ -366,7 +366,7 @@ DROP TABLE IF EXISTS `userbankaccounts`;
 CREATE TABLE `userbankaccounts` (
   `userBankAccountId` int NOT NULL AUTO_INCREMENT,
   `deleted` varchar(1) DEFAULT NULL,
-  `condominiumId` int DEFAULT NULL,
+  `mymoneyId` int DEFAULT NULL,
   `user` varchar(45) NOT NULL,
   `lastUpdate` varchar(40) DEFAULT NULL,
   `userId` int DEFAULT NULL,
@@ -387,7 +387,7 @@ CREATE TABLE `users` (
   `userId` int NOT NULL AUTO_INCREMENT,
   `deleted` varchar(1) DEFAULT NULL,
   `resident` varchar(1) DEFAULT 'Y' COMMENT 'Y = active user\\nN = User is not activ',
-  `condominiumId` int DEFAULT NULL,
+  `mymoneyId` int DEFAULT NULL,
   `user` varchar(50) NOT NULL,
   `lastUpdate` varchar(40) DEFAULT NULL,
   `email` varchar(45) NOT NULL,

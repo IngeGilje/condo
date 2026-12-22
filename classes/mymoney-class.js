@@ -32,7 +32,7 @@ class MyMoney {
   minusNineNine = -999999998;
 
   // User info
-  condominiumId = Number(sessionStorage.getItem("condominiumId"));
+  mymoneyId = Number(sessionStorage.getItem("mymoneyId"));
   user = sessionStorage.getItem("user");
   securityLevel = Number(sessionStorage.getItem("securityLevel"));
   userId = Number(sessionStorage.getItem("userId"));
@@ -828,8 +828,8 @@ class MyMoney {
   showVerticalMenu(className, arrayMenu, label, securityLevel) {
 
     const URL = (this.serverStatus === 1)
-      ? 'http://ingegilje.no/'
-      : 'http://localhost/';
+      ? 'http://ingegilje.no/mymoney/'
+      : 'http://localhost:3002/';
 
     let html = `
     <!-- start showVerticalMenu -->
@@ -1607,7 +1607,7 @@ function exitIfNoActivity() {
 
     const URL = (this.serverStatus === 1)
       ? 'http://ingegilje.no/login.html'
-      : 'http://localhost/login.html';
+      : 'http://localhost:8081/login.html';
     window.location.href = URL;
 
     //window.location.href =

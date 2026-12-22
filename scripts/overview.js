@@ -26,12 +26,12 @@ async function main() {
 
     // Validate LogIn
     securityLevel = sessionStorage.getItem("securityLevel");
-    if ((objDues.condominiumId === 0) || (objDues.user === null)) {
+    if ((objDues.mymoneyId === 0) || (objDues.user === null)) {
 
       // LogIn is not valid
       const URL = (objUsers.serverStatus === 1)
         ? 'http://ingegilje.no/login.html'
-        : 'http://localhost/login.html';
+        : 'http://localhost:8081/login.html';
       window.location.href = URL;
     } else {
 
@@ -40,10 +40,10 @@ async function main() {
       document.querySelector('.menuVertical').innerHTML = html;
 
       const resident = 'Y';
-      await objUsers.loadUsersTable(objDues.condominiumId, resident, objDues.nineNine);
-      await objAppartments.loadAppartmentsTable(objDues.condominiumId);
+      await objUsers.loadUsersTable(objDues.mymoneyId, resident, objDues.nineNine);
+      await objAppartments.loadAppartmentsTable(objDues.mymoneyId);
       //const fixedCost = 'A';
-      await objAccounts.loadAccountsTable(objDues.condominiumId);
+      await objAccounts.loadAccountsTable(objDues.mymoneyId);
 
       // Show filter
       // get current appartment id
@@ -61,10 +61,10 @@ async function main() {
       fromDate = objDues.formatDateToNumber(fromDate);
       let toDate = document.querySelector('.filterToDate').value;
       toDate = objDues.formatDateToNumber(toDate);
-      await objDues.loadDuesTable(objDues.condominiumId);
+      await objDues.loadDuesTable(objDues.mymoneyId);
       //const orderBy = 'date DESC';
-      //await objTransactions.loadTransactionsTable(orderBy, objTransactions.condominiumId, deleted, appartmentId, objDues.nineNine, objDues.nineNine, 0, fromDate, toDate);
-      await objTransactions.loadTransactionsTable(objTransactions.condominiumId);
+      //await objTransactions.loadTransactionsTable(orderBy, objTransactions.mymoneyId, deleted, appartmentId, objDues.nineNine, objDues.nineNine, 0, fromDate, toDate);
+      await objTransactions.loadTransactionsTable(objTransactions.mymoneyId);
       objTransactions.arrayTransactions.sort((a, b) => b.date - a.date);
 
       // Show dues
@@ -107,9 +107,9 @@ async function events() {
       let toDate = document.querySelector('.filterToDate').value;
       toDate = formatISODateToNumber(toDate);
 
-      await objDues.loadDuesTable(objDues.condominiumId);
+      await objDues.loadDuesTable(objDues.mymoneyId);
       //const orderBy = 'appartmentId ASC';
-      //await objTransactions.loadTransactionsTable(orderBy, objDues.condominiumId, deleted, appartmentId, objDues.nineNine, objDues.nineNine, 0, fromDate, toDate);
+      //await objTransactions.loadTransactionsTable(orderBy, objDues.mymoneyId, deleted, appartmentId, objDues.nineNine, objDues.nineNine, 0, fromDate, toDate);
 
       // Show dues
       showDues();
@@ -127,8 +127,8 @@ async function events() {
     if (event.target.classList.contains('logOut')) {
 
       let url = (objDues.serverStatus === 1)
-        ? 'http://ingegilje.no/'
-        : 'http://localhost/';
+        ? 'http://ingegilje.no/mymoney/'
+        : 'http://localhost:3002/';
       url = `${url}login.html`;
       window.location.href = url;
     };

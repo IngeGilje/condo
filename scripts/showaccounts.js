@@ -30,12 +30,12 @@ async function main() {
   if (await objUsers.checkServer()) {
 
     // Validate LogIn
-    if ((objAccounts.condominiumId === 0) || (objAccounts.user === null)) {
+    if ((objAccounts.mymoneyId === 0) || (objAccounts.user === null)) {
 
       // LogIn is not valid
       const URL = (objUsers.serverStatus === 1)
         ? 'http://ingegilje.no/login.html'
-        : 'http://localhost/login.html';
+        : 'http://localhost:8081/login.html';
       window.location.href = URL;
     } else {
 
@@ -44,9 +44,9 @@ async function main() {
       document.querySelector('.menuVertical').innerHTML = html;
 
       let resident = 'Y';
-      await objUsers.loadUsersTable(objAccounts.condominiumId, resident, objAccounts.nineNine);
+      await objUsers.loadUsersTable(objAccounts.mymoneyId, resident, objAccounts.nineNine);
       //if (paramFixedCost !== 'Y' && paramFixedCost !== 'N') paramFixedCost = 'A';
-      await objAccounts.loadAccountsTable(objAccounts.condominiumId);
+      await objAccounts.loadAccountsTable(objAccounts.mymoneyId);
 
       // Show filter
       showFilter(paramFixedCost);
@@ -75,7 +75,7 @@ async function events() {
       if (fixedCost === constFixedCost) fixedCost = 'Y';
       if (fixedCost === constVariableCost) fixedCost = 'N';
       */
-      await objAccounts.loadAccountsTable(objAccounts.condominiumId);
+      await objAccounts.loadAccountsTable(objAccounts.mymoneyId);
 
       // Show account
       showAccounts();
@@ -108,8 +108,8 @@ async function events() {
       //if (fixedCost !== 'Y' && fixedCost !== 'N') fixedCost = 'A';
 
       let URL = (objAccounts.serverStatus === 1)
-        ? 'http://ingegilje.no/'
-        : 'http://localhost/';
+        ? 'http://ingegilje.no/mymoney/'
+        : 'http://localhost:3002/';
       URL = `${URL}account.html?backApplication=${applicationName}.html&accountId=${accountId}&fixedCost=${fixedCost}`;
       window.location.href = URL;
     };

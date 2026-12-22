@@ -1,7 +1,7 @@
 
 // Run with: node server.js
 
-// const serverStatus = 1;  // http://ingegilje.no on web server
+// const serverStatus = 1;  // 	https://ingegilje.no/mymoney/api/ on web server
 // const serverStatus = 2;  // http://localhost on development PC
 const serverStatus = 2;
 
@@ -40,7 +40,7 @@ app.use(session({
 
 // Check if server (this server) is running
 let routePath = "";
-if (serverStatus === 1) routePath = "/api/health";
+if (serverStatus === 1) routePath = "/mymoney/api/health";
 if (serverStatus === 2) routePath = "/health";
 app.post(routePath, async (req, res) => {
   res.status(200).send('OK');
@@ -49,7 +49,7 @@ app.post(routePath, async (req, res) => {
 // Get information from the session
 //app.post("/profile", (req, res) => {
 routePath = "";
-if (serverStatus === 1) routePath = "/api/profile";
+if (serverStatus === 1) routePath = "/mymoney/api/profile";
 if (serverStatus === 2) routePath = "/profile";
 app.post(routePath, async (req, res) => {
 
@@ -58,7 +58,7 @@ app.post(routePath, async (req, res) => {
       username: req.session.username,
       securityLevel: req.session.securityLevel,
       userId: req.session.userId,
-      condominiumId: req.session.condominiumId
+      mymoneyId: req.session.mymoneyId
     });
   } else {
     res.status(401).json({ error: "No session data found" });
@@ -67,13 +67,13 @@ app.post(routePath, async (req, res) => {
 
 // Start the server
 app.listen(3002, () => {
-  if (serverStatus === 1) console.log("🚀 Server running at /api/health");
+  if (serverStatus === 1) console.log("🚀 Server running at /mymoney/api");
   if (serverStatus === 2) console.log("🚀 Server running at http://localhost:3002");
 });
 
 // Get current user info
 routePath = "";
-if (serverStatus === 1) routePath = "/api/me";
+if (serverStatus === 1) routePath = "/mymoney/api/me";
 if (serverStatus === 2) routePath = "/me";
 app.post(routePath, async (req, res) => {
 
@@ -89,7 +89,7 @@ app.post(routePath, async (req, res) => {
 // Destroy / clear session
 //app.post("/logout", (req, res) => {
 routePath = "";
-if (serverStatus === 1) routePath = "/api/logout";
+if (serverStatus === 1) routePath = "/mymoney/api/logout";
 if (serverStatus === 2) routePath = "/logout";
 app.post(routePath, async (req, res) => {
 
@@ -148,7 +148,7 @@ async function main() {
     // validate user
     //app.post("/login", async (req, res) => {
     routePath = "";
-    if (serverStatus === 1) routePath = "/api/login";
+    if (serverStatus === 1) routePath = "/mymoney/api/login";
     if (serverStatus === 2) routePath = "/login";
     app.post(routePath, async (req, res) => {
 
@@ -183,7 +183,7 @@ async function main() {
     // Updte voucher file name
     //app.post("/updateVoucherFileName", async (req, res) => {
     routePath = "";
-    if (serverStatus === 1) routePath = "/api/updateVoucherFileName";
+    if (serverStatus === 1) routePath = "/mymoney/api/updateVoucherFileName";
     if (serverStatus === 2) routePath = "/updateVoucherFileName";
     app.post(routePath, async (req, res) => {
 
@@ -218,7 +218,7 @@ async function main() {
     // Check if file exist
     //app.post("/checkIfFileExist", async (req, res) => {
     routePath = "";
-    if (serverStatus === 1) routePath = "/api/checkIfFileExist";
+    if (serverStatus === 1) routePath = "/mymoney/api/checkIfFileExist";
     if (serverStatus === 2) routePath = "/checkIfFileExist";
     app.post(routePath, async (req, res) => {
 
@@ -243,7 +243,7 @@ async function main() {
 
     // Requests for accounts
     routePath = "";
-    if (serverStatus === 1) routePath = "/api/accounts";
+    if (serverStatus === 1) routePath = "/mymoney/api/accounts";
     if (serverStatus === 2) routePath = "/accounts";
     app.post(routePath, async (req, res) => {
 
@@ -254,14 +254,14 @@ async function main() {
 
         case 'select': {
 
-          const condominiumId = Number(req.body.condominiumId);
+          const mymoneyId = Number(req.body.mymoneyId);
           //const fixedCost = req.body.fixedCost;
 
           try {
 
             let SQLquery = `
             SELECT * FROM accounts
-            WHERE condominiumId = ${condominiumId}
+            WHERE mymoneyId = ${mymoneyId}
             AND deleted <> 'Y'`;
             //if (fixedCost === 'Y' || fixedCost === 'N') SQLquery += ` AND fixedCost = '${fixedCost}'`;
             SQLquery += ` ORDER BY name ASC, accountId ASC;`;
@@ -281,13 +281,13 @@ async function main() {
 
         case 'highestAccountId': {
 
-          const condominiumId = Number(req.body.condominiumId);
+          const mymoneyId = Number(req.body.mymoneyId);
 
           try {
 
             let SQLquery = `
             SELECT * FROM mymoney.accounts
-            WHERE condominiumId = ${condominiumId}
+            WHERE mymoneyId = ${mymoneyId}
             AND deleted <> 'Y'
             ORDER BY accountId DESC
             LIMIT 1;`;
@@ -338,7 +338,7 @@ async function main() {
 
           try {
 
-            const condominiumId = req.body.condominiumId;
+            const mymoneyId = req.body.mymoneyId;
             const user = req.body.user;
             const accountName = req.body.accountName;
             const fixedCost = req.body.fixedCost;
@@ -348,7 +348,7 @@ async function main() {
               `
                 INSERT INTO mymoney.accounts (
                   deleted,
-                  condominiumId,
+                  mymoneyId,
                   user,
                   lastUpdate,
                   name,
@@ -356,7 +356,7 @@ async function main() {
                 ) 
                 VALUES (
                   'N',
-                  ${condominiumId},
+                  ${mymoneyId},
                   '${user}',
                   '${lastUpdate}',
                   '${accountName}',
@@ -409,7 +409,7 @@ async function main() {
 
     // Requests for users tabel
     routePath = "";
-    if (serverStatus === 1) routePath = "/api/users";
+    if (serverStatus === 1) routePath = "/mymoney/api/users";
     if (serverStatus === 2) routePath = "/users";
     app.post(routePath, async (req, res) => {
 
@@ -420,7 +420,7 @@ async function main() {
 
         case 'select': {
 
-          const condominiumId = Number(req.body.condominiumId);
+          const mymoneyId = Number(req.body.mymoneyId);
           const resident = req.body.resident;
           const userId = req.body.userId;
           try {
@@ -429,7 +429,7 @@ async function main() {
             SELECT * FROM users
               WHERE deleted <> 'Y'`;
 
-            if (Number(condominiumId) !== nineNine) SQLquery += ` AND condominiumId = ${condominiumId}`;
+            if (Number(mymoneyId) !== nineNine) SQLquery += ` AND mymoneyId = ${mymoneyId}`;
             if (resident === 'Y' || resident === 'N') SQLquery += ` AND resident = '${resident}'`;
             if (Number(userId) !== nineNine) SQLquery += ` AND userId = ${userId}`;
             SQLquery += ` ORDER BY firstName`;
@@ -449,13 +449,13 @@ async function main() {
 
         case 'highestUserId': {
 
-          const condominiumId = Number(req.body.condominiumId);
+          const mymoneyId = Number(req.body.mymoneyId);
 
           try {
 
             let SQLquery = `
             SELECT * FROM users
-            WHERE condominiumId = ${condominiumId}
+            WHERE mymoneyId = ${mymoneyId}
             AND deleted <> 'Y'
             ORDER BY userId DESC
             LIMIT 1;`;
@@ -499,7 +499,7 @@ async function main() {
             const resident = req.body.resident;
             const userId = req.body.userId;
             const user = req.body.user;
-            const condominiumId = req.body.condominiumId;
+            const mymoneyId = req.body.mymoneyId;
             const email = req.body.email;
             const appartmentId = Number(req.body.appartmentId);
             const firstName = req.body.firstName;
@@ -511,7 +511,7 @@ async function main() {
             SET
               resident = '${resident}',
               user = '${user}',
-              condominiumId = '${condominiumId}',
+              mymoneyId = '${mymoneyId}',
               lastUpdate = '${lastUpdate}',
               email = '${email}',
               appartmentId = ${appartmentId},
@@ -587,7 +587,7 @@ async function main() {
 
           try {
 
-            const condominiumId = req.body.condominiumId;
+            const mymoneyId = req.body.mymoneyId;
             const resident = req.body.resident;
             const user = req.body.user;
 
@@ -604,7 +604,7 @@ async function main() {
             INSERT INTO users(
             deleted,
             resident,
-            condominiumId,
+            mymoneyId,
             user,
             lastUpdate,
             email,
@@ -618,7 +618,7 @@ async function main() {
           VALUES(
             'N',
             '${resident}',
-            ${condominiumId},
+            ${mymoneyId},
             '${user}',
             '${lastUpdate}',
             '${email}',
@@ -714,7 +714,7 @@ async function main() {
 
     // Requests for bank accounts
     routePath = "";
-    if (serverStatus === 1) routePath = "/api/bankaccounts";
+    if (serverStatus === 1) routePath = "/mymoney/api/bankaccounts";
     if (serverStatus === 2) routePath = "/bankaccounts";
     app.post(routePath, async (req, res) => {
 
@@ -724,14 +724,14 @@ async function main() {
       switch (action) {
 
         case 'select': {
-          const condominiumId = Number(req.body.condominiumId);
+          const mymoneyId = Number(req.body.mymoneyId);
           //const bankAccountId = Number(req.body.bankAccountId);
 
           try {
 
             let SQLquery = `
             SELECT * FROM mymoney.bankaccounts
-            WHERE condominiumId = ${condominiumId}
+            WHERE mymoneyId = ${mymoneyId}
             AND deleted <> 'Y'
             ORDER BY bankAccountId;
             `;
@@ -751,13 +751,13 @@ async function main() {
 
         case 'highestBankAccountId': {
 
-          const condominiumId = Number(req.body.condominiumId);
+          const mymoneyId = Number(req.body.mymoneyId);
 
           try {
 
             let SQLquery = `
             SELECT * FROM mymoney.bankaccounts
-            WHERE condominiumId = ${condominiumId}
+            WHERE mymoneyId = ${mymoneyId}
             AND deleted <> 'Y'
             ORDER BY bankAccountId DESC
             LIMIT 1;`;
@@ -818,7 +818,7 @@ async function main() {
 
           try {
 
-            const condominiumId = req.body.condominiumId;
+            const mymoneyId = req.body.mymoneyId;
             const user = req.body.user;
 
             const bankAccount = req.body.bankAccount;
@@ -832,7 +832,7 @@ async function main() {
             const SQLquery = `
             INSERT INTO mymoney.bankaccounts(
               deleted,
-              condominiumId,
+              mymoneyId,
               user,
               lastUpdate,
               bankAccount,
@@ -843,7 +843,7 @@ async function main() {
               closingBalanceDate
             ) VALUES(
               'N',
-              ${condominiumId},
+              ${mymoneyId},
               '${user}',
               '${lastUpdate}',
               '${bankAccount}',
@@ -903,7 +903,7 @@ async function main() {
 
     // Requests for condominiums table
     routePath = "";
-    if (serverStatus === 1) routePath = "/api/condominiums";
+    if (serverStatus === 1) routePath = "/mymoney/api/condominiums";
     if (serverStatus === 2) routePath = "/condominiums";
     app.post(routePath, async (req, res) => {
 
@@ -919,7 +919,7 @@ async function main() {
             const SQLquery = `
             SELECT * FROM mymoney.condominiums
             WHERE deleted <> 'Y'
-            ORDER BY condominiumId;`;
+            ORDER BY mymoneyId;`;
 
             console.log('SQLquery :', SQLquery);
             const [rows] = await mySqlDB.query(SQLquery);
@@ -934,17 +934,17 @@ async function main() {
           break;
         }
 
-        case 'highestCondominiumId': {
+        case 'highestmymoneyId': {
 
-          const condominiumId = Number(req.body.condominiumId);
+          const mymoneyId = Number(req.body.mymoneyId);
 
           try {
 
             let SQLquery = `
             SELECT * FROM mymoney.condominiums
-            WHERE condominiumId = ${condominiumId}
+            WHERE mymoneyId = ${mymoneyId}
             AND deleted <> 'Y'
-            ORDER BY condominiumId DESC
+            ORDER BY mymoneyId DESC
             LIMIT 1;`;
 
             console.log('SQLquery :', SQLquery);
@@ -964,7 +964,7 @@ async function main() {
 
           try {
 
-            const condominiumId = req.body.condominiumId;
+            const mymoneyId = req.body.mymoneyId;
             const user = req.body.user;
 
             const name = req.body.name;
@@ -1001,7 +1001,7 @@ async function main() {
               importPath = '${importPath}',
               fromMonth = ${fromMonth},
               toMonth = ${toMonth}
-            WHERE condominiumId = ${condominiumId};`;
+            WHERE mymoneyId = ${mymoneyId};`;
 
             console.log('SQLquery :', SQLquery);
             const [rows] = await mySqlDB.query(SQLquery);
@@ -1096,7 +1096,7 @@ async function main() {
 
             const user = req.body.user;
 
-            const condominiumId = req.body.condominiumId;
+            const mymoneyId = req.body.mymoneyId;
 
             // Delete table
             const SQLquery = `
@@ -1105,7 +1105,7 @@ async function main() {
               deleted = 'Y',
               user = '${user}',
               lastUpdate = '${lastUpdate}'
-            WHERE condominiumId = ${condominiumId};`;
+            WHERE mymoneyId = ${mymoneyId};`;
 
             console.log('SQLquery :', SQLquery);
             const [rows] = await mySqlDB.query(SQLquery);
@@ -1125,7 +1125,7 @@ async function main() {
 
     // Requests for budgets table
     routePath = "";
-    if (serverStatus === 1) routePath = "/api/budgets";
+    if (serverStatus === 1) routePath = "/mymoney/api/budgets";
     if (serverStatus === 2) routePath = "/budgets";
     app.post(routePath, async (req, res) => {
 
@@ -1137,13 +1137,13 @@ async function main() {
 
           try {
 
-            const condominiumId = req.body.condominiumId;
+            const mymoneyId = req.body.mymoneyId;
             const year = Number(req.body.year);
             const accountId = Number(req.body.accountId);
 
             let SQLquery = `
               SELECT * FROM mymoney.budgets
-              WHERE condominiumId = ${condominiumId}
+              WHERE mymoneyId = ${mymoneyId}
               AND deleted <> 'Y'`;
 
             if (year !== nineNine) {
@@ -1174,13 +1174,13 @@ async function main() {
 
         case 'highestBudgetId': {
 
-          const condominiumId = Number(req.body.condominiumId);
+          const mymoneyId = Number(req.body.mymoneyId);
 
           try {
 
             let SQLquery = `
             SELECT * FROM mymoney.budgets
-            WHERE condominiumId = ${condominiumId}
+            WHERE mymoneyId = ${mymoneyId}
             AND deleted <> 'Y'
             ORDER BY budgetId DESC
             LIMIT 1;`;
@@ -1239,7 +1239,7 @@ async function main() {
 
           try {
 
-            const condominiumId = req.body.condominiumId;
+            const mymoneyId = req.body.mymoneyId;
             const user = req.body.user;
 
             const accountId = req.body.accountId;
@@ -1251,7 +1251,7 @@ async function main() {
             const SQLquery = `
               INSERT INTO mymoney.budgets(
                 deleted,
-                condominiumId,
+                mymoneyId,
                 user,
                 lastUpdate,
                 accountId,
@@ -1260,7 +1260,7 @@ async function main() {
                 text
               ) VALUES(
                 'N',
-                ${condominiumId},
+                ${mymoneyId},
                 '${user}',
                 '${lastUpdate}',
                 ${accountId},
@@ -1315,7 +1315,7 @@ async function main() {
 
     // Requests for dues table
     routePath = "";
-    if (serverStatus === 1) routePath = "/api/dues";
+    if (serverStatus === 1) routePath = "/mymoney/api/dues";
     if (serverStatus === 2) routePath = "/dues";
     app.post(routePath, async (req, res) => {
 
@@ -1327,11 +1327,11 @@ async function main() {
         case 'select': {
 
           try {
-            const condominiumId = req.body.condominiumId;
+            const mymoneyId = req.body.mymoneyId;
 
             let SQLquery = `
             SELECT * FROM mymoney.dues
-            WHERE condominiumId = ${condominiumId}
+            WHERE mymoneyId = ${mymoneyId}
             AND deleted <> 'Y'
             ORDER BY appartmentId, date DESC;
             `;
@@ -1351,13 +1351,13 @@ async function main() {
 
         case 'highestDueId': {
 
-          const condominiumId = Number(req.body.condominiumId);
+          const mymoneyId = Number(req.body.mymoneyId);
 
           try {
 
             let SQLquery = `
             SELECT * FROM mymoney.dues
-            WHERE condominiumId = ${condominiumId}
+            WHERE mymoneyId = ${mymoneyId}
             AND deleted <> 'Y'
             ORDER BY dueId DESC
             LIMIT 1;`;
@@ -1421,7 +1421,7 @@ async function main() {
 
           try {
 
-            const condominiumId = req.body.condominiumId;
+            const mymoneyId = req.body.mymoneyId;
             const user = req.body.user;
             const appartmentId = Number(req.body.appartmentId);
             const accountId = req.body.accountId;
@@ -1435,7 +1435,7 @@ async function main() {
             const SQLquery = `
             INSERT INTO mymoney.dues(
               deleted,
-              condominiumId,
+              mymoneyId,
               user,
               lastUpdate,
               appartmentId,
@@ -1447,7 +1447,7 @@ async function main() {
               text
             ) VALUES(
               'N',
-              ${condominiumId},
+              ${mymoneyId},
               '${user}',
               '${lastUpdate}',
               ${appartmentId},
@@ -1504,7 +1504,7 @@ async function main() {
 
     // Requests for appartments
     routePath = "";
-    if (serverStatus === 1) routePath = "/api/appartments";
+    if (serverStatus === 1) routePath = "/mymoney/api/appartments";
     if (serverStatus === 2) routePath = "/appartments";
     app.post(routePath, async (req, res) => {
 
@@ -1517,11 +1517,11 @@ async function main() {
 
           try {
 
-            const condominiumId = Number(req.body.condominiumId);
+            const mymoneyId = Number(req.body.mymoneyId);
 
             let SQLquery = `
             SELECT * FROM mymoney.appartments
-            WHERE condominiumId = ${condominiumId}
+            WHERE mymoneyId = ${mymoneyId}
             AND deleted <> 'Y'`;
             //if (appartmentId !== nineNine) SQLquery += ` AND appartmentId = ${appartmentId}`;
             SQLquery += ` ORDER BY appartmentId;`;
@@ -1542,13 +1542,13 @@ async function main() {
 
         case 'highestCondoId': {
 
-          const condominiumId = Number(req.body.condominiumId);
+          const mymoneyId = Number(req.body.mymoneyId);
 
           try {
 
             let SQLquery = `
             SELECT * FROM mymoney.appartments
-            WHERE condominiumId = ${condominiumId}
+            WHERE mymoneyId = ${mymoneyId}
             AND deleted <> 'Y'
             ORDER BY appartmentId DESC
             LIMIT 1;`;
@@ -1610,7 +1610,7 @@ async function main() {
 
           try {
 
-            const condominiumId = req.body.condominiumId;
+            const mymoneyId = req.body.mymoneyId;
             const user = req.body.user;
             const name = req.body.name;
             const street = req.body.street;
@@ -1623,7 +1623,7 @@ async function main() {
             const SQLquery = `
             INSERT INTO mymoney.appartments(
               deleted,
-              condominiumId,
+              mymoneyId,
               user,
               lastUpdate,
               name,
@@ -1634,7 +1634,7 @@ async function main() {
               squareMeters
             ) VALUES(
               'N',
-              ${condominiumId},
+              ${mymoneyId},
               '${user}',
               '${lastUpdate}',
               '${name}',
@@ -1693,7 +1693,7 @@ async function main() {
 
     // Requests for user bank account
     routePath = "";
-    if (serverStatus === 1) routePath = "/api/userbankaccounts";
+    if (serverStatus === 1) routePath = "/mymoney/api/userbankaccounts";
     if (serverStatus === 2) routePath = "/userbankaccounts";
     app.post(routePath, async (req, res) => {
 
@@ -1704,7 +1704,7 @@ async function main() {
 
         case 'select': {
 
-          const condominiumId = Number(req.body.condominiumId);
+          const mymoneyId = Number(req.body.mymoneyId);
           const userId = Number(req.body.userId);
           const accountId = Number(req.body.accountId);
 
@@ -1712,7 +1712,7 @@ async function main() {
 
             let SQLquery = `
             SELECT * FROM mymoney.userbankaccounts
-            WHERE condominiumId = ${condominiumId}
+            WHERE mymoneyId = ${mymoneyId}
               AND deleted <> 'Y'`;
             if (userId !== nineNine) SQLquery += ` AND userId = ${userId} `;
             if (accountId !== nineNine) SQLquery += ` AND accountId = ${accountId} `;
@@ -1733,13 +1733,13 @@ async function main() {
 
         case 'highestUserBankAccountId': {
 
-          const condominiumId = Number(req.body.condominiumId);
+          const mymoneyId = Number(req.body.mymoneyId);
 
           try {
 
             let SQLquery = `
             SELECT * FROM mymoney.userBankAccounts
-            WHERE condominiumId = ${condominiumId}
+            WHERE mymoneyId = ${mymoneyId}
             AND deleted <> 'Y'
             ORDER BY userBankAccountId DESC
             LIMIT 1;`;
@@ -1795,7 +1795,7 @@ async function main() {
 
           try {
 
-            const condominiumId = req.body.condominiumId;
+            const mymoneyId = req.body.mymoneyId;
             const user = req.body.user;
             const userId = req.body.userId;
             const accountId = req.body.accountId;
@@ -1806,7 +1806,7 @@ async function main() {
             const SQLquery = `
             INSERT INTO mymoney.userBankAccounts(
               deleted,
-              condominiumId,
+              mymoneyId,
               user,
               lastUpdate,
               userId,
@@ -1814,7 +1814,7 @@ async function main() {
               bankAccount
             ) VALUES(
               'N',
-              ${condominiumId},
+              ${mymoneyId},
               '${user}',
               '${lastUpdate}',
               ${userId},
@@ -1871,7 +1871,7 @@ async function main() {
 
     // Requests for supplier
     routePath = "";
-    if (serverStatus === 1) routePath = "/api/suppliers";
+    if (serverStatus === 1) routePath = "/mymoney/api/suppliers";
     if (serverStatus === 2) routePath = "/suppliers";
     app.post(routePath, async (req, res) => {
 
@@ -1883,13 +1883,13 @@ async function main() {
 
         case 'select': {
 
-          const condominiumId = Number(req.body.condominiumId);
+          const mymoneyId = Number(req.body.mymoneyId);
 
           try {
 
             const SQLquery = `
               SELECT * FROM mymoney.suppliers
-              WHERE condominiumId = ${condominiumId}
+              WHERE mymoneyId = ${mymoneyId}
                 AND deleted <> 'Y'
               ORDER BY supplierId;
             `;
@@ -1909,13 +1909,13 @@ async function main() {
 
         case 'highestSupplierId': {
 
-          const condominiumId = Number(req.body.condominiumId);
+          const mymoneyId = Number(req.body.mymoneyId);
 
           try {
 
             let SQLquery = `
             SELECT * FROM mymoney.suppliers
-            WHERE condominiumId = ${condominiumId}
+            WHERE mymoneyId = ${mymoneyId}
             AND deleted <> 'Y'
             ORDER BY supplierId DESC
             LIMIT 1;`;
@@ -1992,7 +1992,7 @@ async function main() {
 
           try {
 
-            const condominiumId = req.body.condominiumId;
+            const mymoneyId = req.body.mymoneyId;
             const user = req.body.user;
             const email = req.body.email;
             const name = req.body.name;
@@ -2012,7 +2012,7 @@ async function main() {
             const SQLquery = `
               INSERT INTO suppliers(
                 deleted,
-                condominiumId,
+                mymoneyId,
                 user,
                 lastUpdate,
                 name,
@@ -2030,7 +2030,7 @@ async function main() {
                 textAccountId
               ) VALUES(
                 'N',
-                ${condominiumId},
+                ${mymoneyId},
                 '${user}',
                 '${lastUpdate}',
                 '${name}',
@@ -2097,7 +2097,7 @@ async function main() {
 
     // Requests for transactions
     routePath = "";
-    if (serverStatus === 1) routePath = "/api/transactions";
+    if (serverStatus === 1) routePath = "/mymoney/api/transactions";
     if (serverStatus === 2) routePath = "/transactions";
     app.post(routePath, async (req, res) => {
 
@@ -2108,13 +2108,13 @@ async function main() {
 
         case 'select': {
 
-          const condominiumId = Number(req.body.condominiumId);
+          const mymoneyId = Number(req.body.mymoneyId);
 
           try {
 
             let SQLquery = `
             SELECT * FROM mymoney.transactions 
-            WHERE condominiumId = ${condominiumId};
+            WHERE mymoneyId = ${mymoneyId};
             `;
 
             console.log('SQLquery: ', SQLquery);
@@ -2132,13 +2132,13 @@ async function main() {
 
         case 'highestTransactionId': {
 
-          const condominiumId = Number(req.body.condominiumId);
+          const mymoneyId = Number(req.body.mymoneyId);
 
           try {
 
             let SQLquery = `
             SELECT * FROM mymoney.transactions
-            WHERE condominiumId = ${condominiumId}
+            WHERE mymoneyId = ${mymoneyId}
             AND deleted <> 'Y'
             ORDER BY transactionId DESC
             LIMIT 1;`;
@@ -2205,7 +2205,7 @@ async function main() {
 
           try {
 
-            const condominiumId = req.body.condominiumId;
+            const mymoneyId = req.body.mymoneyId;
             const user = req.body.user;
 
             const appartmentId = Number(req.body.appartmentId);
@@ -2221,7 +2221,7 @@ async function main() {
             const SQLquery = `
             INSERT INTO mymoney.transactions(
               deleted,
-              condominiumId,
+              mymoneyId,
               user,
               lastUpdate,
               appartmentId,
@@ -2234,7 +2234,7 @@ async function main() {
               text
             ) VALUES(
               'N',
-              ${condominiumId},
+              ${mymoneyId},
               '${user}',
               '${lastUpdate}',
               ${appartmentId},
@@ -2293,7 +2293,7 @@ async function main() {
 
     // bank account transaction csv file
     routePath = "";
-    if (serverStatus === 1) routePath = "/api/importFile";
+    if (serverStatus === 1) routePath = "/mymoney/api/importFile";
     if (serverStatus === 2) routePath = "/importFile";
     app.post(routePath, async (req, res) => {
 
@@ -2315,7 +2315,7 @@ async function main() {
 
   // Requests for remoteheatings table
   routePath = "";
-  if (serverStatus === 1) routePath = "/api/remoteheatings";
+  if (serverStatus === 1) routePath = "/mymoney/api/remoteheatings";
   if (serverStatus === 2) routePath = "/remoteheatings";
   app.post(routePath, async (req, res) => {
 
@@ -2328,11 +2328,11 @@ async function main() {
 
         try {
 
-          const condominiumId = req.body.condominiumId;
+          const mymoneyId = req.body.mymoneyId;
 
           let SQLquery = `
           SELECT * FROM mymoney.remoteheatings
-          WHERE condominiumId = ${condominiumId} 
+          WHERE mymoneyId = ${mymoneyId} 
           AND deleted <> 'Y'
           ORDER BY date DESC;
           `;
@@ -2352,13 +2352,13 @@ async function main() {
 
       case 'highestRemoteHeatingId': {
 
-        const condominiumId = Number(req.body.condominiumId);
+        const mymoneyId = Number(req.body.mymoneyId);
 
         try {
 
           let SQLquery = `
             SELECT * FROM mymoney.remoteheatings
-            WHERE condominiumId = ${condominiumId}
+            WHERE mymoneyId = ${mymoneyId}
             AND deleted <> 'Y'
             ORDER BY remoteHeatingId DESC
             LIMIT 1;`;
@@ -2420,7 +2420,7 @@ async function main() {
         try {
 
           const user = req.body.user;
-          const condominiumId = req.body.condominiumId;
+          const mymoneyId = req.body.mymoneyId;
           const appartmentId = Number(req.body.appartmentId);
           const date = req.body.date;
           const kilowattHour = req.body.kilowattHour;
@@ -2431,7 +2431,7 @@ async function main() {
           const SQLquery = `
           INSERT INTO mymoney.remoteheatings(
             deleted,
-            condominiumId,
+            mymoneyId,
             user,
             lastUpdate,
             appartmentId,
@@ -2441,7 +2441,7 @@ async function main() {
             text
           ) VALUES(
             'N',
-            ${condominiumId},
+            ${mymoneyId},
             '${user}',
             '${lastUpdate}',
             ${appartmentId},
@@ -2498,7 +2498,7 @@ async function main() {
 
   // Requests for remoteheatingprices table
   routePath = "";
-  if (serverStatus === 1) routePath = "/api/remoteheatingprices";
+  if (serverStatus === 1) routePath = "/mymoney/api/remoteheatingprices";
   if (serverStatus === 2) routePath = "/remoteheatingprices";
   app.post(routePath, async (req, res) => {
 
@@ -2511,11 +2511,11 @@ async function main() {
 
         try {
 
-          const condominiumId = req.body.condominiumId;
+          const mymoneyId = req.body.mymoneyId;
 
           let SQLquery = `
           SELECT * FROM mymoney.remoteheatingprices
-          WHERE condominiumId = ${condominiumId} 
+          WHERE mymoneyId = ${mymoneyId} 
           AND deleted <> 'Y'`;
           SQLquery += ` ORDER BY year; `;
 
@@ -2534,13 +2534,13 @@ async function main() {
 
       case 'highestRemoteHeatingPriceId': {
 
-        const condominiumId = Number(req.body.condominiumId);
+        const mymoneyId = Number(req.body.mymoneyId);
 
         try {
 
           let SQLquery = `
           SELECT * FROM mymoney.remoteheatingprices
-          WHERE condominiumId = ${condominiumId}
+          WHERE mymoneyId = ${mymoneyId}
           AND deleted <> 'Y'
           ORDER BY remoteHeatingPriceId DESC
           LIMIT 1;`;
@@ -2596,7 +2596,7 @@ async function main() {
         try {
 
           const user = req.body.user;
-          const condominiumId = req.body.condominiumId;
+          const mymoneyId = req.body.mymoneyId;
           const year = req.body.year;
           const priceKilowattHour = req.body.priceKilowattHour;
 
@@ -2604,14 +2604,14 @@ async function main() {
           const SQLquery = `
           INSERT INTO mymoney.remoteheatingprices(
             deleted,
-            condominiumId,
+            mymoneyId,
             user,
             lastUpdate,
             year,
             priceKilowattHour
           ) VALUES(
             'N',
-            ${condominiumId},
+            ${mymoneyId},
             '${user}',
             '${lastUpdate}',
             ${year},
@@ -2661,7 +2661,7 @@ async function main() {
 
   // Requests for commoncosts table
   routePath = "";
-  if (serverStatus === 1) routePath = "/api/commoncosts";
+  if (serverStatus === 1) routePath = "/mymoney/api/commoncosts";
   if (serverStatus === 2) routePath = "/commoncosts";
   app.post(routePath, async (req, res) => {
 
@@ -2674,11 +2674,11 @@ async function main() {
 
         try {
 
-          const condominiumId = req.body.condominiumId;
+          const mymoneyId = req.body.mymoneyId;
 
           let SQLquery = `
           SELECT * FROM mymoney.commoncosts
-          WHERE condominiumId = ${condominiumId}
+          WHERE mymoneyId = ${mymoneyId}
           AND deleted <> 'Y'`;
           SQLquery += ` ORDER BY year; `;
 
@@ -2696,15 +2696,15 @@ async function main() {
       }
 
       case 'highestCommonCostId': {
-        const condominiumId = Number(req.body.condominiumId);
+        const mymoneyId = Number(req.body.mymoneyId);
 
         try {
 
           let SQLquery = `
             SELECT * FROM mymoney.commoncosts
-            WHERE condominiumId = ${condominiumId}
+            WHERE mymoneyId = ${mymoneyId}
             AND deleted <> 'Y'
-            ORDER BY condominiumId DESC
+            ORDER BY mymoneyId DESC
             LIMIT 1;`;
 
           console.log('SQLquery :', SQLquery);
@@ -2760,7 +2760,7 @@ async function main() {
         try {
 
           const user = req.body.user;
-          const condominiumId = req.body.condominiumId;
+          const mymoneyId = req.body.mymoneyId;
           const year = req.body.year;
           const commonCostSquareMeter = req.body.commonCostSquareMeter;
           const fixedCostCondo = req.body.fixedCostCondo;
@@ -2769,7 +2769,7 @@ async function main() {
           const SQLquery = `
           INSERT INTO mymoney.commoncosts(
             deleted,
-            condominiumId,
+            mymoneyId,
             user,
             lastUpdate,
             year,
@@ -2777,7 +2777,7 @@ async function main() {
             fixedCostCondo
           ) VALUES(
             'N',
-            ${condominiumId},
+            ${mymoneyId},
             '${user}',
             '${lastUpdate}',
             ${year},
@@ -2830,7 +2830,7 @@ async function main() {
 
   // Requests for news table
   routePath = "";
-  if (serverStatus === 1) routePath = "/api/news";
+  if (serverStatus === 1) routePath = "/mymoney/api/news";
   if (serverStatus === 2) routePath = "/news";
   app.post(routePath, async (req, res) => {
 
@@ -2843,11 +2843,11 @@ async function main() {
 
         try {
 
-          const condominiumId = req.body.condominiumId;
+          const mymoneyId = req.body.mymoneyId;
 
           let SQLquery = `
           SELECT * FROM mymoney.news
-          WHERE condominiumId = ${condominiumId}
+          WHERE mymoneyId = ${mymoneyId}
           AND deleted <> 'Y'
           ORDER BY date DESC;
           `;
@@ -2868,13 +2868,13 @@ async function main() {
 
       case 'highestNewsId': {
 
-        const condominiumId = Number(req.body.condominiumId);
+        const mymoneyId = Number(req.body.mymoneyId);
 
         try {
 
           let SQLquery = `
             SELECT * FROM mymoney.news
-            WHERE condominiumId = ${condominiumId}
+            WHERE mymoneyId = ${mymoneyId}
             AND deleted <> 'Y'
             ORDER BY newsId DESC
             LIMIT 1;`;
@@ -2934,7 +2934,7 @@ async function main() {
 
         try {
 
-          const condominiumId = req.body.condominiumId;
+          const mymoneyId = req.body.mymoneyId;
           const user = req.body.user;
 
           const date = req.body.date;
@@ -2947,7 +2947,7 @@ async function main() {
           const SQLquery = `
             INSERT INTO mymoney.news(
               deleted,
-              condominiumId,
+              mymoneyId,
               user,
               lastUpdate,
               date,
@@ -2957,7 +2957,7 @@ async function main() {
               image
             ) VALUES(
               'N',
-              ${condominiumId},
+              ${mymoneyId},
               '${user}',
               '${lastUpdate}',
               ${date},
@@ -3013,7 +3013,7 @@ async function main() {
 
   // Requests for emptying calendar table
   routePath = "";
-  if (serverStatus === 1) routePath = "/api/emptycalendars";
+  if (serverStatus === 1) routePath = "/mymoney/api/emptycalendars";
   if (serverStatus === 2) routePath = "/emptycalendars";
   app.post(routePath, async (req, res) => {
 
@@ -3026,11 +3026,11 @@ async function main() {
 
         try {
 
-          const condominiumId = req.body.condominiumId;
+          const mymoneyId = req.body.mymoneyId;
 
           let SQLquery = `
           SELECT * FROM mymoney.emptycalendars
-          WHERE condominiumId = ${condominiumId}
+          WHERE mymoneyId = ${mymoneyId}
           AND deleted <> 'Y'`;
 
           console.log('SQLquery: ', SQLquery);
@@ -3047,13 +3047,13 @@ async function main() {
       }
 
       case 'highestEmptyCalendarId': {
-        const condominiumId = Number(req.body.condominiumId);
+        const mymoneyId = Number(req.body.mymoneyId);
 
         try {
 
           let SQLquery = `
             SELECT * FROM mymoney.emptycalendars
-            WHERE condominiumId = ${condominiumId}
+            WHERE mymoneyId = ${mymoneyId}
             AND deleted <> 'Y'
             ORDER BY emptyCalendarId DESC
             LIMIT 1;`;
@@ -3117,7 +3117,7 @@ async function main() {
 
         try {
 
-          const condominiumId = req.body.condominiumId;
+          const mymoneyId = req.body.mymoneyId;
           const user = req.body.user;
           const appartmentId = Number(req.body.appartmentId);
           const date = req.body.date;
@@ -3131,7 +3131,7 @@ async function main() {
           const SQLquery = `
             INSERT INTO mymoney.emptycalendars(
               deleted,
-              condominiumId,
+              mymoneyId,
               user,
               lastUpdate,
               appartmentId,
@@ -3144,7 +3144,7 @@ async function main() {
 
             ) VALUES(
               'N',
-              ${condominiumId},
+              ${mymoneyId},
               '${user}',
               '${lastUpdate}',
               ${appartmentId},
@@ -3199,7 +3199,7 @@ async function main() {
 
   // Requests for projects table
   routePath = "";
-  if (serverStatus === 1) routePath = "/api/projects";
+  if (serverStatus === 1) routePath = "/mymoney/api/projects";
   if (serverStatus === 2) routePath = "/projects";
   app.post(routePath, async (req, res) => {
 
@@ -3212,11 +3212,11 @@ async function main() {
 
         try {
 
-          const condominiumId = req.body.condominiumId;
+          const mymoneyId = req.body.mymoneyId;
 
           let SQLquery = `
           SELECT * FROM mymoney.projects
-            WHERE condominiumId = ${condominiumId}
+            WHERE mymoneyId = ${mymoneyId}
             AND deleted <> 'Y'
             ORDER BY name ASC; `;
 
@@ -3234,13 +3234,13 @@ async function main() {
       }
 
       case 'highestProjectId': {
-        const condominiumId = Number(req.body.condominiumId);
+        const mymoneyId = Number(req.body.mymoneyId);
 
         try {
 
           let SQLquery = `
           SELECT * FROM mymoney.projects
-            WHERE condominiumId = ${condominiumId}
+            WHERE mymoneyId = ${mymoneyId}
             AND deleted <> 'Y'
             ORDER BY projectId DESC
             LIMIT 1; `;
@@ -3298,7 +3298,7 @@ async function main() {
 
           const projectId = req.body.projectId;
           const user = req.body.user;
-          const condominiumId = req.body.condominiumId;
+          const mymoneyId = req.body.mymoneyId;
           const accountId = Number(req.body.accountId);
           const name = req.body.name;
           const amount = req.body.amount;
@@ -3307,7 +3307,7 @@ async function main() {
           const SQLquery = `
             INSERT INTO mymoney.projects(
             deleted,
-            condominiumId,
+            mymoneyId,
             user,
             lastUpdate,
             name,
@@ -3315,7 +3315,7 @@ async function main() {
             amount
           ) VALUES(
             'N',
-            ${condominiumId},
+            ${mymoneyId},
             '${user}',
             '${lastUpdate}',
             '${name}',

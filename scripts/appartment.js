@@ -19,12 +19,12 @@ async function main() {
   if (await objUsers.checkServer()) {
 
     // Validate LogIn
-    if ((objAppartments.condominiumId === 0) || (objAppartments.user === null)) {
+    if ((objAppartments.mymoneyId === 0) || (objAppartments.user === null)) {
 
       // LogIn is not valid
       const URL = (objUsers.serverStatus === 1)
         ? 'http://ingegilje.no/login.html'
-        : 'http://localhost/login.html';
+        : 'http://localhost:8081/login.html';
       window.location.href = URL;
     } else {
 
@@ -33,8 +33,8 @@ async function main() {
       document.querySelector('.menuVertical').innerHTML = html;
 
       const resident = 'Y';
-      await objUsers.loadUsersTable(objAppartments.condominiumId, resident, objAppartments.nineNine);
-      await objAppartments.loadAppartmentsTable(objAppartments.condominiumId);
+      await objUsers.loadUsersTable(objAppartments.mymoneyId, resident, objAppartments.nineNine);
+      await objAppartments.loadAppartmentsTable(objAppartments.mymoneyId);
 
       //let appartmentId = 0;
       //if (objAppartments.arrayAppartments.length > 0) appartmentId = objAppartments.arrayAppartments.at(-1)?.appartmentId;
@@ -143,8 +143,8 @@ async function events() {
     if (event.target.classList.contains('logOut')) {
 
       let url = (objAppartments.serverStatus === 1)
-        ? 'http://ingegilje.no/'
-        : 'http://localhost/';
+        ? 'http://ingegilje.no/mymoney/'
+        : 'http://localhost:3002/';
       url = `${url}login.html`;
       window.location.href = url;
     };
@@ -266,12 +266,12 @@ async function updateAppartmentRow(appartmentId) {
     } else {
 
       // Insert the appartment row in appartment table
-      await objAppartments.insertAppartmentTable(objAppartments.condominiumId, objAppartments.user, name, street, address2, postalCode, city, squareMeters);
-      await objAppartments.getHighestAppartmentd(objAppartments.condominiumId);
+      await objAppartments.insertAppartmentTable(objAppartments.mymoneyId, objAppartments.user, name, street, address2, postalCode, city, squareMeters);
+      await objAppartments.getHighestAppartmentd(objAppartments.mymoneyId);
       appartmentId = objAppartments.arrayAppartments[0].appartmentId;
     }
 
-    await objAppartments.loadAppartmentsTable(objAppartments.condominiumId);
+    await objAppartments.loadAppartmentsTable(objAppartments.mymoneyId);
 
     removeMessage();
 
@@ -326,14 +326,14 @@ async function deleteAppartmentRow(appartmentId) {
 
     // delete appartment row
     await objAppartments.deleteAppartmentTable(appartmentId, objAppartments.user);
-    await objAppartments.getHighestAppartmentd(objAppartments.condominiumId);
+    await objAppartments.getHighestAppartmentd(objAppartments.mymoneyId);
 
     // Check for empty array
     appartmentId = 0;
     if (objAppartments.arrayAppartments.length > 0) appartmentId = objAppartments.arrayAppartments[0].appartmentId;
   }
 
-  await objAppartments.loadAppartmentsTable(objAppartments.condominiumId);
+  await objAppartments.loadAppartmentsTable(objAppartments.mymoneyId);
 
   // Show filter
   showFilter(appartmentId);

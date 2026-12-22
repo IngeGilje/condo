@@ -19,12 +19,12 @@ async function main() {
   if (await objUsers.checkServer()) {
 
     // Validate LogIn
-    if ((objNews.condominiumId === 0) || (objNews.user === null)) {
+    if ((objNews.mymoneyId === 0) || (objNews.user === null)) {
 
       // LogIn is not valid
       const URL = (objUsers.serverStatus === 1)
         ? 'http://ingegilje.no/login.html'
-        : 'http://localhost/login.html';
+        : 'http://localhost:8081/login.html';
       window.location.href = URL;
     } else {
 
@@ -33,8 +33,8 @@ async function main() {
       document.querySelector('.menuVertical').innerHTML = html;
 
       const resident = 'Y';
-      await objUsers.loadUsersTable(objNews.condominiumId, resident, objNews.nineNine);
-      await objNews.loadNewsTable(objNews.condominiumId, objNews.nineNine);
+      await objUsers.loadUsersTable(objNews.mymoneyId, resident, objNews.nineNine);
+      await objNews.loadNewsTable(objNews.mymoneyId, objNews.nineNine);
 
       let newsId = 0;
       if (objNews.arrayNews.length > 0) newsId = objNews.arrayNews[0].newsId;
@@ -130,8 +130,8 @@ async function events() {
     if (event.target.classList.contains('logOut')) {
 
       let url = (objNews.serverStatus === 1)
-        ? 'http://ingegilje.no/'
-        : 'http://localhost/';
+        ? 'http://ingegilje.no/mymoney/'
+        : 'http://localhost:3002/';
       url = `${url}login.html`;
       window.location.href = url;
     };
@@ -238,12 +238,12 @@ async function updateNewsRow(newsId) {
     } else {
 
       // Insert a news row
-      await objNews.insertNewsTable(objNews.condominiumId, objNews.user, date, userId, title, content, '');
-      await objNews.getHighestNewsId(objNews.condominiumId);
+      await objNews.insertNewsTable(objNews.mymoneyId, objNews.user, date, userId, title, content, '');
+      await objNews.getHighestNewsId(objNews.mymoneyId);
       newsId = objNews.arrayNews.at(-1)?.newsId ?? 0;
     }
 
-    await objNews.loadNewsTable(objNews.condominiumId, objNews.nineNine);
+    await objNews.loadNewsTable(objNews.mymoneyId, objNews.nineNine);
 
     removeMessage();
 
@@ -295,14 +295,14 @@ async function deleteNewsRow(newsId) {
 
     // delete news row
     await objNews.deleteNewsTable(newsId, objNews.user);
-    await objNews.getHighestNewsId(objNews.condominiumId);
+    await objNews.getHighestNewsId(objNews.mymoneyId);
 
     // Check for empty array
     newsId = 0;
     if (objNews.arrayNews.length > 0) newsId = objNews.arrayNews[0].newsId;
   }
 
-  await objNews.loadNewsTable(objNews.condominiumId);
+  await objNews.loadNewsTable(objNews.mymoneyId);
 
   // Show filter
   showFilter(newsId);

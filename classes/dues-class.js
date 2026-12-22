@@ -29,7 +29,7 @@ class Dues extends Condos {
   }
 
   // Get the highest ID in the table
-  async getHighestDueId(condominiumId) {
+  async getHighestDueId(mymoneyId) {
     const URL = (this.serverStatus === 1)
       ? '/api/dues'
       : 'http://localhost:3002/dues';
@@ -42,7 +42,7 @@ class Dues extends Condos {
         },
         body: JSON.stringify({
           action: 'highestDueId',
-          condominiumId: condominiumId
+          mymoneyId: mymoneyId
         })
       });
       if (!response.ok) throw new Error("Network error (dues)");
@@ -53,8 +53,8 @@ class Dues extends Condos {
   }
 
   // get dues
-  //async loadDuesTable(condominiumId, accountId, appartmentId, fromDate, toDate, alternativArray = false) {
-  async loadDuesTable(condominiumId) {
+  //async loadDuesTable(mymoneyId, accountId, appartmentId, fromDate, toDate, alternativArray = false) {
+  async loadDuesTable(mymoneyId) {
 
     const URL = (this.serverStatus === 1)
       ? '/api/dues'
@@ -70,7 +70,7 @@ class Dues extends Condos {
         },
         body: JSON.stringify({
           action: 'select',
-          condominiumId: condominiumId
+          mymoneyId: mymoneyId
         })
       });
       if (!response.ok) throw new Error("Network error (dues)");
@@ -82,7 +82,7 @@ class Dues extends Condos {
   }
 
   // Get the highest ID in the table
-  async getHighestDueId(condominiumId) {
+  async getHighestDueId(mymoneyId) {
     const URL = (this.serverStatus === 1)
       ? '/api/dues'
       : 'http://localhost:3002/dues';
@@ -95,7 +95,7 @@ class Dues extends Condos {
         },
         body: JSON.stringify({
           action: 'highestDueId',
-          condominiumId: condominiumId
+          mymoneyId: mymoneyId
         })
       });
       if (!response.ok) throw new Error("Network error (dues)");
@@ -140,7 +140,7 @@ class Dues extends Condos {
   }
 
   // insert due row in dues table
-  async insertDuesTable(condominiumId, user, appartmentId, accountId, projectId, amount, date, kilowattHour, text) {
+  async insertDuesTable(mymoneyId, user, appartmentId, accountId, projectId, amount, date, kilowattHour, text) {
 
     const URL = (this.serverStatus === 1) ? '/api/dues' : 'http://localhost:3002/dues';
     try {
@@ -153,7 +153,7 @@ class Dues extends Condos {
         },
         body: JSON.stringify({
           action: 'insert',
-          condominiumId: condominiumId,
+          mymoneyId: mymoneyId,
           appartmentId: appartmentId,
           user: user,
           accountId: accountId,
@@ -196,13 +196,13 @@ class Dues extends Condos {
   }
 
   // get dues from start (20200101) to toDate
-  async getDues(condominiumId, appartmentId, toDate) {
+  async getDues(mymoneyId, appartmentId, toDate) {
 
     let openingBalance = 0;
 
      this.arrayDues.forEach((due) => {
-      if ((due.condominium === condominiumId)
-        && (due.condominium === condominiumId)
+      if ((due.condominium === mymoneyId)
+        && (due.condominium === mymoneyId)
         && (due.appartmentId === appartmentId)
         && (due.date >= 20200101 && due.date <= toDate)) {
 

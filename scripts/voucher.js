@@ -31,12 +31,12 @@ async function main() {
   if (await objUsers.checkServer()) {
 
     // Validate LogIn
-    if ((objVoucher.condominiumId === 0) || (objVoucher.user === null)) {
+    if ((objVoucher.mymoneyId === 0) || (objVoucher.user === null)) {
 
       // LogIn is not valid
       const URL = (objUsers.serverStatus === 1)
         ? 'http://ingegilje.no/login.html'
-        : 'http://localhost/login.html';
+        : 'http://localhost:8081/login.html';
       window.location.href = URL;
     } else {
 
@@ -45,13 +45,13 @@ async function main() {
       document.querySelector('.menuVertical').innerHTML = html;
 
       //const fixedCost = 'A';
-      await objAccounts.loadAccountsTable(objVoucher.condominiumId);
+      await objAccounts.loadAccountsTable(objVoucher.mymoneyId);
 
       //let fromDate = 20000101;
       //let toDate = 20991231;
       //const orderBy = 'transactionId DESC, date DESC, income DESC';
-      //await objTransactions.loadTransactionsTable(orderBy, objTransactions.condominiumId, 'N', objVoucher.nineNine, objVoucher.nineNine, objTransactions.nineNine, 0, fromDate, toDate);
-      await objTransactions.loadTransactionsTable(objProjects.condominiumId);
+      //await objTransactions.loadTransactionsTable(orderBy, objTransactions.mymoneyId, 'N', objVoucher.nineNine, objVoucher.nineNine, objTransactions.nineNine, 0, fromDate, toDate);
+      await objTransactions.loadTransactionsTable(objProjects.mymoneyId);
       objTransactions.arrayTransactions.sort((a, b) => b.transactionId - a.transactionId);
 
       // Show result
@@ -75,8 +75,8 @@ async function events() {
 
 
       let URL = (objVoucher.serverStatus === 1)
-        ? 'http://ingegilje.no/'
-        : 'http://localhost/';
+        ? 'http://ingegilje.no/mymoney/'
+        : 'http://localhost:3002/';
       URL = `${URL}showtransactions.html?transactionId=${paramTransactionId}&appartmentId=${paramCondoId}&accountId=${paramAccountId}&projectId=${paramProjectId}&fromDate=${paramFromDate}&toDate=${paramToDate}&amount=${paramAmount}`;
       window.location.href = URL;
 

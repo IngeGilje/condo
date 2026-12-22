@@ -24,12 +24,12 @@ async function main() {
   if (await objUsers.checkServer()) {
 
     // Validate LogIn
-    if ((objBudgets.condominiumId === 0) || (objBudgets.user === null)) {
+    if ((objBudgets.mymoneyId === 0) || (objBudgets.user === null)) {
 
       // LogIn is not valid
       const URL = (objUsers.serverStatus === 1)
         ? 'http://ingegilje.no/login.html'
-        : 'http://localhost/login.html';
+        : 'http://localhost:8081/login.html';
       window.location.href = URL;
     } else {
 
@@ -38,18 +38,18 @@ async function main() {
       document.querySelector('.menuVertical').innerHTML = html;
 
       const resident = 'Y';
-      await objUsers.loadUsersTable(objBudgets.condominiumId, resident, objBudgets.nineNine);
+      await objUsers.loadUsersTable(objBudgets.mymoneyId, resident, objBudgets.nineNine);
       //const fixedCost = "A";
-      await objAccounts.loadAccountsTable(objBudgets.condominiumId);
+      await objAccounts.loadAccountsTable(objBudgets.mymoneyId);
 
 
-      await objBudgets.getHighestBudgetId(objBudgets.condominiumId);
+      await objBudgets.getHighestBudgetId(objBudgets.mymoneyId);
 
       // Check for empty array
       budgetId = 0;
       if (objBudgets.arrayBudgets.length > 0) budgetId = objBudgets.arrayBudgets[0].budgetId;
 
-      await objBudgets.loadBudgetsTable(objBudgets.condominiumId, objBudgets.nineNine, objBudgets.nineNine);
+      await objBudgets.loadBudgetsTable(objBudgets.mymoneyId, objBudgets.nineNine, objBudgets.nineNine);
 
       // Show filter
       showFilter(budgetId);
@@ -74,7 +74,7 @@ async function events() {
     if (event.target.classList.contains('filterBudgetId')) {
 
       const budgetId = Number(document.querySelector('.filterBudgetId').value);
-      await objBudgets.loadBudgetsTable(objBudgets.condominiumId, objBudgets.nineNine, objBudgets.nineNine);
+      await objBudgets.loadBudgetsTable(objBudgets.mymoneyId, objBudgets.nineNine, objBudgets.nineNine);
 
       showBudget(budgetId);
     };
@@ -85,8 +85,8 @@ async function events() {
     if (event.target.classList.contains('back')) {
 
       let URL = (objBudgets.serverStatus === 1)
-        ? 'http://ingegilje.no/'
-        : 'http://localhost/';
+        ? 'http://ingegilje.no/mymoney/'
+        : 'http://localhost:3002/';
       URL = `${URL}showbudgets.html`;
       window.location.href = URL;
 
@@ -145,8 +145,8 @@ async function events() {
     if (event.target.classList.contains('logOut')) {
 
       let url = (objBudgets.serverStatus === 1)
-        ? 'http://ingegilje.no/'
-        : 'http://localhost/';
+        ? 'http://ingegilje.no/mymoney/'
+        : 'http://localhost:3002/';
       url = `${url}login.html`;
       window.location.href = url;
     };
@@ -225,13 +225,13 @@ async function deleteBudgetsRow(budgetId) {
 
     // delete budget row
     await objBudgets.deleteBudgetsTable(budgetId, objBudgets.user);
-    await objBudgets.getHighestBudgetId(objBudgets.condominiumId);
+    await objBudgets.getHighestBudgetId(objBudgets.mymoneyId);
 
     budgetId = 0;
     if (objBudgets.arrayBudgets.length > 0) budgetId = objBudgets.arrayBudgets[0].budgetId;
   }
 
-  await objBudgets.loadBudgetsTable(objBudgets.condominiumId, objBudgets.nineNine, objBudgets.nineNine);
+  await objBudgets.loadBudgetsTable(objBudgets.mymoneyId, objBudgets.nineNine, objBudgets.nineNine);
 
   // Show filter
   showFilter(budgetId);
@@ -275,12 +275,12 @@ async function updateBudgetsRow(budgetId) {
     } else {
 
       // Insert a budgets row
-      await objBudgets.insertBudgetsTable(objBudgets.condominiumId, objBudgets.user, accountId, amount, year, text);
-      await objBudgets.getHighestBudgetId(objBudgets.condominiumId);
+      await objBudgets.insertBudgetsTable(objBudgets.mymoneyId, objBudgets.user, accountId, amount, year, text);
+      await objBudgets.getHighestBudgetId(objBudgets.mymoneyId);
       budgetId = objBudgets.arrayBudgets[0].budgetId;
     }
 
-    await objBudgets.loadBudgetsTable(objBudgets.condominiumId, objBudgets.nineNine, objBudgets.nineNine);
+    await objBudgets.loadBudgetsTable(objBudgets.mymoneyId, objBudgets.nineNine, objBudgets.nineNine);
 
     removeMessage();
 

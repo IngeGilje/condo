@@ -37,12 +37,12 @@ async function main() {
   if (await objTransactions.checkServer()) {
 
     // Validate LogIn
-    if ((objTransactions.condominiumId === 0) || (objTransactions.user === null)) {
+    if ((objTransactions.mymoneyId === 0) || (objTransactions.user === null)) {
 
       // LogIn is not valid
       const URL = (objTransactions.serverStatus === 1)
         ? 'http://ingegilje.no/login.html'
-        : 'http://localhost/login.html';
+        : 'http://localhost:8081/login.html';
       window.location.href = URL;
     } else {
 
@@ -51,18 +51,18 @@ async function main() {
       document.querySelector('.menuVertical').innerHTML = html;
 
       const resident = 'Y';
-      await objUsers.loadUsersTable(objTransactions.condominiumId, resident, objTransactions.nineNine);
+      await objUsers.loadUsersTable(objTransactions.mymoneyId, resident, objTransactions.nineNine);
       //const fixedCost = 'A';
-      await objAccounts.loadAccountsTable(objTransactions.condominiumId);
-      await objBankAccounts.loadBankAccountsTable(objTransactions.condominiumId);
-      await objUserBankAccounts.loadUserBankAccountsTable(objTransactions.condominiumId, objTransactions.nineNine, objTransactions.nineNine);
-      await objAppartments.loadAppartmentsTable(objTransactions.condominiumId);
+      await objAccounts.loadAccountsTable(objTransactions.mymoneyId);
+      await objBankAccounts.loadBankAccountsTable(objTransactions.mymoneyId);
+      await objUserBankAccounts.loadUserBankAccountsTable(objTransactions.mymoneyId, objTransactions.nineNine, objTransactions.nineNine);
+      await objAppartments.loadAppartmentsTable(objTransactions.mymoneyId);
       await objCondominiums.loadCondominiumsTable();
-      await objSuppliers.loadSuppliersTable(objTransactions.condominiumId);
-      await objProjects.loadProjectsTable(objTransactions.condominiumId);
+      await objSuppliers.loadSuppliersTable(objTransactions.mymoneyId);
+      await objProjects.loadProjectsTable(objTransactions.mymoneyId);
       //const orderBy = 'date DESC, income DESC';
-      //await objTransactions.loadTransactionsTable(orderBy, objTransactions.condominiumId, 'N', objTransactions.nineNine, objTransactions.nineNine, objTransactions.nineNine, 0, 20190101, 20991231);
-      await objTransactions.loadTransactionsTable(objProjects.condominiumId);
+      //await objTransactions.loadTransactionsTable(orderBy, objTransactions.mymoneyId, 'N', objTransactions.nineNine, objTransactions.nineNine, objTransactions.nineNine, 0, 20190101, 20991231);
+      await objTransactions.loadTransactionsTable(objProjects.mymoneyId);
       objTransactions.arrayTransactions.sort((a, b) => b.date - a.date);
 
       // show filter
@@ -70,7 +70,7 @@ async function main() {
       if (paramTransactionId === 0) {
 
         // Application is startet from menu
-        objTransactions.getHighestTransactionId(objTransactions.condominiumId);
+        objTransactions.getHighestTransactionId(objTransactions.mymoneyId);
         transactionId = objTransactions.arrayTransactions.at(-1)?.transactionId ?? 0;
 
       } else {
@@ -79,8 +79,8 @@ async function main() {
         transactionId = paramTransactionId;
       }
 
-      //await objTransactions.loadTransactionsTable(orderBy, objTransactions.condominiumId, 'N', objTransactions.nineNine, objTransactions.nineNine, objTransactions.nineNine, 0, 20190101, 20991231);
-      await objTransactions.loadTransactionsTable(objProjects.condominiumId);
+      //await objTransactions.loadTransactionsTable(orderBy, objTransactions.mymoneyId, 'N', objTransactions.nineNine, objTransactions.nineNine, objTransactions.nineNine, 0, 20190101, 20991231);
+      await objTransactions.loadTransactionsTable(objProjects.mymoneyId);
       objTransactions.arrayTransactions.sort((a, b) => b.date - a.date);
 
       showFilter(transactionId);
@@ -114,8 +114,8 @@ async function events() {
     if (event.target.classList.contains("back")) {
 
       let URL = (objTransactions.serverStatus === 1)
-        ? 'http://ingegilje.no/'
-        : 'http://localhost/';
+        ? 'http://ingegilje.no/mymoney/'
+        : 'http://localhost:3002/';
       URL = `${URL}${paramBackApplication}?transactionId=${paramTransactionId}&appartmentId=${paramCondoId}&accountId=${paramAccountId}&projectId=${paramProjectId}&fromDate=${paramFromDate}&toDate=${paramToDate}&amount=${paramAmount}&backApplication=${paramBackApplication}`;
       window.location.href = URL;
 
@@ -178,8 +178,8 @@ async function events() {
     if (event.target.classList.contains("voucher")) {
 
        let URL = (objTransactions.serverStatus === 1)
-        ? 'http://ingegilje.no/'
-        : 'http://localhost/';
+        ? 'http://ingegilje.no/mymoney/'
+        : 'http://localhost:3002/';
       const appartmentId = Number(document.querySelector('.appartmentId').value);
       const accountId = Number(document.querySelector('.accountId').value);
       URL = `${URL}voucher.html?transactionId=${transactionId}&appartmentId=${appartmentId}&accountId=${accountId}`;
@@ -216,8 +216,8 @@ async function events() {
     if (event.target.classList.contains('logOut')) {
 
       let URL = (objTransactions.serverStatus === 1)
-        ? 'http://ingegilje.no/'
-        : 'http://localhost/';
+        ? 'http://ingegilje.no/mymoney/'
+        : 'http://localhost:3002/';
       URL = `${URL}login.html`;
       window.location.href = URL;
     };
@@ -381,19 +381,19 @@ async function updateTransactionRow(transactionId) {
     if (rowNumberTransaction !== -1) {
 
       // update the transactions row
-      await objTransactions.updateTransactionsTable(transactionId, objTransactions.condominiumId, objTransactions.user, appartmentId, accountId, projectId, income, payment, kilowattHour, transactionDate, text);
+      await objTransactions.updateTransactionsTable(transactionId, objTransactions.mymoneyId, objTransactions.user, appartmentId, accountId, projectId, income, payment, kilowattHour, transactionDate, text);
     } else {
 
       // insert transactions row
-      await objTransactions.insertTransactionsTable(objTransactions.condominiumId, objTransactions.user, appartmentId, accountId, projectId, income, payment, kilowattHour, transactionDate, text, 'N');
-      await objAccounts.getHighestAccountId(objAccounts.condominiumId);
-      await objTransactions.getHighestTransactionId(objTransactions.condominiumId);
+      await objTransactions.insertTransactionsTable(objTransactions.mymoneyId, objTransactions.user, appartmentId, accountId, projectId, income, payment, kilowattHour, transactionDate, text, 'N');
+      await objAccounts.getHighestAccountId(objAccounts.mymoneyId);
+      await objTransactions.getHighestTransactionId(objTransactions.mymoneyId);
       transactionId = objTransactions.arrayTransactions[0].transactionId;
     }
 
     //const orderBy = 'date DESC, income DESC';
-    //await objTransactions.loadTransactionsTable(orderBy, objTransactions.condominiumId, 'N', objTransactions.nineNine, objTransactions.nineNine, objTransactions.nineNine, 0, 20190101, 20291231);
-    await objTransactions.loadTransactionsTable(objProjects.condominiumId);
+    //await objTransactions.loadTransactionsTable(orderBy, objTransactions.mymoneyId, 'N', objTransactions.nineNine, objTransactions.nineNine, objTransactions.nineNine, 0, 20190101, 20291231);
+    await objTransactions.loadTransactionsTable(objProjects.mymoneyId);
     objTransactions.arrayTransactions.sort((a, b) => b.date - a.date);
 
     if (enableChanges) {
@@ -456,7 +456,7 @@ async function deleteTransactionsRow(transactionId) {
 
     // delete transactions row
     await objTransactions.deleteTransactionsTable(transactionId, objTransactions.user);
-    await objTransactions.getHighestTransactionId(objTransactions.condominiumId);
+    await objTransactions.getHighestTransactionId(objTransactions.mymoneyId);
 
     //transactionId = objTransactions.arrayTransactions[0].transactionId;
     // Check for empty array
@@ -465,8 +465,8 @@ async function deleteTransactionsRow(transactionId) {
   }
 
   //const orderBy = 'date DESC, income DESC';
-  //await objTransactions.loadTransactionsTable(orderBy, objTransactions.condominiumId, 'N', objTransactions.nineNine, objTransactions.nineNine, objTransactions.nineNine, 0, 20190101, 20991231);
-  await objTransactions.loadTransactionsTable(objProjects.condominiumId);
+  //await objTransactions.loadTransactionsTable(orderBy, objTransactions.mymoneyId, 'N', objTransactions.nineNine, objTransactions.nineNine, objTransactions.nineNine, 0, 20190101, 20991231);
+  await objTransactions.loadTransactionsTable(objProjects.mymoneyId);
   objTransactions.arrayTransactions.sort((a, b) => b.date - a.date);
 
   // Show filter

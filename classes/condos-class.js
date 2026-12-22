@@ -22,7 +22,7 @@ class Condos {
     return this._applicationName;
   }
 
-  // const serverStatus = 1; // http://ingegilje.no
+  // const serverStatus = 1; // https://ingegilje.no
   // const serverStatus = 2; // http://localhost
   serverStatus = 2;
 
@@ -32,7 +32,7 @@ class Condos {
   minusNineNine = -999999998;
 
   // User info
-  condominiumId = Number(sessionStorage.getItem("condominiumId"));
+  mymoneyId = Number(sessionStorage.getItem("mymoneyId"));
   user = sessionStorage.getItem("user");
   securityLevel = Number(sessionStorage.getItem("securityLevel"));
   userId = Number(sessionStorage.getItem("userId"));
@@ -828,8 +828,8 @@ class Condos {
   showVerticalMenu(className, arrayMenu, label, securityLevel) {
 
     const URL = (this.serverStatus === 1)
-      ? 'http://ingegilje.no/'
-      : 'http://localhost/';
+      ? 'https://ingegilje.no/mymoney/'
+      : 'http://localhost:3002/';
 
     let html = `
     <!-- start showVerticalMenu -->
@@ -1606,8 +1606,8 @@ function exitIfNoActivity() {
   inactivityTimeout = setTimeout(() => {
 
     const URL = (this.serverStatus === 1)
-      ? 'http://ingegilje.no/login.html'
-      : 'http://localhost/login.html';
+      ? 'https://ingegilje.no/mymoney/login.html'
+      : 'http://localhost:3002/login.html';
     window.location.href = URL;
 
     //window.location.href =

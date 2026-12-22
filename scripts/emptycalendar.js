@@ -27,12 +27,12 @@ async function main() {
   if (await objUsers.checkServer()) {
 
     // Validate LogIn
-    if ((objEmptyCalendars.condominiumId === 0) || (objEmptyCalendars.user === null)) {
+    if ((objEmptyCalendars.mymoneyId === 0) || (objEmptyCalendars.user === null)) {
 
       // LogIn is not valid
       const URL = (objUsers.serverStatus === 1)
         ? 'http://ingegilje.no/login.html'
-        : 'http://localhost/login.html';
+        : 'http://localhost:8081/login.html';
       window.location.href = URL;
     } else {
 
@@ -40,7 +40,7 @@ async function main() {
       const html = objEmptyCalendars.showMenu(objEmptyCalendars.securityLevel);
       document.querySelector('.menuVertical').innerHTML = html;
 
-      await objAppartments.loadAppartmentsTable(objEmptyCalendars.condominiumId);
+      await objAppartments.loadAppartmentsTable(objEmptyCalendars.mymoneyId);
 
       // Show filter
       let emptyCalendarId = 0;
@@ -50,13 +50,13 @@ async function main() {
       } else {
 
         // Last emptycalendars row
-        await objEmptyCalendars.getHighestEmptyCalendarId(objEmptyCalendars.condominiumId);
+        await objEmptyCalendars.getHighestEmptyCalendarId(objEmptyCalendars.mymoneyId);
         emptyCalendarId = objEmptyCalendars.arrayEmptyCalendars[0]?.emptyCalendarId ?? 0;
       }
 
       //const orderBy = "date DESC";
-      //await objEmptyCalendars.loadEmptyCalendarsTable(objEmptyCalendars.condominiumId, orderBy);
-      await objEmptyCalendars.loadEmptyCalendarsTable(objEmptyCalendars.condominiumId);
+      //await objEmptyCalendars.loadEmptyCalendarsTable(objEmptyCalendars.mymoneyId, orderBy);
+      await objEmptyCalendars.loadEmptyCalendarsTable(objEmptyCalendars.mymoneyId);
       objEmptyCalendars.arrayEmptyCalendars.sort((a, b) => b.date - a.date);
 
       showFilter(emptyCalendarId);
@@ -103,8 +103,8 @@ async function events() {
     if (event.target.classList.contains("back")) {
 
       let URL = (objEmptyCalendars.serverStatus === 1)
-        ? 'http://ingegilje.no/'
-        : 'http://localhost/';
+        ? 'http://ingegilje.no/mymoney/'
+        : 'http://localhost:3002/';
       URL = `${URL}showemptycalendars.html?emptyingCalendarsId=${paramemptyCalendarId}&year=${paramYear}&month=${paramMonth}`;
       window.location.href = URL;
 
@@ -307,14 +307,14 @@ async function updateEmptyingCalendarRow(emptyCalendarId) {
     } else {
 
       // Insert a emptycalendars row
-      await objEmptyCalendars.insertEmptyCalendarTable(objEmptyCalendars.condominiumId, objEmptyCalendars.user, appartmentId, date, residualWaste, paper, food, plastic, christmasTree);
-      await objEmptyCalendars.getHighestEmptyCalendarId(objEmptyCalendars.condominiumId);
+      await objEmptyCalendars.insertEmptyCalendarTable(objEmptyCalendars.mymoneyId, objEmptyCalendars.user, appartmentId, date, residualWaste, paper, food, plastic, christmasTree);
+      await objEmptyCalendars.getHighestEmptyCalendarId(objEmptyCalendars.mymoneyId);
       emptyCalendarId = objEmptyCalendars.arrayEmptyCalendars.at(-1)?.emptyCalendarId ?? 0;
     }
 
     //const orderBy = "date DESC";
-    //await objEmptyCalendars.loadEmptyCalendarsTable(objEmptyCalendars.condominiumId, orderBy);
-    await objEmptyCalendars.loadEmptyCalendarsTable(objEmptyCalendars.condominiumId);
+    //await objEmptyCalendars.loadEmptyCalendarsTable(objEmptyCalendars.mymoneyId, orderBy);
+    await objEmptyCalendars.loadEmptyCalendarsTable(objEmptyCalendars.mymoneyId);
     objEmptyCalendars.arrayEmptyCalendars.sort((a, b) => b.date - a.date);
 
 
@@ -416,15 +416,15 @@ async function deleteEmptyCalendarsRow(emptyCalendarId) {
 
     // delete emptyCalendars row
     await objEmptyCalendars.deleteEmptyCalendarsTable(emptyCalendarId, objEmptyCalendars.user);
-    await objEmptyCalendars.getHighestEmptyCalendarId(objEmptyCalendars.condominiumId);
+    await objEmptyCalendars.getHighestEmptyCalendarId(objEmptyCalendars.mymoneyId);
 
     // Check for empty array
     emptyCalendarId = 0;
     if (objEmptyCalendars.arrayEmptyCalendars.length > 0) emptyCalendarId = objEmptyCalendars.arrayEmptyCalendars[0].emptyCalendarId;
   }
 
-  //await objEmptyCalendars.loadEmptyCalendarsTable(objEmptyCalendars.condominiumId);
-  await objEmptyCalendars.loadEmptyCalendarsTable(objEmptyCalendars.condominiumId);
+  //await objEmptyCalendars.loadEmptyCalendarsTable(objEmptyCalendars.mymoneyId);
+  await objEmptyCalendars.loadEmptyCalendarsTable(objEmptyCalendars.mymoneyId);
   objEmptyCalendars.arrayEmptyCalendars.sort(a, b) = (b.date - a.date);
 
 

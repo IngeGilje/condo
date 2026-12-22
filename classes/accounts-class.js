@@ -356,7 +356,7 @@ class Accounts extends Condos {
   }
 
   // get accounts from accounts table
-  async loadAccountsTable(condominiumId) {
+  async loadAccountsTable(mymoneyId) {
 
     const URL = (this.serverStatus === 1)
       ? '/api/accounts'
@@ -371,7 +371,7 @@ class Accounts extends Condos {
         },
         body: JSON.stringify({
           action: 'select',
-          condominiumId: condominiumId
+          mymoneyId: mymoneyId
         })
       });
 
@@ -383,7 +383,7 @@ class Accounts extends Condos {
   }
 
   // Get the highest ID in the table
-  async getHighestAccountId(condominiumId) {
+  async getHighestAccountId(mymoneyId) {
     const URL = (this.serverStatus === 1)
       ? '/api/accounts'
       : 'http://localhost:3002/accounts';
@@ -396,7 +396,7 @@ class Accounts extends Condos {
         },
         body: JSON.stringify({
           action: 'highestAccountId',
-          condominiumId: condominiumId
+          mymoneyId: mymoneyId
         })
       });
       if (!response.ok) throw new Error("Network error (accounts)");
@@ -434,7 +434,7 @@ class Accounts extends Condos {
   }
 
   // insert account row
-  async insertAccountsTable(condominiumId, user, accountName, fixedCost) {
+  async insertAccountsTable(mymoneyId, user, accountName, fixedCost) {
 
     const URL = (this.serverStatus === 1) ? '/api/accounts' : 'http://localhost:3002/accounts';
     try {
@@ -446,7 +446,7 @@ class Accounts extends Condos {
         },
         body: JSON.stringify({
           action: 'insert',
-          condominiumId: condominiumId,
+          mymoneyId: mymoneyId,
           user: user,
           accountName: accountName,
           fixedCost: fixedCost

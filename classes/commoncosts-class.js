@@ -57,7 +57,7 @@ class CommonCosts extends Condos {
   */
 
   // get commoncosts
-  async loadCommonCostsTable(condominiumId) {
+  async loadCommonCostsTable(mymoneyId) {
 
     const URL = (this.serverStatus === 1)
       ? '/api/commoncosts'
@@ -72,7 +72,7 @@ class CommonCosts extends Condos {
         },
         body: JSON.stringify({
           action: 'select',
-          condominiumId: condominiumId
+          mymoneyId: mymoneyId
         })
       });
       if (!response.ok) throw new Error("Network error (commoncosts)");
@@ -83,7 +83,7 @@ class CommonCosts extends Condos {
   }
 
   // Get the highest ID in the table
-  async getHighestCommonCostId(condominiumId) {
+  async getHighestCommonCostId(mymoneyId) {
     const URL = (this.serverStatus === 1)
       ? '/api/commoncosts'
       : 'http://localhost:3002/commoncosts';
@@ -97,7 +97,7 @@ class CommonCosts extends Condos {
         },
         body: JSON.stringify({
           action: 'highestCommonCostId',
-          condominiumId: condominiumId
+          mymoneyId: mymoneyId
         })
       });
       */
@@ -108,7 +108,7 @@ class CommonCosts extends Condos {
         },
         body: JSON.stringify({
           action: 'highestCommonCostId',
-          condominiumId: condominiumId
+          mymoneyId: mymoneyId
         })
       });
 
@@ -150,7 +150,7 @@ class CommonCosts extends Condos {
   }
 
   // insert commoncosts row
-  async insertCommonCostsTable(condominiumId, user, year, commonCostSquareMeter, fixedCostCondo) {
+  async insertCommonCostsTable(mymoneyId, user, year, commonCostSquareMeter, fixedCostCondo) {
 
     const URL = (this.serverStatus === 1)
       ? '/api/commoncosts'
@@ -164,7 +164,7 @@ class CommonCosts extends Condos {
         },
         body: JSON.stringify({
           action: 'insert',
-          condominiumId: condominiumId,
+          mymoneyId: mymoneyId,
           user: user,
           year: year,
           commonCostSquareMeter: commonCostSquareMeter,

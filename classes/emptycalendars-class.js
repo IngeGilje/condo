@@ -129,7 +129,7 @@ class EmptyCalendars extends Condos {
 
   /*
   // get emtying calendar table
-  async loadEmptyCalendarsTable(condominiumId, orderBy) {
+  async loadEmptyCalendarsTable(mymoneyId, orderBy) {
 
     // Get empty calendar
     const URL = (this.serverStatus === 1)
@@ -144,7 +144,7 @@ class EmptyCalendars extends Condos {
         },
         body: JSON.stringify({
           action: 'select',
-          condominiumId: condominiumId,
+          mymoneyId: mymoneyId,
           orderBy: orderBy
         })
       });
@@ -157,7 +157,7 @@ class EmptyCalendars extends Condos {
   */
 
   // get emtying calendar table
-  async loadEmptyCalendarsTable(condominiumId) {
+  async loadEmptyCalendarsTable(mymoneyId) {
 
     // Get empty calendar
     const URL = (this.serverStatus === 1)
@@ -172,7 +172,7 @@ class EmptyCalendars extends Condos {
         },
         body: JSON.stringify({
           action: 'select',
-          condominiumId: condominiumId
+          mymoneyId: mymoneyId
         })
       });
       if (!response.ok) throw new Error("Network error (emptycalendars)");
@@ -183,7 +183,7 @@ class EmptyCalendars extends Condos {
   }
 
   // Get the highest ID in the table
-  async getHighestEmptyCalendarId(condominiumId) {
+  async getHighestEmptyCalendarId(mymoneyId) {
     const URL = (this.serverStatus === 1)
       ? '/api/emptycalendars'
       : 'http://localhost:3002/emptycalendars';
@@ -196,7 +196,7 @@ class EmptyCalendars extends Condos {
         },
         body: JSON.stringify({
           action: 'highestEmptyCalendarId',
-          condominiumId: condominiumId
+          mymoneyId: mymoneyId
         })
       });
       if (!response.ok) throw new Error("Network error (emptycalendars)");
@@ -241,7 +241,7 @@ class EmptyCalendars extends Condos {
   }
 
   // insert empty calendar row in empty calendar table
-  async insertEmptyCalendarTable(condominiumId, user, appartmentId, date, residualWaste, paper, food, plastic, christmasTree) {
+  async insertEmptyCalendarTable(mymoneyId, user, appartmentId, date, residualWaste, paper, food, plastic, christmasTree) {
     const URL = (this.serverStatus === 1)
       ? '/api/emptycalendars'
       : 'http://localhost:3002/emptycalendars';
@@ -254,7 +254,7 @@ class EmptyCalendars extends Condos {
         },
         body: JSON.stringify({
           action: 'insert',
-          condominiumId: condominiumId,
+          mymoneyId: mymoneyId,
           user: user,
           appartmentId: appartmentId,
           date: date,

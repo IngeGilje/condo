@@ -278,8 +278,8 @@ class BankAccounts extends Condos {
   }
 
   // Show bank accounts with alternative select options
-  //async loadBankAccountsTable(condominiumId, bankAccountId) {
-   async loadBankAccountsTable(condominiumId) {
+  //async loadBankAccountsTable(mymoneyId, bankAccountId) {
+   async loadBankAccountsTable(mymoneyId) {
 
     const URL = (this.serverStatus === 1) ? '/api/bankaccounts' : 'http://localhost:3002/bankaccounts';
     try {
@@ -291,7 +291,7 @@ class BankAccounts extends Condos {
         },
         body: JSON.stringify({
           action: 'select',
-          condominiumId: condominiumId
+          mymoneyId: mymoneyId
         })
       });
       if (!response.ok) throw new Error("Network error (bank accounts)");
@@ -302,7 +302,7 @@ class BankAccounts extends Condos {
   }
 
   // Get the highest ID in the table
-  async getHighestBankAccountId(condominiumId) {
+  async getHighestBankAccountId(mymoneyId) {
     const URL = (this.serverStatus === 1)
       ? '/api/bankaccounts'
       : 'http://localhost:3002/bankaccounts';
@@ -315,7 +315,7 @@ class BankAccounts extends Condos {
         },
         body: JSON.stringify({
           action: 'highestBankAccountId',
-          condominiumId: condominiumId
+          mymoneyId: mymoneyId
         })
       });
       if (!response.ok) throw new Error("Network error (bank accounts)");
@@ -358,7 +358,7 @@ class BankAccounts extends Condos {
   }
 
   // insert bank accounts row
-  async insertBankAccountsTable(condominiumId, user, bankAccount, name, openingBalanceDate, openingBalance, closingBalanceDate, closingBalance) {
+  async insertBankAccountsTable(mymoneyId, user, bankAccount, name, openingBalanceDate, openingBalance, closingBalanceDate, closingBalance) {
 
     const URL = (this.serverStatus === 1) ? '/api/bankaccounts' : 'http://localhost:3002/bankaccounts';
     try {
@@ -370,7 +370,7 @@ class BankAccounts extends Condos {
         },
         body: JSON.stringify({
           action: 'insert',
-          condominiumId: condominiumId,
+          mymoneyId: mymoneyId,
           user: user,
           bankAccount: bankAccount,
           name: name,

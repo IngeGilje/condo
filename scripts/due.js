@@ -29,12 +29,12 @@ async function main() {
   if (await objUsers.checkServer()) {
 
     // Validate LogIn
-    if ((objDues.condominiumId === 0) || (objDues.user === null)) {
+    if ((objDues.mymoneyId === 0) || (objDues.user === null)) {
 
       // LogIn is not valid
       const URL = (objUsers.serverStatus === 1)
         ? 'http://ingegilje.no/login.html'
-        : 'http://localhost/login.html';
+        : 'http://localhost:8081/login.html';
       window.location.href = URL;
     } else {
 
@@ -43,20 +43,20 @@ async function main() {
       document.querySelector('.menuVertical').innerHTML = html;
 
       const resident = 'Y';
-      await objUsers.loadUsersTable(objDues.condominiumId, resident, objDues.nineNine);
-      await objAppartments.loadAppartmentsTable(objDues.condominiumId);
+      await objUsers.loadUsersTable(objDues.mymoneyId, resident, objDues.nineNine);
+      await objAppartments.loadAppartmentsTable(objDues.mymoneyId);
       //const fixedCost = 'A';
-      await objAccounts.loadAccountsTable(objDues.condominiumId);
-      await objProjects.loadProjectsTable(objDues.condominiumId);
+      await objAccounts.loadAccountsTable(objDues.mymoneyId);
+      await objProjects.loadProjectsTable(objDues.mymoneyId);
 
-      await objDues.loadDuesTable(objDues.condominiumId);
+      await objDues.loadDuesTable(objDues.mymoneyId);
 
       let dueId = 0;
       if (paramDueId === 0) {
 
-        await objDues.getHighestDueId(objDues.condominiumId);
+        await objDues.getHighestDueId(objDues.mymoneyId);
         dueId = objDues.arrayDues.at(-1)?.dueId ?? 0;
-        await objDues.loadDuesTable(objDues.condominiumId);
+        await objDues.loadDuesTable(objDues.mymoneyId);
       } else {
 
         dueId = paramDueId;
@@ -110,8 +110,8 @@ async function events() {
     if (event.target.classList.contains("back")) {
 
       let URL = (objDues.serverStatus === 1)
-        ? 'http://ingegilje.no/'
-        : 'http://localhost/';
+        ? 'http://ingegilje.no/mymoney/'
+        : 'http://localhost:3002/';
       URL = `${URL}showdues.html?dueId=${paramDueId}&year=${paramYear}&backApplication=${paramBackApplication}`;
       window.location.href = URL;
 
@@ -338,12 +338,12 @@ async function updateDueRow(dueId) {
     } else {
 
       // Insert a dues row
-      await objDues.insertDuesTable(objDues.condominiumId, objDues.user, appartmentId, accountId, projectId, amount, dueDate, kilowattHour, text);
-      await objDues.getHighestDueId(objDues.condominiumId);
+      await objDues.insertDuesTable(objDues.mymoneyId, objDues.user, appartmentId, accountId, projectId, amount, dueDate, kilowattHour, text);
+      await objDues.getHighestDueId(objDues.mymoneyId);
       dueId = objDues.arrayDues[0].dueId;
     }
 
-    await objDues.loadDuesTable(objDues.condominiumId);
+    await objDues.loadDuesTable(objDues.mymoneyId);
 
     removeMessage();
 
@@ -368,7 +368,7 @@ async function deleteDuesRow(dueId) {
 
     // delete dues row
     await objDues.deleteDuesTable(dueId, objDues.user);
-    await objDues.getHighestDueId(objDues.condominiumId);
+    await objDues.getHighestDueId(objDues.mymoneyId);
 
     //dueId = objDues.arrayDues[0].dueId;
     // Check for empty array
@@ -376,7 +376,7 @@ async function deleteDuesRow(dueId) {
     if (objDues.arrayDues.length > 0) dueId = objDues.arrayDues[0].dueId;
   }
 
-  await objDues.loadDuesTable(objDues.condominiumId);
+  await objDues.loadDuesTable(objDues.mymoneyId);
 
   // Show filter
   showFilter(dueId);

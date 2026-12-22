@@ -17,12 +17,12 @@ main();
 async function main() {
 
   // Validate LogIn
-  if ((objBankAccounts.condominiumId === 0) || (objBankAccounts.user === null)) {
+  if ((objBankAccounts.mymoneyId === 0) || (objBankAccounts.user === null)) {
 
     // LogIn is not valid
     const URL = (objUsers.serverStatus === 1)
       ? 'http://ingegilje.no/login.html'
-      : 'http://localhost/login.html';
+      : 'http://localhost:8081/login.html';
     window.location.href = URL;
   } else {
 
@@ -34,9 +34,9 @@ async function main() {
     if (await objUsers.checkServer()) {
 
       const resident = 'Y';
-      await objUsers.loadUsersTable(objBankAccounts.condominiumId, resident, objBankAccounts.nineNine);
+      await objUsers.loadUsersTable(objBankAccounts.mymoneyId, resident, objBankAccounts.nineNine);
       await objCondominiums.loadCondominiumsTable();
-      await objBankAccounts.loadBankAccountsTable(objBankAccounts.condominiumId);
+      await objBankAccounts.loadBankAccountsTable(objBankAccounts.mymoneyId);
 
       // Show filter
       // Get last id in last object in condominiums array
@@ -127,8 +127,8 @@ async function events() {
     if (event.target.classList.contains('logOut')) {
 
       let url = (objBankAccounts.serverStatus === 1)
-        ? 'http://ingegilje.no/'
-        : 'http://localhost/';
+        ? 'http://ingegilje.no/mymoney/'
+        : 'http://localhost:3002/';
       url = `${url}login.html`;
       window.location.href = url;
 
@@ -271,12 +271,12 @@ async function updateBankAccountRow(bankAccountId) {
     } else {
 
       // Insert a bankAccounts row
-      await objBankAccounts.insertBankAccountsTable(objBankAccounts.condominiumId, objBankAccounts.user, bankAccount, name, openingBalance, openingBalanceDate, closingBalance, closingBalanceDate);
-      await objBankAccounts.getHighestBankAccountId(objBankAccounts.condominiumId);
+      await objBankAccounts.insertBankAccountsTable(objBankAccounts.mymoneyId, objBankAccounts.user, bankAccount, name, openingBalance, openingBalanceDate, closingBalance, closingBalanceDate);
+      await objBankAccounts.getHighestBankAccountId(objBankAccounts.mymoneyId);
       bankAccountId = objBankAccounts.arrayBankAccounts[0].bankAccountId;
     }
 
-    await objBankAccounts.loadBankAccountsTable(objBankAccounts.condominiumId);
+    await objBankAccounts.loadBankAccountsTable(objBankAccounts.mymoneyId);
 
     removeMessage();
 
@@ -332,14 +332,14 @@ async function deleteBankAccountsRow(bankAccountId) {
 
     // delete bankaccounts row
     await objBankAccounts.deleteBankAccountsTable(bankAccountId, objBankAccounts.user);
-    await objBankAccounts.getHighestBankAccountId(objBankAccounts.condominiumId);
+    await objBankAccounts.getHighestBankAccountId(objBankAccounts.mymoneyId);
 
     // Check for empty array after deleting
     bankAccountId = 0;
     if (objBankAccounts.arrayBankAccounts.length > 0) bankAccountId = objBankAccounts.arrayBankAccounts[0].bankAccountId;
   }
 
-  await objBankAccounts.loadBankAccountsTable(objBankAccounts.condominiumId);
+  await objBankAccounts.loadBankAccountsTable(objBankAccounts.mymoneyId);
 
   // Show filter
   showFilter(bankAccountId);

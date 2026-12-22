@@ -35,12 +35,12 @@ async function main() {
   if (await objUsers.checkServer()) {
 
     // Validate LogIn
-    if ((objProjects.condominiumId === 0) || (objProjects.user === null)) {
+    if ((objProjects.mymoneyId === 0) || (objProjects.user === null)) {
 
       // LogIn is not valid
       const URL = (objUsers.serverStatus === 1)
         ? 'http://ingegilje.no/login.html'
-        : 'http://localhost/login.html';
+        : 'http://localhost:8081/login.html';
       window.location.href = URL;
     } else {
 
@@ -49,13 +49,13 @@ async function main() {
       document.querySelector('.menuVertical').innerHTML = html;
 
       const resident = 'Y';
-      await objUsers.loadUsersTable(objProjects.condominiumId, resident, objProjects.nineNine);
+      await objUsers.loadUsersTable(objProjects.mymoneyId, resident, objProjects.nineNine);
       await objCondominiums.loadCondominiumsTable();
-      await objAppartments.loadAppartmentsTable(objProjects.condominiumId);
-      await objProjects.loadProjectsTable(objProjects.condominiumId);
+      await objAppartments.loadAppartmentsTable(objProjects.mymoneyId);
+      await objProjects.loadProjectsTable(objProjects.mymoneyId);
       //const fixedCost = 'A';
-      await objAccounts.loadAccountsTable(objProjects.condominiumId);
-      await objProjects.loadProjectsTable(objProjects.condominiumId);
+      await objAccounts.loadAccountsTable(objProjects.mymoneyId);
+      await objProjects.loadProjectsTable(objProjects.mymoneyId);
 
       // Show filter
       projectId = (objProjects.arrayProjects.length === 0)
@@ -65,12 +65,12 @@ async function main() {
 
       // Show project
       // Get row number for condominium
-      const rowNumberCondominium = objCondominiums.arrayCondominiums.findIndex(condominium => condominium.condominiumId === objProjects.condominiumId);
+      const rowNumberCondominium = objCondominiums.arrayCondominiums.findIndex(condominium => condominium.mymoneyId === objProjects.mymoneyId);
       if (rowNumberCondominium !== -1) {
 
         const projectId = Number(document.querySelector('.filterProjectId').value);
         //const orderBy = 'date DESC';
-        //await objTransactions.loadTransactionsTable(orderBy, objProjects.condominiumId, 'N', objProjects.nineNine, objProjects.nineNine, projectId, 0, 2019010, 20991231);
+        //await objTransactions.loadTransactionsTable(orderBy, objProjects.mymoneyId, 'N', objProjects.nineNine, objProjects.nineNine, projectId, 0, 2019010, 20991231);
  
         // Show project per year
         showProject(projectId);
@@ -105,7 +105,7 @@ async function events() {
 
       const projectId = Number(document.querySelector('.filterProjectId').value);
       await updateProjectsRow(projectId);
-      await objProjects.loadProjectsTable(objProjects.condominiumId);
+      await objProjects.loadProjectsTable(objProjects.mymoneyId);
 
       showProject(projectId);
     };
@@ -165,8 +165,8 @@ async function events() {
     if (event.target.classList.contains("back")) {
  
       let URL = (objProjects.serverStatus === 1)
-        ? 'http://ingegilje.no/'
-        : 'http://localhost/';
+        ? 'http://ingegilje.no/mymoney/'
+        : 'http://localhost:3002/';
       URL = `${URL}showtransactions.html?transactionId=${paramTransactionId}&appartmentId=${paramCondoId}&accountId=${paramAccountId}&projectId=${paramProjectId}&fromDate=${paramFromDate}&toDate=${paramToDate}&amount=${paramAmount}&backApplication=${paramBackApplication}`;
       window.location.href = URL;
 
@@ -292,10 +292,10 @@ async function updateProjectsRow(projectId) {
 
       // Insert a projects row
       const accountId = 0;
-      await objProjects.insertProjectsTable(objProjects.condominiumId, objProjects.user, name, accountId, amount);
+      await objProjects.insertProjectsTable(objProjects.mymoneyId, objProjects.user, name, accountId, amount);
     }
 
-    await objProjects.loadProjectsTable(objProjects.condominiumId);
+    await objProjects.loadProjectsTable(objProjects.mymoneyId);
     showProject();
   }
   */
@@ -310,12 +310,12 @@ async function updateProjectsRow(projectId) {
     } else {
 
       // Insert a projects row
-      await objProjects.insertProjectsTable(objProjects.condominiumId, objProjects.user, name, 0, amount);
-      await objProjects.getHighestProjectId(objProjects.condominiumId);
+      await objProjects.insertProjectsTable(objProjects.mymoneyId, objProjects.user, name, 0, amount);
+      await objProjects.getHighestProjectId(objProjects.mymoneyId);
       projectId = objProjects.arrayProjects[0].projectId;
     }
 
-    await objProjects.loadProjectsTable(objProjects.condominiumId);
+    await objProjects.loadProjectsTable(objProjects.mymoneyId);
 
 
     removeMessage();
@@ -358,7 +358,7 @@ async function deleteProjectsRow(projectId) {
 
     // delete projects row
     await objProjects.deleteProjectsTable(projectId, objProjects.user);
-    await objProjects.getHighestProjectId(objProjects.condominiumId);
+    await objProjects.getHighestProjectId(objProjects.mymoneyId);
 
     //projectId = objProjects.arrayProjects[0].projectId;
     // Check for empty array
@@ -366,7 +366,7 @@ async function deleteProjectsRow(projectId) {
     if (objProjects.arrayProjects.length > 0) projectId = objProjects.arrayProjects[0].projectId;
   }
 
-  await objProjects.loadProjectsTable(objProjects.condominiumId);
+  await objProjects.loadProjectsTable(objProjects.mymoneyId);
 
   // Show filter
   showFilter(projectId);

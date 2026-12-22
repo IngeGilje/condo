@@ -24,12 +24,12 @@ async function main() {
   if (await objUsers.checkServer()) {
 
     // Validate LogIn
-    if ((objLiquidity.condominiumId === 0) || (objLiquidity.user === null)) {
+    if ((objLiquidity.mymoneyId === 0) || (objLiquidity.user === null)) {
 
       // LogIn is not valid
       const URL = (objUsers.serverStatus === 1)
         ? 'http://ingegilje.no/login.html'
-        : 'http://localhost/login.html';
+        : 'http://localhost:8081/login.html';
       window.location.href = URL;
     } else {
 
@@ -37,14 +37,14 @@ async function main() {
       const html = objLiquidity.showMenu(objLiquidity.securityLevel);
       document.querySelector('.menuVertical').innerHTML = html;
 
-      await objBankAccounts.loadBankAccountsTable(objLiquidity.condominiumId);
+      await objBankAccounts.loadBankAccountsTable(objLiquidity.mymoneyId);
 
       const orderBy = 'appartmentId ASC';
       const fromDate = 20200101;
       let toDate = getCurrentDate();
       toDate = formatNorDateToNumber(toDate);
-      //await objTransactions.loadTransactionsTable(orderBy, objLiquidity.condominiumId, 'N', objLiquidity.nineNine, objLiquidity.nineNine, objLiquidity.nineNine, 0, fromDate, toDate);
-      await objTransactions.loadTransactionsTable(objLiquidity.condominiumId);
+      //await objTransactions.loadTransactionsTable(orderBy, objLiquidity.mymoneyId, 'N', objLiquidity.nineNine, objLiquidity.nineNine, objLiquidity.nineNine, 0, fromDate, toDate);
+      await objTransactions.loadTransactionsTable(objLiquidity.mymoneyId);
       objTransactions.arrayTransactions.sort((a, b) => a.appartmentId -  b.appartmentId);
 
       // Show filter

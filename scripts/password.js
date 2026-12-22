@@ -21,12 +21,12 @@ async function main() {
   if (await objUsers.checkServer()) {
 
     // Validate LogIn
-    if ((objUsers.condominiumId === 0) || (objUsers.user === null)) {
+    if ((objUsers.mymoneyId === 0) || (objUsers.user === null)) {
 
       // LogIn is not valid
       const URL = (objUsers.serverStatus === 1)
         ? 'http://ingegilje.no/login.html'
-        : 'http://localhost/login.html';
+        : 'http://localhost:8081/login.html';
       window.location.href = URL;
     } else {
 
@@ -39,10 +39,10 @@ async function main() {
       // Verify whether the user has permission to change all passwords
       // or only their own password
       (enableChanges)
-        ? await objUsers.loadUsersTable(objUsers.condominiumId, resident, objUsers.nineNine)
-        : await objUsers.loadUsersTable(objUsers.condominiumId, resident, objUsers.userId);
-      await objCondominiums.loadCondominiumsTable(objUsers.condominiumId);
-      await objAppartments.loadAppartmentsTable(objUsers.condominiumId);
+        ? await objUsers.loadUsersTable(objUsers.mymoneyId, resident, objUsers.nineNine)
+        : await objUsers.loadUsersTable(objUsers.mymoneyId, resident, objUsers.userId);
+      await objCondominiums.loadCondominiumsTable(objUsers.mymoneyId);
+      await objAppartments.loadAppartmentsTable(objUsers.mymoneyId);
 
       // Show filter
       showFilter(objUsers.userId);
@@ -68,7 +68,7 @@ async function events() {
     if (event.target.classList.contains('filterUserId')) {
 
       const userId = Number(document.querySelector('.filterUserId').value);
-      //const condominiumId = Number(document.querySelector('.filterCondominiumId').value);
+      //const mymoneyId = Number(document.querySelector('.filtermymoneyId').value);
 
       showFilter(userId);
       showUser(userId);
@@ -78,11 +78,11 @@ async function events() {
 
   // Filter
   document.addEventListener('change', async (event) => {
-    if (event.target.classList.contains('filterCondominiumId')) {
+    if (event.target.classList.contains('filtermymoneyId')) {
 
       const resident = "A";
-      //const condominiumId = Number(document.querySelector('.filterCondominiumId').value);
-      await objUsers.loadUsersTable(objUsers.condominiumId, resident, objUsers.nineNine);
+      //const mymoneyId = Number(document.querySelector('.filtermymoneyId').value);
+      await objUsers.loadUsersTable(objUsers.mymoneyId, resident, objUsers.nineNine);
 
       const userId = Number(document.querySelector('.filterUserId').value);
 
@@ -105,8 +105,8 @@ async function events() {
     if (event.target.classList.contains('logOut')) {
 
       let url = (objUsers.serverStatus === 1)
-        ? 'http://ingegilje.no/'
-        : 'http://localhost/';
+        ? 'http://ingegilje.no/mymoney/'
+        : 'http://localhost:3002/';
       url = `${url}login.html`;
       window.location.href = url;
     };
@@ -200,7 +200,7 @@ async function updateUserRow(userId) {
 
       // update a accounts row
       await objAccounts.updateAccountsTable(objAccount.user, accountId, fixedCost, name);
-      await objAccounts.loadAccountsTable(objAccount.condominiumId);
+      await objAccounts.loadAccountsTable(objAccount.mymoneyId);
 
       // Show filter
       showFilter(accountId);

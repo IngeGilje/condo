@@ -43,7 +43,7 @@ class Budgets extends Condos {
   }
 
   // get budgets
-  async loadBudgetsTable(condominiumId, year, accountId) {
+  async loadBudgetsTable(mymoneyId, year, accountId) {
 
     const URL = (this.serverStatus === 1)
       ? '/api/budgets'
@@ -58,7 +58,7 @@ class Budgets extends Condos {
         },
         body: JSON.stringify({
           action: 'select',
-          condominiumId: condominiumId,
+          mymoneyId: mymoneyId,
           year: year,
           accountId: accountId
         })
@@ -71,7 +71,7 @@ class Budgets extends Condos {
   }
 
   // Get the highest ID in the table
-  async getHighestBudgetId(condominiumId) {
+  async getHighestBudgetId(mymoneyId) {
     const URL = (this.serverStatus === 1)
       ? '/api/budgets'
       : 'http://localhost:3002/budgets';
@@ -84,7 +84,7 @@ class Budgets extends Condos {
         },
         body: JSON.stringify({
           action: 'highestBudgetId',
-          condominiumId: condominiumId
+          mymoneyId: mymoneyId
         })
       });
       if (!response.ok) throw new Error("Network error (budgets)");
@@ -126,7 +126,7 @@ class Budgets extends Condos {
   }
 
   // insert budget row in budgets table
-  async insertBudgetsTable(condominiumId, user, accountId, amount, year, text) {
+  async insertBudgetsTable(mymoneyId, user, accountId, amount, year, text) {
 
     const URL = (this.serverStatus === 1)
       ? '/api/budgets'
@@ -141,7 +141,7 @@ class Budgets extends Condos {
         },
         body: JSON.stringify({
           action: 'insert',
-          condominiumId: condominiumId,
+          mymoneyId: mymoneyId,
           user: user,
           accountId: accountId,
           amount: amount,

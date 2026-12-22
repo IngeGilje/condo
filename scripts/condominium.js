@@ -21,12 +21,12 @@ async function main() {
   if (await objUsers.checkServer()) {
 
     // Validate LogIn
-    if ((objCondominiums.condominiumId === 0) || (objCondominiums.user === null)) {
+    if ((objCondominiums.mymoneyId === 0) || (objCondominiums.user === null)) {
 
       // LogIn is not valid
       const URL = (objUsers.serverStatus === 1)
         ? 'http://ingegilje.no/login.html'
-        : 'http://localhost/login.html';
+        : 'http://localhost:8081/login.html';
       window.location.href = URL;
     } else {
 
@@ -36,16 +36,16 @@ async function main() {
 
       await objCondominiums.loadCondominiumsTable();
       const resident = 'Y';
-      await objUsers.loadUsersTable(objCondominiums.condominiumId, resident, objCondominiums.nineNine);
+      await objUsers.loadUsersTable(objCondominiums.mymoneyId, resident, objCondominiums.nineNine);
       //const fixedCost = 'A';
-      await objAccounts.loadAccountsTable(objCondominiums.condominiumId);
-      await objBankAccounts.loadBankAccountsTable(objCondominiums.condominiumId);
+      await objAccounts.loadAccountsTable(objCondominiums.mymoneyId);
+      await objBankAccounts.loadBankAccountsTable(objCondominiums.mymoneyId);
 
       // Show filter
-      showFilter(objCondominiums.condominiumId);
+      showFilter(objCondominiums.mymoneyId);
 
       // Show condominium
-      showCondominium(objCondominiums.condominiumId);
+      showCondominium(objCondominiums.mymoneyId);
 
       // Events
       events();
@@ -61,12 +61,12 @@ async function events() {
 
   // Filter
   document.addEventListener('change', async (event) => {
-    if (event.target.classList.contains('filterCondominiumId')) {
+    if (event.target.classList.contains('filtermymoneyId')) {
 
       // Show condominium
-      const condominiumId = Number(document.querySelector('.filterCondominiumId').value);
-      await objAccounts.loadAccountsTable(condominiumId);
-      showCondominium(condominiumId);
+      const mymoneyId = Number(document.querySelector('.filtermymoneyId').value);
+      await objAccounts.loadAccountsTable(mymoneyId);
+      showCondominium(mymoneyId);
     };
   });
 
@@ -75,8 +75,8 @@ async function events() {
     if (event.target.classList.contains('update')) {
 
       // Update a condominiums row
-      const condominiumId = Number(document.querySelector('.filterCondominiumId').value);
-      updateCondominiumRow(condominiumId);
+      const mymoneyId = Number(document.querySelector('.filtermymoneyId').value);
+      updateCondominiumRow(mymoneyId);
     };
   });
 
@@ -92,8 +92,8 @@ async function events() {
   document.addEventListener('click', async (event) => {
     if (event.target.classList.contains('okButton')) {
 
-      const condominiumId = Number(document.querySelector('.filterCondominiumId').value);
-      await deleteCondominiumsRow(condominiumId);
+      const mymoneyId = Number(document.querySelector('.filtermymoneyId').value);
+      await deleteCondominiumsRow(mymoneyId);
       //document.querySelector('.showDialog').style.display = "none";
       const dialog = document.querySelector('.dialog');
       dialog.close();
@@ -123,8 +123,8 @@ async function events() {
     if (event.target.classList.contains('logOut')) {
 
       let url = (objCondominiums.serverStatus === 1)
-        ? 'http://ingegilje.no/'
-        : 'http://localhost/';
+        ? 'http://ingegilje.no/mymoney/'
+        : 'http://localhost:3002/';
       url = `${url}login.html`;
       window.location.href = url;
     };
@@ -132,13 +132,13 @@ async function events() {
 }
 
 // Show filter
-function showFilter(condominiumId) {
+function showFilter(mymoneyId) {
 
   // Start filter
   let html = startBoxFilter("Sameie");
 
   // Show condominiums
-  html += objCondominiums.showSelectedCondominiumsNew('filterCondominiumId', 'Sameie', condominiumId, '', '', true);
+  html += objCondominiums.showSelectedCondominiumsNew('filtermymoneyId', 'Sameie', mymoneyId, '', '', true);
 
   // End filter
   html += endBoxFilter();
@@ -146,10 +146,10 @@ function showFilter(condominiumId) {
 }
 
 // Show condominium
-function showCondominium(condominiumId) {
+function showCondominium(mymoneyId) {
 
   // row number condominium
-  const rowNumberCondominium = objCondominiums.arrayCondominiums.findIndex(condominium => condominium.condominiumId === condominiumId);
+  const rowNumberCondominium = objCondominiums.arrayCondominiums.findIndex(condominium => condominium.mymoneyId === mymoneyId);
 
   let html = startGrid('Sameie');
 
@@ -230,10 +230,10 @@ function showCondominium(condominiumId) {
 }
 
 // Update a condominiums row
-async function updateCondominiumRow(condominiumId) {
+async function updateCondominiumRow(mymoneyId) {
 
-  if (condominiumId === '') condominiumId = -1
-  condominiumId = Number(condominiumId);
+  if (mymoneyId === '') mymoneyId = -1
+  mymoneyId = Number(mymoneyId);
 
   // validate name
   const name = document.querySelector('.name').value;
@@ -300,17 +300,17 @@ async function updateCondominiumRow(condominiumId) {
     document.querySelector('.showMessage').style.display = "none";
 
     // Check if the condominium row exist
-    const rowNumberCondominium = objCondominiums.arrayCondominiums.findIndex(condominium => condominium.condominiumId === condominiumId);
+    const rowNumberCondominium = objCondominiums.arrayCondominiums.findIndex(condominium => condominium.mymoneyId === mymoneyId);
     if (rowNumberCondominium !== -1) {
 
       // update a condominiums row
-      await objCondominiums.updateCondominiumsTable(objCondominiums.user, condominiumId, name, street, address2, postalCode, city, phone, email, incomeRemoteHeatingAccountId, paymentRemoteHeatingAccountId, commonCostAccountId, organizationNumber, importPath, fromMonth, toMonth);
+      await objCondominiums.updateCondominiumsTable(objCondominiums.user, mymoneyId, name, street, address2, postalCode, city, phone, email, incomeRemoteHeatingAccountId, paymentRemoteHeatingAccountId, commonCostAccountId, organizationNumber, importPath, fromMonth, toMonth);
     } else {
 
       // Insert a condominiums row
       await objCondominiums.insertCondominiumsTable(objCondominiums.user, name, street, address2, postalCode, city, phone, email, incomeRemoteHeatingAccountId, paymentRemoteHeatingAccountId, commonCostAccountId, organizationNumber, importPath, fromMonth, toMonth);
-      await objCondominiums.getHighestCondominiumId(objCondominiums.condominiumId);
-      condominiumId = objCondominiums.arrayCondominiums[0].condominiumId;
+      await objCondominiums.getHighestmymoneyId(objCondominiums.mymoneyId);
+      mymoneyId = objCondominiums.arrayCondominiums[0].mymoneyId;
     }
 
     await objCondominiums.loadCondominiumsTable();
@@ -322,10 +322,10 @@ async function updateCondominiumRow(condominiumId) {
     }
 
     // Show filter
-    showFilter(condominiumId);
+    showFilter(mymoneyId);
 
     // Show condominium
-    showCondominium(condominiumId);
+    showCondominium(mymoneyId);
   }
 }
 
@@ -333,50 +333,50 @@ async function updateCondominiumRow(condominiumId) {
 // Delete condominium row
 async function deleteCondominiumRow() {
 
-  // condominiumId
-  const condominiumId = Number(document.querySelector('.filterCondominiumId').value);
+  // mymoneyId
+  const mymoneyId = Number(document.querySelector('.filtermymoneyId').value);
 
-  // Check if condominiumId exist
-  const rowNumberCondominium = objCondominiums.arrayCondominiums.findIndex(condominium => condominium.condominiumId === condominiumId);
+  // Check if mymoneyId exist
+  const rowNumberCondominium = objCondominiums.arrayCondominiums.findIndex(condominium => condominium.mymoneyId === mymoneyId);
   if (rowNumberCondominium !== -1) {
 
     // delete condominium row
-    await objCondominiums.deleteCondominiumsTable(condominiumId, objCondominiums.user);
+    await objCondominiums.deleteCondominiumsTable(mymoneyId, objCondominiums.user);
   }
 }
 */
 
 // Delete condominiums row
-async function deleteCondominiumsRow(condominiumId) {
+async function deleteCondominiumsRow(mymoneyId) {
 
   // Check if condominiums row exist
-  const rowNumberCondominiums = objCondominiums.arrayCondominiums.findIndex(condominium => condominium.condominiumId === condominiumId);
+  const rowNumberCondominiums = objCondominiums.arrayCondominiums.findIndex(condominium => condominium.mymoneyId === mymoneyId);
   if (rowNumberCondominiums !== -1) {
 
     // delete condominiums row
-    await objCondominiums.deleteCondominiumsTable(condominiumId, objCondominiums.user);
-    await objCondominiums.getHighestCondominiumId(objCondominiums.condominiumId);
+    await objCondominiums.deleteCondominiumsTable(mymoneyId, objCondominiums.user);
+    await objCondominiums.getHighestmymoneyId(objCondominiums.mymoneyId);
 
-    //condominiumId = objCondominiums.arrayCondominiums[0].condominiumId;
+    //mymoneyId = objCondominiums.arrayCondominiums[0].mymoneyId;
     // Check for empty array
-    condominiumId = 0;
-    if (objCondominiums.arrayCondominiums.length > 0) condominiumId = objCondominiums.arrayCondominiums[0].condominiumId;
+    mymoneyId = 0;
+    if (objCondominiums.arrayCondominiums.length > 0) mymoneyId = objCondominiums.arrayCondominiums[0].mymoneyId;
   }
 
-  await objCondominiums.loadCondominiumsTable(objCondominiums.condominiumId);
+  await objCondominiums.loadCondominiumsTable(objCondominiums.mymoneyId);
 
   // Show filter
-  showFilter(condominiumId);
+  showFilter(mymoneyId);
 
   // Show condominium
-  showCondominium(condominiumId);
+  showCondominium(mymoneyId);
 }
 
 
 // Reset all values for condominium
 function resetValues() {
 
-  document.querySelector('.filterCondominiumId').value = '';
+  document.querySelector('.filtermymoneyId').value = '';
 
   document.querySelector('.name').value = '';
 
@@ -414,7 +414,7 @@ function resetValues() {
   document.querySelector('.importPath').value = '';
 
   // Filter
-  //document.querySelector('.filterCondominiumId').disabled = true;
+  //document.querySelector('.filtermymoneyId').disabled = true;
 
   // Buttons
   if (enableChanges) {

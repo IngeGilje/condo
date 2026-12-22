@@ -92,7 +92,7 @@ class Users extends Condos {
   }
 
   // get users
-  async loadUsersTable(condominiumId, resident, userId) {
+  async loadUsersTable(mymoneyId, resident, userId) {
 
     const URL = (this.serverStatus === 1)
       ? '/api/users'
@@ -107,7 +107,7 @@ class Users extends Condos {
         },
         body: JSON.stringify({
           action: 'select',
-          condominiumId: condominiumId,
+          mymoneyId: mymoneyId,
           userId: userId,
           resident: resident
         })
@@ -120,7 +120,7 @@ class Users extends Condos {
   }
 
   // Get the highest ID in the table
-  async getHighestUserId(condominiumId) {
+  async getHighestUserId(mymoneyId) {
     const URL = (this.serverStatus === 1)
       ? '/api/accounts'
       : 'http://localhost:3002/users';
@@ -133,7 +133,7 @@ class Users extends Condos {
         },
         body: JSON.stringify({
           action: 'highestUserId',
-          condominiumId: condominiumId
+          mymoneyId: mymoneyId
         })
       });
       if (!response.ok) throw new Error("Network error (users)");
@@ -170,7 +170,7 @@ class Users extends Condos {
   }
 
   // update user row in users table
-  async updateUsersTable(condominiumId, resident, user, email, userId, appartmentId, firstName, lastName, phone) {
+  async updateUsersTable(mymoneyId, resident, user, email, userId, appartmentId, firstName, lastName, phone) {
 
     const URL = (this.serverStatus === 1)
       ? '/api/users'
@@ -186,7 +186,7 @@ class Users extends Condos {
         body: JSON.stringify({
           action: 'update',
           user: user,
-          condominiumId: condominiumId,
+          mymoneyId: mymoneyId,
           email: email,
           userId: userId,
           appartmentId: appartmentId,
@@ -233,7 +233,7 @@ class Users extends Condos {
   }
 
   // insert user row in users table
-  async insertUsersTable(resident, condominiumId, user, email, appartmentId, firstName, lastName, phone, securityLevel, password) {
+  async insertUsersTable(resident, mymoneyId, user, email, appartmentId, firstName, lastName, phone, securityLevel, password) {
 
     const URL = (this.serverStatus === 1) ? '/api/users' : 'http://localhost:3002/users';
     try {
@@ -245,7 +245,7 @@ class Users extends Condos {
         },
         body: JSON.stringify({
           action: 'insert',
-          condominiumId: condominiumId,
+          mymoneyId: mymoneyId,
           user: user,
           email: email,
           appartmentId: appartmentId,

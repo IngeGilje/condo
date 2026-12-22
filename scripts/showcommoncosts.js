@@ -31,12 +31,12 @@ async function main() {
   if (await objUsers.checkServer()) {
 
     // Validate LogIn
-    if ((objCommonCosts.condominiumId === 0) || (objCommonCosts.user === null)) {
+    if ((objCommonCosts.mymoneyId === 0) || (objCommonCosts.user === null)) {
 
       // LogIn is not valid
       const URL = (objUsers.serverStatus === 1)
         ? 'http://ingegilje.no/login.html'
-        : 'http://localhost/login.html';
+        : 'http://localhost:8081/login.html';
       window.location.href = URL;
     } else {
 
@@ -45,20 +45,20 @@ async function main() {
       document.querySelector('.menuVertical').innerHTML = html;
 
       const resident = 'Y';
-      await objUsers.loadUsersTable(objCommonCosts.condominiumId, resident, objCommonCosts.nineNine);
+      await objUsers.loadUsersTable(objCommonCosts.mymoneyId, resident, objCommonCosts.nineNine);
       await objCondominiums.loadCondominiumsTable();
-      await objAppartments.loadAppartmentsTable(objCommonCosts.condominiumId);
-      await objCommonCosts.loadCommonCostsTable(objCommonCosts.condominiumId);
-      await objBudgets.loadBudgetsTable(objCommonCosts.condominiumId, objCommonCosts.nineNine, objCommonCosts.nineNine);
-      //await objBankAccounts.loadBankAccountsTable(objCommonCosts.condominiumId);
+      await objAppartments.loadAppartmentsTable(objCommonCosts.mymoneyId);
+      await objCommonCosts.loadCommonCostsTable(objCommonCosts.mymoneyId);
+      await objBudgets.loadBudgetsTable(objCommonCosts.mymoneyId, objCommonCosts.nineNine, objCommonCosts.nineNine);
+      //await objBankAccounts.loadBankAccountsTable(objCommonCosts.mymoneyId);
       //const fixedCost = 'A';
-      await objAccounts.loadAccountsTable(objCommonCosts.condominiumId);
+      await objAccounts.loadAccountsTable(objCommonCosts.mymoneyId);
 
       // Show filter
       const year = today.getFullYear();
       showFilter(year);
 
-      const rowNumberCondominium = objCondominiums.arrayCondominiums.findIndex(condominium => condominium.condominiumId === objCommonCosts.condominiumId);
+      const rowNumberCondominium = objCondominiums.arrayCondominiums.findIndex(condominium => condominium.mymoneyId === objCommonCosts.mymoneyId);
       if (rowNumberCondominium !== -1) {
 
         // Show common costs
@@ -108,8 +108,8 @@ async function events() {
       const year = Number(document.querySelector('.filterYear').value);
 
       let URL = (objCommonCosts.serverStatus === 1)
-        ? 'http://ingegilje.no/'
-        : 'http://localhost/';
+        ? 'http://ingegilje.no/mymoney/'
+        : 'http://localhost:3002/';
       URL = `${URL}commoncost.html?backApplication=${applicationName}.html&year=${year}&commonCostId=${commonCostId}`;
       window.location.href = URL;
     }

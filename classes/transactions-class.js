@@ -83,7 +83,7 @@ class Transactions extends Condos {
 
   /*
   // get transactions
-  async loadTransactionsTable(orderBy, condominiumId, deleted, appartmentId, accountId, projectId, amount, fromDate, toDate, alternativeArray = false) {
+  async loadTransactionsTable(orderBy, mymoneyId, deleted, appartmentId, accountId, projectId, amount, fromDate, toDate, alternativeArray = false) {
 
     const URL = (this.serverStatus === 1)
       ? '/api/transactions'
@@ -100,7 +100,7 @@ class Transactions extends Condos {
         body: JSON.stringify({
           action: 'select',
           orderBy: orderBy,
-          condominiumId: condominiumId,
+          mymoneyId: mymoneyId,
           deleted: deleted,
           appartmentId: appartmentId,
           accountId: accountId,
@@ -122,7 +122,7 @@ class Transactions extends Condos {
   */
 
   // load transactions from transactions table
-  async loadTransactionsTable(condominiumId) {
+  async loadTransactionsTable(mymoneyId) {
 
     const URL = (this.serverStatus === 1)
       ? '/api/transactions'
@@ -137,7 +137,7 @@ class Transactions extends Condos {
         },
         body: JSON.stringify({
           action: 'select',
-          condominiumId: condominiumId
+          mymoneyId: mymoneyId
         })
       });
 
@@ -150,7 +150,7 @@ class Transactions extends Condos {
   }
 
   // get last row in transactions table
-  async loadLastRowTransactionsTable(condominiumId) {
+  async loadLastRowTransactionsTable(mymoneyId) {
 
     const URL = (this.serverStatus === 1)
       ? '/api/transactions'
@@ -166,7 +166,7 @@ class Transactions extends Condos {
         },
         body: JSON.stringify({
           action: 'selectLastRow',
-          condominiumId: condominiumId
+          mymoneyId: mymoneyId
         })
       });
       if (!response.ok) throw new Error("Network error (Transactions)");
@@ -178,7 +178,7 @@ class Transactions extends Condos {
 
 
   // update transactions row
-  async updateTransactionsTable(transactionId, condominiumId, user, appartmentId, accountId, projectId, income, payment, kilowattHour, date, text) {
+  async updateTransactionsTable(transactionId, mymoneyId, user, appartmentId, accountId, projectId, income, payment, kilowattHour, date, text) {
 
     const URL = (this.serverStatus === 1)
       ? '/api/transactions'
@@ -193,7 +193,7 @@ class Transactions extends Condos {
         body: JSON.stringify({
           action: 'update',
           transactionId: transactionId,
-          condominiumId: condominiumId,
+          mymoneyId: mymoneyId,
           user: user,
           appartmentId: appartmentId,
           accountId: accountId,
@@ -238,7 +238,7 @@ class Transactions extends Condos {
   }
 
   // insert Transactions row
-  async insertTransactionsTable(condominiumId, user, appartmentId, accountId, projectId, income, payment, kilowattHour, date, text, imported = 'Y') {
+  async insertTransactionsTable(mymoneyId, user, appartmentId, accountId, projectId, income, payment, kilowattHour, date, text, imported = 'Y') {
 
     const URL = (this.serverStatus === 1)
       ? '/api/transactions'
@@ -253,7 +253,7 @@ class Transactions extends Condos {
         },
         body: JSON.stringify({
           action: 'insert',
-          condominiumId: condominiumId,
+          mymoneyId: mymoneyId,
           user: user,
           appartmentId: appartmentId,
           accountId: accountId,
@@ -333,7 +333,7 @@ class Transactions extends Condos {
     let openingBalance = 0;
 
     //const orderBy = 'date ASC';
-    //await this.loadTransactionsTable(orderBy, condominiumId, 'N', appartmentId, this.nineNine, this.nineNine, 0, 20200101, toDate, true);
+    //await this.loadTransactionsTable(orderBy, mymoneyId, 'N', appartmentId, this.nineNine, this.nineNine, 0, 20200101, toDate, true);
     this.arrayTransactions.forEach((transaction) => {
 
       if ((transaction.deleted === "N")
@@ -350,7 +350,7 @@ class Transactions extends Condos {
   */
 
   // Get the highest ID in the table
-  async getHighestTransactionId(condominiumId) {
+  async getHighestTransactionId(mymoneyId) {
     const URL = (this.serverStatus === 1)
       ? '/api/transactions'
       : 'http://localhost:3002/transactions';
@@ -363,7 +363,7 @@ class Transactions extends Condos {
         },
         body: JSON.stringify({
           action: 'highestTransactionId',
-          condominiumId: condominiumId
+          mymoneyId: mymoneyId
         })
       });
       if (!response.ok) throw new Error("Network error (accounts)");
@@ -379,7 +379,7 @@ class Transactions extends Condos {
 
     // get opening balance
     let bankBalance = 0;
-    const rowNumberBankAccount = objBankAccounts.arrayBankAccounts.findIndex(bankAccount => bankAccount.condominiumId === objTransactions.condominiumId);
+    const rowNumberBankAccount = objBankAccounts.arrayBankAccounts.findIndex(bankAccount => bankAccount.mymoneyId === objTransactions.mymoneyId);
     if (rowNumberBankAccount !== -1) bankBalance += Number(objBankAccounts.arrayBankAccounts[rowNumberBankAccount].openingBalance);
 
     // get opening date

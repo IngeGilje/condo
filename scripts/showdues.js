@@ -25,12 +25,12 @@ async function main() {
   if (await objUsers.checkServer()) {
 
     // Validate LogIn
-    if ((objDues.condominiumId === 0) || (objDues.user === null)) {
+    if ((objDues.mymoneyId === 0) || (objDues.user === null)) {
 
       // LogIn is not valid
       const URL = (objUsers.serverStatus === 1)
         ? 'http://ingegilje.no/login.html'
-        : 'http://localhost/login.html';
+        : 'http://localhost:8081/login.html';
       window.location.href = URL;
     } else {
 
@@ -39,8 +39,8 @@ async function main() {
       document.querySelector('.menuVertical').innerHTML = html;
 
       const resident = 'Y';
-      await objUsers.loadUsersTable(objDues.condominiumId, resident, objDues.nineNine);
-      await objAppartments.loadAppartmentsTable(objDues.condominiumId);
+      await objUsers.loadUsersTable(objDues.mymoneyId, resident, objDues.nineNine);
+      await objAppartments.loadAppartmentsTable(objDues.mymoneyId);
 
       // Show filter
       const date = getCurrentDate();
@@ -48,7 +48,7 @@ async function main() {
       const month = String(date).slice(3, 5);
       showFilter(year, month, 0);
 
-      await objDues.loadDuesTable(objDues.condominiumId);
+      await objDues.loadDuesTable(objDues.mymoneyId);
 
       // Show due
       showDues();
@@ -75,7 +75,7 @@ async function events() {
       const month = Number(document.querySelector(".filterMonth").value);
       const appartmentId = Number(document.querySelector(".filterAppartmentId").value);
       showFilter(year, month, appartmentId);
-      await objDues.loadDuesTable(objDues.condominiumId);
+      await objDues.loadDuesTable(objDues.mymoneyId);
 
       showDues();
     };
@@ -109,8 +109,8 @@ async function events() {
         const year = Number(String(date).slice(0, 4));
 
         let URL = (objDues.serverStatus === 1)
-          ? 'http://ingegilje.no/'
-          : 'http://localhost/';
+          ? 'http://ingegilje.no/mymoney/'
+          : 'http://localhost:3002/';
         URL = `${URL}due.html?dueId=${dueId}&year=${year}&backApplication=${applicationName}.html`;
         window.location.href = URL;
       }

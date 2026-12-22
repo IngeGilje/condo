@@ -4,9 +4,9 @@
     {
       "type": "chrome",
       "request": "launch",
-      "name": "Debug Condo",
-      "url": "http://localhost/login.html",
-      "webRoot": "${workspaceFolder}"
+      "name": "Debug MyMoney",
+      "url": "http://localhost:8081/login.html",
+      "webRoot": "C:/Websites/MyMoney"
     }
   ]
 }

@@ -27,12 +27,12 @@ async function main() {
   if (await objUsers.checkServer()) {
 
     // Validate LogIn
-    if ((objEmptyCalendars.condominiumId === 0) || (objEmptyCalendars.user === null)) {
+    if ((objEmptyCalendars.mymoneyId === 0) || (objEmptyCalendars.user === null)) {
 
       // LogIn is not valid
       const URL = (objUsers.serverStatus === 1)
         ? 'http://ingegilje.no/login.html'
-        : 'http://localhost/login.html';
+        : 'http://localhost:8081/login.html';
       window.location.href = URL;
     } else {
 
@@ -40,7 +40,7 @@ async function main() {
       const html = objEmptyCalendars.showMenu(objEmptyCalendars.securityLevel);
       document.querySelector('.menuVertical').innerHTML = html;
 
-      await objAppartments.loadAppartmentsTable(objEmptyCalendars.condominiumId);
+      await objAppartments.loadAppartmentsTable(objEmptyCalendars.mymoneyId);
 
       // Show filter
       calendarDate = getCurrentDate();
@@ -48,8 +48,8 @@ async function main() {
       const month = String(calendarDate).slice(3, 5);
 
       //const orderBy = "date ASC";
-      //await objEmptyCalendars.loadEmptyCalendarsTable(objEmptyCalendars.condominiumId, orderBy);
-      await objEmptyCalendars.loadEmptyCalendarsTable(objEmptyCalendars.condominiumId);
+      //await objEmptyCalendars.loadEmptyCalendarsTable(objEmptyCalendars.mymoneyId, orderBy);
+      await objEmptyCalendars.loadEmptyCalendarsTable(objEmptyCalendars.mymoneyId);
       objEmptyCalendars.arrayEmptyCalendars.sort((a, b) => b.date - a.date);
       showFilter(Number(year), Number(month));
 
@@ -76,7 +76,7 @@ async function events() {
       const year = Number(document.querySelector('.filterYear').value);
       const month = Number(document.querySelector('.filterMonth').value);
       const orderBy = "date ASC";
-      await objEmptyCalendars.loadEmptyCalendarsTable(objEmptyCalendars.condominiumId, orderBy);
+      await objEmptyCalendars.loadEmptyCalendarsTable(objEmptyCalendars.mymoneyId, orderBy);
 
       // Show emtyingcalendar
       showEmptyCalendars(year, month);
@@ -104,8 +104,8 @@ async function events() {
       const year = Number(document.querySelector(".filterYear").value)
       const month = Number(document.querySelector(".filterMonth").value)
       let URL = (objEmptyCalendars.serverStatus === 1)
-        ? 'http://ingegilje.no/'
-        : 'http://localhost/';
+        ? 'http://ingegilje.no/mymoney/'
+        : 'http://localhost:3002/';
       URL = `${URL}emptycalendar.html?backApplication=${applicationName}.html&emptyCalendarId=${emptyCalendarId}&year=${year}&month=${month}`;
       window.location.href = URL;
     };

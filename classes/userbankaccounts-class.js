@@ -5,7 +5,7 @@ class UserBankAccounts extends Condos {
   arrayUserBankAccounts = [];
 
   // get user bank accounts
-  async loadUserBankAccountsTable(condominiumId, userId, accountId) {
+  async loadUserBankAccountsTable(mymoneyId, userId, accountId) {
 
     const URL = (this.serverStatus === 1)
       ? '/api/userbankaccounts'
@@ -20,7 +20,7 @@ class UserBankAccounts extends Condos {
         },
         body: JSON.stringify({
           action: 'select',
-          condominiumId: condominiumId,
+          mymoneyId: mymoneyId,
           userId: userId,
           accountId: accountId
         })
@@ -33,7 +33,7 @@ class UserBankAccounts extends Condos {
   }
 
   // Get the highest ID in the table
-  async getHighestBankAccountId(condominiumId) {
+  async getHighestBankAccountId(mymoneyId) {
     const URL = (this.serverStatus === 1)
       ? '/api/accounts'
       : 'http://localhost:3002/accounts';
@@ -46,7 +46,7 @@ class UserBankAccounts extends Condos {
         },
         body: JSON.stringify({
           action: 'highestBankAccountId',
-          condominiumId: condominiumId
+          mymoneyId: mymoneyId
         })
       });
       if (!response.ok) throw new Error("Network error (bank accounts)");
@@ -57,7 +57,7 @@ class UserBankAccounts extends Condos {
   }
 
   // update user bank account row
-  async updateUserBankAccountsTable(userBankAccountId, condominiumId, user, userId, accountId, bankAccount) {
+  async updateUserBankAccountsTable(userBankAccountId, mymoneyId, user, userId, accountId, bankAccount) {
 
     const URL = (this.serverStatus === 1)
       ? '/api/userbankaccounts'
@@ -72,7 +72,7 @@ class UserBankAccounts extends Condos {
         body: JSON.stringify({
           action: 'update',
           userBankAccountId: userBankAccountId,
-          condominiumId: condominiumId,
+          mymoneyId: mymoneyId,
           user: user,
           userId: userId,
           accountId: accountId,
@@ -87,7 +87,7 @@ class UserBankAccounts extends Condos {
   }
 
   // Get the highest ID in the table
-  async getHighestuserBankAccountId(condominiumId) {
+  async getHighestuserBankAccountId(mymoneyId) {
     const URL = (this.serverStatus === 1)
       ? '/api/userbankaccounts'
       : 'http://localhost:3002/userbankaccounts';
@@ -100,7 +100,7 @@ class UserBankAccounts extends Condos {
         },
         body: JSON.stringify({
           action: 'highestuserBankAccountId',
-          condominiumId: condominiumId
+          mymoneyId: mymoneyId
         })
       });
       if (!response.ok) throw new Error("Network error (user bank accounts)");
@@ -111,7 +111,7 @@ class UserBankAccounts extends Condos {
   }
 
   // insert user bank account row
-  async insertUserBankAccountsTable(condominiumId, user, userId, accountId, bankAccount) {
+  async insertUserBankAccountsTable(mymoneyId, user, userId, accountId, bankAccount) {
 
     const URL = (this.serverStatus === 1) ? '/api/userbankaccounts' : 'http://localhost:3002/userbankaccounts';
     try {
@@ -123,7 +123,7 @@ class UserBankAccounts extends Condos {
         },
         body: JSON.stringify({
           action: 'insert',
-          condominiumId: condominiumId,
+          mymoneyId: mymoneyId,
           user: user,
           userId: userId,
           accountId: accountId,

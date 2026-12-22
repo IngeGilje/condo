@@ -5,25 +5,25 @@ class Condominiums extends Condos {
   arrayCondominiums = Array;
 
   // Find selected condominium id
-  getSelectedCondominiumId(columnName) {
+  getSelectedmymoneyId(columnName) {
 
-    let condominiumId = 0;
+    let mymoneyId = 0;
 
     // Check if HTML class exist
     const className = `select-${this.applicationName}-${columnName}`;
     if (isClassDefined(className)) {
 
-      condominiumId = Number(document.querySelector(`.${className}`).value);
-      condominiumId = (condominiumId === 0)
-        ? this.arrayCondominiums.at(-1)?.condominiumId ?? 0
-        : condominiumId;
+      mymoneyId = Number(document.querySelector(`.${className}`).value);
+      mymoneyId = (mymoneyId === 0)
+        ? this.arrayCondominiums.at(-1)?.mymoneyId ?? 0
+        : mymoneyId;
     } else {
 
       // Get last id in last object in condominium array
-      condominiumId = this.arrayCondominiums.at(-1)?.condominiumId ?? 0;
+      mymoneyId = this.arrayCondominiums.at(-1)?.mymoneyId ?? 0;
     }
 
-    return condominiumId;
+    return mymoneyId;
   }
 
   // Show condominiums table with alternative select options
@@ -52,7 +52,7 @@ class Condominiums extends Condos {
   }
 
   // Get the highest ID in the table
-  async getHighestCondominiumId(condominiumId) {
+  async getHighestmymoneyId(mymoneyId) {
     const URL = (this.serverStatus === 1)
       ? '/api/condominiums'
       : 'http://localhost:3002/condominiums';
@@ -64,8 +64,8 @@ class Condominiums extends Condos {
           "Content-Type": "application/json"
         },
         body: JSON.stringify({
-          action: 'highestCondominiumId',
-          condominiumId: condominiumId
+          action: 'highestmymoneyId',
+          mymoneyId: mymoneyId
         })
       });
       if (!response.ok) throw new Error("Network error (condominiums)");
@@ -76,7 +76,7 @@ class Condominiums extends Condos {
   }
 
   // update condominium row in condominiums table
-  async updateCondominiumsTable(user, condominiumId, name, street, address2,
+  async updateCondominiumsTable(user, mymoneyId, name, street, address2,
     postalCode, city, phone, email, incomeRemoteHeatingAccountId,
     paymentRemoteHeatingAccountId, commonCostAccountId,
     organizationNumber, importPath, fromMonth, toMonth) {
@@ -95,7 +95,7 @@ class Condominiums extends Condos {
         body: JSON.stringify({
           action: 'update',
           user: user,
-          condominiumId: condominiumId,
+          mymoneyId: mymoneyId,
           name: name,
           street: street,
           address2: address2,
@@ -159,7 +159,7 @@ class Condominiums extends Condos {
     }
   }
   // delete condominium row
-  async deleteCondominiumsTable(condominiumId, user) {
+  async deleteCondominiumsTable(mymoneyId, user) {
 
     const URL = (this.serverStatus === 1) ? '/api/condominiums' : 'http://localhost:3002/condominiums';
     try {
@@ -172,7 +172,7 @@ class Condominiums extends Condos {
         },
         body: JSON.stringify({
           action: 'delete',
-          condominiumId: condominiumId,
+          mymoneyId: mymoneyId,
           user: user
         })
       });
@@ -184,7 +184,7 @@ class Condominiums extends Condos {
   }
 
   // Show all selected condominiums
-  showSelectedCondominiums(className, style, condominiumId, selectNone, selectAll, enableChanges) {
+  showSelectedCondominiums(className, style, mymoneyId, selectNone, selectAll, enableChanges) {
 
     let selectedValue = false;
 
@@ -204,12 +204,12 @@ class Condominiums extends Condos {
 
         html += `
         <option 
-          value=${condominium.condominiumId}
-          ${(condominium.condominiumId === condominiumId) ? 'selected' : ''}
+          value=${condominium.mymoneyId}
+          ${(condominium.mymoneyId === mymoneyId) ? 'selected' : ''}
         >
           ${condominium.name}
         </option>`;
-        if (condominium.condominiumId === condominiumId) selectedValue = true;
+        if (condominium.mymoneyId === mymoneyId) selectedValue = true;
       });
     } else {
 
@@ -255,7 +255,7 @@ class Condominiums extends Condos {
   }
 
   // Show condominiums
-  showSelectedCondominiumsNew(className, label, condominiumId, selectNone, selectAll, enableChanges) {
+  showSelectedCondominiumsNew(className, label, mymoneyId, selectNone, selectAll, enableChanges) {
 
     let selectedValue = false;
 
@@ -280,12 +280,12 @@ class Condominiums extends Condos {
 
         html += `
         <option 
-          value=${condominium.condominiumId}
-          ${(condominium.condominiumId === condominiumId) ? 'selected' : ''}
+          value=${condominium.mymoneyId}
+          ${(condominium.mymoneyId === mymoneyId) ? 'selected' : ''}
         >
           ${condominium.name.trim()}
         </option>`;
-        if (condominium.condominiumId === condominiumId) selectedValue = true;
+        if (condominium.mymoneyId === mymoneyId) selectedValue = true;
       });
     } else {
 

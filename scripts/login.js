@@ -12,9 +12,9 @@ async function main() {
   // Check if server is running
   if (await objUsers.checkServer()) {
 
-    const condominiumId = objUsers.nineNine;
+    const mymoneyId = objUsers.nineNine;
     const resident = 'Y';
-    await objUsers.loadUsersTable(condominiumId, resident, objUsers.nineNine);
+    await objUsers.loadUsersTable(mymoneyId, resident, objUsers.nineNine);
 
     // Show login
     showLogin();
@@ -115,7 +115,7 @@ async function checkLogin() {
       if (await objUsers.validateUser(Number(objUsers.arrayUsers[rowNumberUser].userId), password)) {
 
         // The sessionStorage object stores data for only one session
-        window.sessionStorage.setItem("condominiumId", objUsers.arrayUsers[rowNumberUser].condominiumId);
+        window.sessionStorage.setItem("mymoneyId", objUsers.arrayUsers[rowNumberUser].mymoneyId);
         window.sessionStorage.setItem("user", objUsers.arrayUsers[rowNumberUser].user);
         window.sessionStorage.setItem("securityLevel", objUsers.arrayUsers[rowNumberUser].securityLevel);
         window.sessionStorage.setItem("userId", objUsers.arrayUsers[rowNumberUser].userId);
@@ -123,7 +123,7 @@ async function checkLogin() {
         // Start to show news
         const URL = (objUsers.serverStatus === 1)
           ? 'http://ingegilje.no/shownews.html'
-          : 'http://localhost/shownews.html';
+          : 'http://localhost:8081/shownews.html';
         window.location.href = URL;
         return true;
       }

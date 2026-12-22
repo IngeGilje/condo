@@ -266,7 +266,7 @@ class News extends Condos {
   }
   
   // get News
-  async loadNewsTable(condominiumId, newsId) {
+  async loadNewsTable(mymoneyId, newsId) {
 
     // Get News
     const URL = (this.serverStatus === 1)
@@ -281,7 +281,7 @@ class News extends Condos {
         },
         body: JSON.stringify({
           action: 'select',
-          condominiumId: condominiumId,
+          mymoneyId: mymoneyId,
           newsId: newsId
         })
       });
@@ -293,7 +293,7 @@ class News extends Condos {
   }
 
   // Get the highest ID in the table
-  async getHighestNewsId(condominiumId) {
+  async getHighestNewsId(mymoneyId) {
     const URL = (this.serverStatus === 1)
       ? '/api/news'
       : 'http://localhost:3002/news';
@@ -306,7 +306,7 @@ class News extends Condos {
         },
         body: JSON.stringify({
           action: 'highestNewsId',
-          condominiumId: condominiumId
+          mymoneyId: mymoneyId
         })
       });
       if (!response.ok) throw new Error("Network error (emptycalendars)");
@@ -317,7 +317,7 @@ class News extends Condos {
   }
   
   // Get the highest ID in the table
-  async getHighestNewsId(condominiumId) {
+  async getHighestNewsId(mymoneyId) {
     const URL = (this.serverStatus === 1)
       ? '/api/news'
       : 'http://localhost:3002/news';
@@ -330,7 +330,7 @@ class News extends Condos {
         },
         body: JSON.stringify({
           action: 'highestNewsId',
-          condominiumId: condominiumId
+          mymoneyId: mymoneyId
         })
       });
       if (!response.ok) throw new Error("Network error (news)");
@@ -373,7 +373,7 @@ class News extends Condos {
   }
 
   // insert news row in news table
-  async insertNewsTable(condominiumId, user, date, userId, title, content, image) {
+  async insertNewsTable(mymoneyId, user, date, userId, title, content, image) {
     const URL = (this.serverStatus === 1)
       ? '/api/news'
       : 'http://localhost:3002/news';
@@ -386,7 +386,7 @@ class News extends Condos {
         },
         body: JSON.stringify({
           action: 'insert',
-          condominiumId: condominiumId,
+          mymoneyId: mymoneyId,
           user: user,
           date: date,
           userId: userId,

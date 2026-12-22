@@ -295,7 +295,7 @@ class Appartments extends Condos {
   }
 
   // get appartments
-  async loadAppartmentsTable(condominiumId) {
+  async loadAppartmentsTable(mymoneyId) {
 
     // Get appartment
     const URL = (this.serverStatus === 1)
@@ -310,7 +310,7 @@ class Appartments extends Condos {
         },
         body: JSON.stringify({
           action: 'select',
-          condominiumId: condominiumId
+          mymoneyId: mymoneyId
         })
       });
       if (!response.ok) throw new Error("Network error (appartment.");
@@ -321,7 +321,7 @@ class Appartments extends Condos {
   }
 
   // Get the highest ID in the table
-  async getHighestAppartmentd(condominiumId) {
+  async getHighestAppartmentd(mymoneyId) {
     const URL = (this.serverStatus === 1)
       ? '/api/appartments'
       : 'http://localhost:3002/appartments';
@@ -334,7 +334,7 @@ class Appartments extends Condos {
         },
         body: JSON.stringify({
           action: 'highestCondoId',
-          condominiumId: condominiumId
+          mymoneyId: mymoneyId
         })
       });
       if (!response.ok) throw new Error("Network error (appartment.");
@@ -379,7 +379,7 @@ class Appartments extends Condos {
   }
 
   // insert appartments row
-  async insertAppartmentTable(condominiumId, user, name, street, address2, postalCode, city, squareMeters) {
+  async insertAppartmentTable(mymoneyId, user, name, street, address2, postalCode, city, squareMeters) {
     if (address2 === 'undefined') address2 = '';
     const URL = (this.serverStatus === 1)
       ? '/api/appartments'
@@ -393,7 +393,7 @@ class Appartments extends Condos {
         },
         body: JSON.stringify({
           action: 'insert',
-          condominiumId: condominiumId,
+          mymoneyId: mymoneyId,
           user: user,
           name: name,
           street: street,
